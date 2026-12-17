@@ -58,7 +58,8 @@
   },
   "rodape": {
     "emergencia": "An ka ijans, rele 192 (SAMU).",
-    "dados": "Pwojè Hackathon Tech Girls. Tout done yo fiktif."
+    "dados": "Pwojè Hackathon Tech Girls. Tout done yo fiktif.",
+    "area_unidade": "Espas pou ekip sant yo"
   },
   "erro": {
     "pagina": "Nou pa jwenn paj la."
@@ -316,5 +317,12 @@
       "volte_amanha": "Tounen demen.",
       "tome_remedio": "Pran medikaman sa a jan preskripsyon an di."
     }
+  },
+  "movimento": {
+    "baixo": "Te gen ti kras moun a {hora}",
+    "medio": "Te gen yon kantite moun mwayen a {hora}",
+    "alto": "Te gen anpil moun a {hora}",
+    "sem_info": "Pa gen enfòmasyon resan sou kantite moun",
+    "aviso_alto": "Si ou bezwen swen, vini kanmenm. Ka ki grav yo pase anvan. Si se yon ijans, rele 192."
   }
 }

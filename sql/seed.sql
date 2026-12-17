@@ -194,9 +194,28 @@ INSERT INTO profissional_idioma (profissional_id, idioma) VALUES
   (40,'pt'),(40,'ht'),(40,'fr'),
   (41,'pt'),(41,'es'),(41,'en');
 
--- ---------- Usuários do painel ----------
--- Nenhum usuário é criado aqui de propósito (não deixamos senha padrão no Git).
--- O primeiro usuário será criado na etapa do painel.
+-- ---------- Movimento agora nas UPAs (relativo ao momento da importação) ----------
+-- UPA Norte: baixo há 25 minutos. UPA Sul: alto há 40 minutos.
+-- Alto vale 1 hora: uns 20 minutos depois de importar, a UPA Sul passa a mostrar
+-- "Sem informação recente sobre o movimento" até alguém atualizar no painel.
+UPDATE unidades SET movimento = 'baixo', movimento_em = NOW() - INTERVAL 25 MINUTE WHERE id = 6;
+UPDATE unidades SET movimento = 'alto',  movimento_em = NOW() - INTERVAL 40 MINUTE WHERE id = 7;
+
+-- ---------- Usuários do painel: 1 por unidade ----------
+-- ATENÇÃO: CREDENCIAIS SÓ DE DEMONSTRAÇÃO. Todos usam a senha  Demo@2026
+-- (o que está abaixo é o hash bcrypt dela, gerado com password_hash).
+-- Antes de usar com dados reais, troque as senhas (veja o README) ou apague estes usuários.
+INSERT INTO usuarios_painel (id, usuario, nome, senha_hash, papel, unidade_id) VALUES
+  (1, 'ubs.jardim', 'Equipe UBS Jardim das Flores', '$2y$10$F9xV0J6l2e7DRg.rpxdVyeI4zh2.Dn3tjJ7XCGXFubl1Pf/TOx/jK', 'unidade', 1),
+  (2, 'ubs.vila', 'Equipe UBS Vila Esperança', '$2y$10$ii7iprY76NRDwadxcfmY1e5e6lfCvSzJeiLDvxUA9SB1DkB1xQAtG', 'unidade', 2),
+  (3, 'ubs.centro', 'Equipe UBS Centro', '$2y$10$Kk5E9v73fXvDHEvmqDtuiu9ikRPC7m6UWvBAvxGMLeTQ1gAYtgYT6', 'unidade', 3),
+  (4, 'ubs.belavista', 'Equipe UBS Bela Vista', '$2y$10$cnr8cGUix7SkgRWQYO795./SO/Xk9lI3wQBH0DLdU8Vqy0U20ZuUC', 'unidade', 4),
+  (5, 'ubs.recanto', 'Equipe UBS Recanto Verde', '$2y$10$ZrOLSUmmwbXRNCDyktuBteb.Aduu0km9x.F9674dAUcOBhmb7Fw4y', 'unidade', 5),
+  (6, 'upa.norte', 'Equipe UPA Norte', '$2y$10$fRgA70mDx8hkrHJ6ODOjcuDwYdxAnkCqTebSafKEd/8T3lFecD1kq', 'unidade', 6),
+  (7, 'upa.sul', 'Equipe UPA Sul', '$2y$10$47eliu6QrBhCjLa.5hah6OhnMSPD/xUX0BhLnJNZjqWdkvZQwG7AS', 'unidade', 7),
+  (8, 'hospital', 'Equipe Hospital Municipal', '$2y$10$0MZzVR13.bfI/0NHMk8qn.vaGghjMwJFem/1eX85Jaqf4h67xvMBe', 'unidade', 8),
+  (9, 'consultorio.rua', 'Equipe Consultório na Rua', '$2y$10$nr4PDHBIHiP9oywK8Os2cOR7/I5rvWXWhjczbGef6S3DbYaLfvjQa', 'unidade', 9),
+  (10, 'ceo', 'Equipe CEO', '$2y$10$89paFDtRIyZMGC6E20jR..cmb9SllIs8rwCjTUlJJ5fVnDSka6lDW', 'unidade', 10);
 
 -- ---------- Notícias (grupo_id junta as traduções da mesma notícia) ----------
 INSERT INTO noticias (grupo_id, idioma, titulo, resumo, conteudo, unidade_id, publicado_em) VALUES

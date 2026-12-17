@@ -9,11 +9,15 @@ DirectoryIndex index.html
 Options -Indexes
 
 # Bloqueia acesso pelo navegador a arquivos internos:
-# pasta sql/, pasta .git, arquivos de configuração e README
-RedirectMatch 404 /\.git
+# - pasta sql/ (estrutura do banco e senhas de demonstração em hash)
+# - arquivos ocultos (.git, .htaccess, .gitignore...)
+# - arquivos internos da API: configuração, conexão e funções do painel
+# - documentação e arquivos de banco/backup/log
+# (.well-known continua liberada: a HostGator usa para renovar o certificado https)
+RedirectMatch 404 /\.(?!well-known/)
 RedirectMatch 404 /sql(/|$)
-RedirectMatch 404 /api/(config|config\.example|db)\.php$
-RedirectMatch 404 /(README\.md|\.gitignore)$
+RedirectMatch 404 /api/(config|config\.example|db|auth)\.php$
+RedirectMatch 404 \.(md|sql|log|bak|ini|sh|py|sqlite|old|orig|swp)$
 
 # Tipos de arquivo corretos
 AddType application/manifest+json .webmanifest
@@ -28,4 +32,7 @@ AddDefaultCharset utf-8
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # O site não pode ser aberto dentro de outro site (protege o login do painel)
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
 </IfModule>

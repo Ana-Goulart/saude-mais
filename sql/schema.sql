@@ -12,6 +12,7 @@ SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS noticias;
+DROP TABLE IF EXISTS tentativas_login;
 DROP TABLE IF EXISTS usuarios_painel;
 DROP TABLE IF EXISTS profissional_idioma;
 DROP TABLE IF EXISTS profissionais;
@@ -56,6 +57,10 @@ CREATE TABLE unidades (
   hora_abertura      TIME         NULL,          -- NULL quando funciona 24h
   hora_fechamento    TIME         NULL,
   funciona_24h       TINYINT(1)   NOT NULL DEFAULT 0,
+  -- Movimento agora (só UPAs), informado no painel.
+  -- O site mostra Baixo/Médio por 2 horas e Alto por 1 hora; depois, "sem informação recente".
+  movimento          ENUM('baixo','medio','alto') NULL,
+  movimento_em       DATETIME     NULL,          -- horário de Brasília
   latitude           DECIMAL(9,6) NULL,
   longitude          DECIMAL(9,6) NULL,
   ativo              TINYINT(1)   NOT NULL DEFAULT 1,
@@ -91,7 +96,8 @@ CREATE TABLE unidade_servico (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- Profissionais (nomes SEMPRE fictícios nesta versão)
+-- Profissionais (nomes SEMPRE fictícios nesta versão; o nome é opcional
+-- e NUNCA aparece para o cidadão, só no painel da unidade)
 -- funcao: medico, enfermeiro, tecnico_enfermagem, dentista,
 --         psicologo, agente_saude, farmaceutico, recepcao, interprete,
 --         auxiliar_saude_bucal
@@ -100,7 +106,7 @@ CREATE TABLE unidade_servico (
 CREATE TABLE profissionais (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   unidade_id  INT UNSIGNED NOT NULL,
-  nome        VARCHAR(120) NOT NULL,
+  nome        VARCHAR(120) NULL,
   funcao      VARCHAR(40)  NOT NULL,
   servico_id  INT UNSIGNED NULL,               -- especialidade (opcional)
   turno       ENUM('manha','tarde','noite','integral') NOT NULL,
@@ -127,15 +133,19 @@ CREATE TABLE profissional_idioma (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- Usuários do painel (quem cadastra dados das unidades).
+-- Usuários do painel (equipes das unidades).
 -- O cidadão NÃO tem cadastro; esta tabela é só para as equipes.
+-- usuario:    nome de login (ex.: 'upa.norte'), só letras minúsculas, números, ponto, - e _
 -- senha_hash: gerado com password_hash() do PHP — nunca a senha pura.
--- unidade_id NULL + papel 'admin' = equipe da secretaria de saúde.
+-- Cada usuário só altera os dados da SUA unidade (unidade_id).
+-- papel 'admin' (secretaria de saúde) fica reservado para a etapa de notícias;
+-- o painel das unidades exige unidade_id preenchido.
 -- ---------------------------------------------------------
 CREATE TABLE usuarios_painel (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  usuario       VARCHAR(60)  NOT NULL,
   nome          VARCHAR(120) NOT NULL,
-  email         VARCHAR(190) NOT NULL,
+  email         VARCHAR(190) NULL,
   senha_hash    VARCHAR(255) NOT NULL,
   papel         ENUM('admin','unidade') NOT NULL DEFAULT 'unidade',
   unidade_id    INT UNSIGNED NULL,
@@ -143,8 +153,25 @@ CREATE TABLE usuarios_painel (
   ultimo_acesso DATETIME     NULL,
   criado_em     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_usuarios_usuario (usuario),
   UNIQUE KEY uq_usuarios_email (email),
   CONSTRAINT fk_usuario_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Tentativas de login que DERAM ERRADO (proteção contra adivinhação de senha).
+-- 5 erros do mesmo usuário + IP em 15 minutos = bloqueio de 15 minutos.
+-- 20 erros do mesmo IP (qualquer usuário) em 15 minutos = bloqueio do IP.
+-- Linhas com mais de 1 dia são apagadas automaticamente no próximo login.
+-- ---------------------------------------------------------
+CREATE TABLE tentativas_login (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  usuario    VARCHAR(60)  NOT NULL,
+  ip         VARCHAR(45)  NOT NULL,
+  criado_em  DATETIME     NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_tentativas_usuario_ip (usuario, ip, criado_em),
+  KEY idx_tentativas_ip (ip, criado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------

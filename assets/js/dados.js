@@ -10,8 +10,10 @@ const DADOS = (function () {
   const URL_API = 'api/unidades.php';
   const URL_RESERVA = 'data/unidades.json';
   const TEMPO_LIMITE = 6000; // ms esperando a API antes de desistir
+  const VALIDADE_MEMORIA = 5 * 60 * 1000; // depois de 5 min, busca de novo (presença e movimento mudam)
 
   let unidades = null; // guardadas na memória depois da 1ª busca
+  let carregadoEm = 0;
   let fonte = null;
   let pedido = null;   // evita buscar duas vezes ao mesmo tempo
 
@@ -42,8 +44,29 @@ const DADOS = (function () {
       fonte = 'reserva';
       console.info('[Saúde+] Unidades carregadas da reserva (' + URL_RESERVA + '): ' + unidades.length);
     }
+    prepararMovimento(unidades);
+    carregadoEm = Date.now();
     return unidades;
   }
+
+  // Movimento das UPAs: "minutos_atras" vem calculado pelo servidor (não depende do
+  // relógio do celular). Aqui vira o instante do registro, para o site saber,
+  // mesmo minutos depois, se a informação ainda vale (veja movimento.js).
+  // Na reserva (demonstração), "em" vem vazio e é calculado agora.
+  function prepararMovimento(lista) {
+    const agora = Date.now();
+    lista.forEach(function (u) {
+      const m = u.movimento;
+      if (!m || typeof m.minutos_atras !== 'number') return;
+      m.registrado_ms = agora - m.minutos_atras * 60000;
+      if (!m.em) {
+        const d = new Date(m.registrado_ms);
+        m.em = d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()) + ' ' +
+          dois(d.getHours()) + ':' + dois(d.getMinutes()) + ':00';
+      }
+    });
+  }
+  function dois(n) { return String(n).padStart(2, '0'); }
 
   // A reserva é um arquivo fixo, gerado num dia ("data_referencia").
   // Para a DEMONSTRAÇÃO continuar fazendo sentido em outros dias, as datas de
@@ -58,7 +81,6 @@ const DADOS = (function () {
     const dias = Math.round((hoje - ref) / 86400000);
     if (!dias) return;
 
-    function dois(n) { return String(n).padStart(2, '0'); }
     json.unidades.forEach(function (u) {
       u.profissionais.forEach(function (pr) {
         if (!pr.atualizado_em) return;
@@ -73,9 +95,11 @@ const DADOS = (function () {
 
   // Lista de unidades (busca só na primeira vez)
   function listar() {
-    if (unidades) return Promise.resolve(unidades);
+    if (unidades && Date.now() - carregadoEm < VALIDADE_MEMORIA) return Promise.resolve(unidades);
     if (!pedido) {
-      pedido = carregar().finally(function () { pedido = null; });
+      pedido = carregar()
+        .catch(function (e) { if (unidades) return unidades; throw e; }) // falhou de novo: fica com o que já tinha
+        .finally(function () { pedido = null; });
     }
     return pedido;
   }

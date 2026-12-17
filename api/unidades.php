@@ -36,7 +36,8 @@ try {
     // ---------- 1) Unidades ----------
     $sql = 'SELECT u.id, u.nome, u.tipo, u.endereco, u.sem_endereco_fixo, u.bairro, u.cidade, u.uf, u.cep, u.telefone,
                    u.dias_funcionamento, u.hora_abertura, u.hora_fechamento, u.funciona_24h,
-                   u.latitude, u.longitude
+                   u.latitude, u.longitude,
+                   u.movimento, u.movimento_em, TIMESTAMPDIFF(MINUTE, u.movimento_em, NOW()) AS movimento_minutos
               FROM unidades u
              WHERE u.ativo = 1';
     $params = [];
@@ -89,6 +90,15 @@ try {
             'localizacao'    => ($l['latitude'] !== null && $l['longitude'] !== null)
                 ? ['lat' => (float)$l['latitude'], 'lng' => (float)$l['longitude']]
                 : null,
+            // Movimento agora (só UPAs). O site decide se ainda vale:
+            // baixo/médio valem 2 horas, alto vale 1 hora (veja assets/js/movimento.js).
+            'movimento'      => ($l['tipo'] === 'upa' && $l['movimento'] !== null && $l['movimento_em'] !== null)
+                ? [
+                    'nivel'         => $l['movimento'],
+                    'em'            => $l['movimento_em'],              // "AAAA-MM-DD HH:MM:SS", horário de Brasília
+                    'minutos_atras' => (int)$l['movimento_minutos'],    // calculado pelo banco (não depende do relógio do celular)
+                  ]
+                : null,
             'idiomas'        => [],
             'especialidades' => [],
             'servicos'       => [],
@@ -130,19 +140,19 @@ try {
 
     // ---------- 4) Profissionais ----------
     $stmt = $pdo->prepare(
-        "SELECT p.id, p.unidade_id, p.nome, p.funcao, p.turno, p.presente_hoje, p.atualizado_em,
+        "SELECT p.id, p.unidade_id, p.funcao, p.turno, p.presente_hoje, p.atualizado_em,
                 s.codigo AS especialidade
            FROM profissionais p
            LEFT JOIN servicos s ON s.id = p.servico_id
           WHERE p.ativo = 1 AND p.unidade_id IN ($marcadores)
-          ORDER BY p.nome"
+          ORDER BY p.funcao, p.id"
     );
     $stmt->execute($ids);
     foreach ($stmt->fetchAll() as $p) {
         $idiomas = $idiomasPorProfissional[(int)$p['id']] ?? [];
         $uid = (int)$p['unidade_id'];
         $unidades[$uid]['profissionais'][] = [
-            'nome'          => $p['nome'],
+            // o nome NUNCA sai na API pública (só aparece no painel da unidade)
             'funcao'        => $p['funcao'],
             'especialidade' => $p['especialidade'],
             'turno'         => $p['turno'],

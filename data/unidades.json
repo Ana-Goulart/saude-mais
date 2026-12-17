@@ -26,6 +26,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -77,18 +78,17 @@
       ],
       "profissionais": [
         {
-          "nome": "Fábio Arvoredo",
-          "funcao": "medico",
-          "especialidade": "pediatria",
+          "funcao": "agente_saude",
+          "especialidade": null,
           "turno": "manha",
           "idiomas": [
+            "es",
             "pt"
           ],
           "presente_hoje": true,
-          "atualizado_em": "2026-12-17 07:15:00"
+          "atualizado_em": "2026-12-15 07:00:00"
         },
         {
-          "nome": "Marie-Ange Solidor",
           "funcao": "enfermeiro",
           "especialidade": null,
           "turno": "tarde",
@@ -102,16 +102,14 @@
           "atualizado_em": "2026-12-17 07:25:00"
         },
         {
-          "nome": "Pedro Lírio",
-          "funcao": "agente_saude",
-          "especialidade": null,
+          "funcao": "medico",
+          "especialidade": "pediatria",
           "turno": "manha",
           "idiomas": [
-            "es",
             "pt"
           ],
           "presente_hoje": true,
-          "atualizado_em": "2026-12-15 07:00:00"
+          "atualizado_em": "2026-12-17 07:15:00"
         }
       ]
     },
@@ -133,6 +131,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -204,43 +203,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Daniela Ribeirinho",
-          "funcao": "farmaceutico",
-          "especialidade": "farmacia",
-          "turno": "tarde",
-          "idiomas": [
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-10 13:05:00"
-        },
-        {
-          "nome": "Lúcia Ventura",
-          "funcao": "medico",
-          "especialidade": "ginecologia",
-          "turno": "tarde",
-          "idiomas": [
-            "fr",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-16 13:10:00"
-        },
-        {
-          "nome": "Otávio Serra",
-          "funcao": "medico",
-          "especialidade": "clinica_geral",
-          "turno": "manha",
-          "idiomas": [
-            "en",
-            "es",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 06:50:00"
-        },
-        {
-          "nome": "Renata Alvorada",
           "funcao": "dentista",
           "especialidade": "saude_bucal",
           "turno": "tarde",
@@ -253,7 +215,50 @@
           "atualizado_em": "2026-12-17 07:25:00"
         },
         {
-          "nome": "Rosana Pires do Campo",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:00:00"
+        },
+        {
+          "funcao": "farmaceutico",
+          "especialidade": "farmacia",
+          "turno": "tarde",
+          "idiomas": [
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-10 13:05:00"
+        },
+        {
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:50:00"
+        },
+        {
+          "funcao": "medico",
+          "especialidade": "ginecologia",
+          "turno": "tarde",
+          "idiomas": [
+            "fr",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 13:10:00"
+        },
+        {
           "funcao": "recepcao",
           "especialidade": null,
           "turno": "integral",
@@ -264,18 +269,6 @@
           ],
           "presente_hoje": true,
           "atualizado_em": "2026-12-17 07:30:00"
-        },
-        {
-          "nome": "Samuel Orvalho",
-          "funcao": "enfermeiro",
-          "especialidade": null,
-          "turno": "manha",
-          "idiomas": [
-            "en",
-            "pt"
-          ],
-          "presente_hoje": false,
-          "atualizado_em": "2026-12-17 07:00:00"
         }
       ]
     },
@@ -297,6 +290,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "es",
         "fr",
@@ -359,7 +353,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Célia Aurora",
           "funcao": "agente_saude",
           "especialidade": null,
           "turno": "manha",
@@ -371,7 +364,6 @@
           "atualizado_em": "2026-12-17 07:10:00"
         },
         {
-          "nome": "Gisèle Montrose",
           "funcao": "auxiliar_saude_bucal",
           "especialidade": null,
           "turno": "tarde",
@@ -384,19 +376,16 @@
           "atualizado_em": "2026-12-16 13:30:00"
         },
         {
-          "nome": "Marina Vale",
-          "funcao": "medico",
-          "especialidade": "clinica_geral",
-          "turno": "manha",
+          "funcao": "dentista",
+          "especialidade": "saude_bucal",
+          "turno": "tarde",
           "idiomas": [
-            "es",
             "pt"
           ],
           "presente_hoje": true,
-          "atualizado_em": "2026-12-17 07:05:00"
+          "atualizado_em": "2026-12-12 13:00:00"
         },
         {
-          "nome": "Rafael Montanha",
           "funcao": "enfermeiro",
           "especialidade": null,
           "turno": "tarde",
@@ -409,15 +398,15 @@
           "atualizado_em": "2026-12-17 07:40:00"
         },
         {
-          "nome": "Tiago Brisa",
-          "funcao": "dentista",
-          "especialidade": "saude_bucal",
-          "turno": "tarde",
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
           "idiomas": [
+            "es",
             "pt"
           ],
           "presente_hoje": true,
-          "atualizado_em": "2026-12-12 13:00:00"
+          "atualizado_em": "2026-12-17 07:05:00"
         }
       ]
     },
@@ -439,6 +428,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -484,18 +474,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Ana Clara Bosque",
-          "funcao": "medico",
-          "especialidade": "clinica_geral",
-          "turno": "manha",
-          "idiomas": [
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 07:00:00"
-        },
-        {
-          "nome": "Igor Cascata",
           "funcao": "dentista",
           "especialidade": "saude_bucal",
           "turno": "manha",
@@ -507,7 +485,6 @@
           "atualizado_em": "2026-12-17 07:05:00"
         },
         {
-          "nome": "Valéria Horizonte",
           "funcao": "enfermeiro",
           "especialidade": null,
           "turno": "manha",
@@ -517,6 +494,16 @@
           ],
           "presente_hoje": true,
           "atualizado_em": "2026-12-13 07:10:00"
+        },
+        {
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:00:00"
         }
       ]
     },
@@ -538,6 +525,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -589,19 +577,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Bruna Lagoa",
-          "funcao": "psicologo",
-          "especialidade": "saude_mental",
-          "turno": "tarde",
-          "idiomas": [
-            "es",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 07:35:00"
-        },
-        {
-          "nome": "Helena Prado Sol",
           "funcao": "medico",
           "especialidade": "pediatria",
           "turno": "manha",
@@ -613,7 +588,17 @@
           "atualizado_em": "2026-12-17 07:20:00"
         },
         {
-          "nome": "Nadège Florival",
+          "funcao": "psicologo",
+          "especialidade": "saude_mental",
+          "turno": "tarde",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:35:00"
+        },
+        {
           "funcao": "tecnico_enfermagem",
           "especialidade": null,
           "turno": "manha",
@@ -645,6 +630,11 @@
         "24h": true
       },
       "localizacao": null,
+      "movimento": {
+        "nivel": "baixo",
+        "em": null,
+        "minutos_atras": 25
+      },
       "idiomas": [
         "en",
         "es",
@@ -696,7 +686,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Diego Caramelo",
           "funcao": "dentista",
           "especialidade": "urgencia_odontologica",
           "turno": "noite",
@@ -709,31 +698,6 @@
           "atualizado_em": "2026-12-17 06:55:00"
         },
         {
-          "nome": "Mateus Aragem",
-          "funcao": "medico",
-          "especialidade": "urgencia",
-          "turno": "manha",
-          "idiomas": [
-            "en",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 06:45:00"
-        },
-        {
-          "nome": "Ricardo Penedo",
-          "funcao": "medico",
-          "especialidade": "urgencia",
-          "turno": "noite",
-          "idiomas": [
-            "es",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-16 19:00:00"
-        },
-        {
-          "nome": "Roseline Dorvil",
           "funcao": "enfermeiro",
           "especialidade": null,
           "turno": "noite",
@@ -746,7 +710,28 @@
           "atualizado_em": "2026-12-15 19:10:00"
         },
         {
-          "nome": "Sofia Campina",
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "noite",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 19:00:00"
+        },
+        {
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:45:00"
+        },
+        {
           "funcao": "tecnico_enfermagem",
           "especialidade": null,
           "turno": "tarde",
@@ -776,6 +761,11 @@
         "24h": true
       },
       "localizacao": null,
+      "movimento": {
+        "nivel": "alto",
+        "em": null,
+        "minutos_atras": 40
+      },
       "idiomas": [
         "es",
         "fr",
@@ -821,7 +811,17 @@
       ],
       "profissionais": [
         {
-          "nome": "Carla Duna",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "noite",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 19:05:00"
+        },
+        {
           "funcao": "medico",
           "especialidade": "urgencia",
           "turno": "tarde",
@@ -833,7 +833,6 @@
           "atualizado_em": "2026-12-17 07:35:00"
         },
         {
-          "nome": "Gustavo Relva",
           "funcao": "medico",
           "especialidade": "urgencia",
           "turno": "noite",
@@ -842,18 +841,6 @@
           ],
           "presente_hoje": false,
           "atualizado_em": "2026-12-17 06:30:00"
-        },
-        {
-          "nome": "Lucía Paredes",
-          "funcao": "enfermeiro",
-          "especialidade": null,
-          "turno": "noite",
-          "idiomas": [
-            "es",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-16 19:05:00"
         }
       ]
     },
@@ -875,6 +862,7 @@
         "24h": true
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -937,20 +925,18 @@
       ],
       "profissionais": [
         {
-          "nome": "Beatriz Monteclaro",
-          "funcao": "medico",
-          "especialidade": "cardiologia",
-          "turno": "manha",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "noite",
           "idiomas": [
-            "en",
             "fr",
+            "ht",
             "pt"
           ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 06:55:00"
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 06:40:00"
         },
         {
-          "nome": "Daniel Fontaine",
           "funcao": "interprete",
           "especialidade": null,
           "turno": "integral",
@@ -965,7 +951,18 @@
           "atualizado_em": "2026-12-17 07:00:00"
         },
         {
-          "nome": "Eduardo Pinheiral",
+          "funcao": "medico",
+          "especialidade": "cardiologia",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "fr",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:55:00"
+        },
+        {
           "funcao": "medico",
           "especialidade": "ortopedia",
           "turno": "tarde",
@@ -977,7 +974,6 @@
           "atualizado_em": "2026-12-17 07:20:00"
         },
         {
-          "nome": "Patrícia Neblina",
           "funcao": "medico",
           "especialidade": "ginecologia",
           "turno": "integral",
@@ -987,19 +983,6 @@
           ],
           "presente_hoje": true,
           "atualizado_em": "2026-12-11 08:00:00"
-        },
-        {
-          "nome": "Wilfrid Célestin",
-          "funcao": "enfermeiro",
-          "especialidade": null,
-          "turno": "noite",
-          "idiomas": [
-            "fr",
-            "ht",
-            "pt"
-          ],
-          "presente_hoje": false,
-          "atualizado_em": "2026-12-17 06:40:00"
         }
       ]
     },
@@ -1021,6 +1004,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -1054,7 +1038,28 @@
       "exames": [],
       "profissionais": [
         {
-          "nome": "Henrique Lavanda",
+          "funcao": "auxiliar_saude_bucal",
+          "especialidade": null,
+          "turno": "integral",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:05:00"
+        },
+        {
+          "funcao": "dentista",
+          "especialidade": "endodontia",
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:00:00"
+        },
+        {
           "funcao": "dentista",
           "especialidade": "periodontia",
           "turno": "tarde",
@@ -1066,7 +1071,6 @@
           "atualizado_em": "2026-12-15 13:00:00"
         },
         {
-          "nome": "Josette Lamarre",
           "funcao": "dentista",
           "especialidade": "cirurgia_oral",
           "turno": "manha",
@@ -1079,19 +1083,6 @@
           "atualizado_em": "2026-12-17 07:15:00"
         },
         {
-          "nome": "Luana Pitanga",
-          "funcao": "auxiliar_saude_bucal",
-          "especialidade": null,
-          "turno": "integral",
-          "idiomas": [
-            "es",
-            "pt"
-          ],
-          "presente_hoje": false,
-          "atualizado_em": "2026-12-17 07:05:00"
-        },
-        {
-          "nome": "Marcos Seriema",
           "funcao": "dentista",
           "especialidade": "odonto_pcd",
           "turno": "tarde",
@@ -1100,18 +1091,6 @@
           ],
           "presente_hoje": true,
           "atualizado_em": "2026-12-17 07:20:00"
-        },
-        {
-          "nome": "Sabrina Canela",
-          "funcao": "dentista",
-          "especialidade": "endodontia",
-          "turno": "manha",
-          "idiomas": [
-            "es",
-            "pt"
-          ],
-          "presente_hoje": true,
-          "atualizado_em": "2026-12-17 07:00:00"
         }
       ]
     },
@@ -1133,6 +1112,7 @@
         "24h": false
       },
       "localizacao": null,
+      "movimento": null,
       "idiomas": [
         "en",
         "es",
@@ -1172,7 +1152,6 @@
       ],
       "profissionais": [
         {
-          "nome": "Caio Marquesini",
           "funcao": "agente_saude",
           "especialidade": null,
           "turno": "tarde",
@@ -1185,7 +1164,6 @@
           "atualizado_em": "2026-12-17 07:50:00"
         },
         {
-          "nome": "Frantz Bellerive",
           "funcao": "enfermeiro",
           "especialidade": null,
           "turno": "manha",
@@ -1198,7 +1176,6 @@
           "atualizado_em": "2026-12-16 16:10:00"
         },
         {
-          "nome": "Teresa Andorinha",
           "funcao": "medico",
           "especialidade": "clinica_geral",
           "turno": "manha",

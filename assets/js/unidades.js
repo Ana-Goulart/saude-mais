@@ -152,15 +152,18 @@ const TELAS_UNIDADES = (function () {
     ]);
   }
 
-  // Ordem: confirmado hoje > fala mas não confirmado > fala mas ausente > não fala
+  // Ordem: confirmado hoje > fala mas não confirmado > fala mas ausente > não fala.
+  // Empate no idioma (UPAs): movimento mais baixo primeiro (veja movimento.js).
+  // Nenhuma unidade é escondida por causa do movimento.
   const PESO_SITUACAO = { confirmado: 0, nao_confirmado: 1, ausente: 2 };
   function ordenarParaUsuario(unidades, meu, funcoes) {
+    const agora = Date.now();
     return unidades
       .map(function (u, i) {
         const sit = situacaoIdioma(u, meu, funcoes);
-        return { u: u, i: i, peso: sit ? PESO_SITUACAO[sit] : 3 };
+        return { u: u, i: i, peso: sit ? PESO_SITUACAO[sit] : 3, mov: MOVIMENTO.peso(u, agora) };
       })
-      .sort(function (a, b) { return a.peso - b.peso || a.i - b.i; })
+      .sort(function (a, b) { return a.peso - b.peso || a.mov - b.mov || a.i - b.i; })
       .map(function (x) { return x.u; });
   }
 
@@ -208,6 +211,8 @@ const TELAS_UNIDADES = (function () {
     a.append(el('h2', { class: 'unidade-nome', text: u.nome }));
     a.append(el('span', { class: 'unidade-linha' }, [icone('local'), el('span', { text: textoLocal(u) })]));
     a.append(el('span', { class: 'unidade-linha' }, [icone('relogio'), el('span', { text: textoHorario(u) })]));
+    const mov = MOVIMENTO.indicador(u); // só UPAs
+    if (mov) a.append(mov);
 
     // Idiomas da equipe: siglas na tela, nomes completos para leitores de tela
     const idiomas = ordenarIdiomas(u.idiomas, meu);
@@ -443,6 +448,10 @@ const TELAS_UNIDADES = (function () {
       el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]),
       el('h1', { text: u.nome })
     ]));
+
+    // Movimento agora (só UPAs)
+    const mov = MOVIMENTO.indicador(u);
+    if (mov) caixa.append(el('div', { class: 'bloco-movimento' }, [mov]));
 
     // Ninguém fala a língua da pessoa (ou não está confirmado hoje): oferecer os cartões
     if (meu !== 'pt' && situacao !== 'confirmado') {

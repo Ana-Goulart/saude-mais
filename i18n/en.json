@@ -58,7 +58,8 @@
   },
   "rodape": {
     "emergencia": "In an emergency, call 192 (SAMU).",
-    "dados": "Tech Girls Hackathon project. All data is fictional."
+    "dados": "Tech Girls Hackathon project. All data is fictional.",
+    "area_unidade": "Health unit staff area"
   },
   "erro": {
     "pagina": "Page not found."
@@ -316,5 +317,12 @@
       "volte_amanha": "Come back tomorrow.",
       "tome_remedio": "Take this medicine as prescribed."
     }
+  },
+  "movimento": {
+    "baixo": "Low crowding at {hora}",
+    "medio": "Medium crowding at {hora}",
+    "alto": "High crowding at {hora}",
+    "sem_info": "No recent information about crowding",
+    "aviso_alto": "If you need care, come anyway. Serious cases are seen first. In an emergency, call 192."
   }
 }

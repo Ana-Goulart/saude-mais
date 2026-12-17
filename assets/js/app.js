@@ -34,10 +34,11 @@
     'cidade': telaCidade,
     'inicio': telaInicio,
     'onde-ir': TELA_ONDE_IR.mostrar,        // triagem (critérios em triagem.js)
-    'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=UPA
+    'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=upa
     'unidade': TELAS_UNIDADES.detalhe,      // #/unidade/3
     'noticias': function () { telaConstrucao('inicio.noticias', false); },
-    'cartoes': TELA_CARTOES.mostrar         // cartões de comunicação (funcionam sem cidade)
+    'cartoes': TELA_CARTOES.mostrar,        // cartões de comunicação (funcionam sem cidade)
+    'painel': TELA_PAINEL.mostrar           // painel das unidades: #/painel, #/painel/login...
   };
   const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'unidade', 'noticias'];
 

@@ -57,12 +57,14 @@ saude-mais/
 │       ├── i18n.js       Sistema de tradução
 │       ├── cidades.js    Lista de estados e cidades
 │       ├── dados.js      Busca as unidades (API ou reserva)
+│       ├── movimento.js  Indicador "Movimento agora" das UPAs (validade e textos)
 │       ├── unidades.js   Telas de lista e detalhe das unidades
 │       ├── triagem.js    CRITÉRIOS do "Onde devo ir?" (para revisão profissional)
 │       ├── onde-ir.js    Tela do "Onde devo ir?" (perguntas e resultados)
 │       ├── voz.js        Leitura em voz alta (speechSynthesis)
 │       ├── acessibilidade.js  A+, "Ouvir esta tela" e "Preciso de ajuda"
 │       ├── cartoes.js    Cartões de comunicação
+│       ├── painel.js     Painel das unidades (login, equipe, movimento, cadastros)
 │       └── app.js        Navegação entre telas
 ├── i18n/                 Textos em cada idioma (pt, en, es, fr, ht) + idiomas.json
 ├── data/
@@ -70,8 +72,17 @@ saude-mais/
 ├── icons/                Ícones do app
 ├── api/
 │   ├── config.example.php  Modelo das credenciais do banco
-│   ├── db.php              Conexão com o banco (PDO)
-│   └── unidades.php        Lista de unidades em JSON
+│   ├── db.php              Conexão com o banco (PDO) — interno
+│   ├── auth.php            Sessão, login, CSRF e validação do painel — interno
+│   ├── unidades.php        Lista de unidades em JSON (pública)
+│   ├── sessao.php          Situação da sessão do painel + token CSRF
+│   ├── login.php           Entrar no painel
+│   ├── logout.php          Sair do painel
+│   └── painel/
+│       ├── profissionais.php  Listar, cadastrar, editar e remover profissionais
+│       ├── presenca.php       "Presente hoje" / "Não atende hoje"
+│       ├── movimento.php      Movimento agora (só UPAs)
+│       └── unidade.php        Horário, telefone e serviços da unidade
 └── sql/
     ├── schema.sql        Cria as tabelas
     └── seed.sql          Dados de exemplo (fictícios)
@@ -91,6 +102,8 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 | `#/onde-ir` | "Onde devo ir?" (perguntas e resultado na mesma tela) |
 | `#/cartoes` | Cartões de comunicação |
 | `#/noticias` | Em construção |
+| `#/painel/login` | Login do painel das unidades (link "Área da unidade" no rodapé) |
+| `#/painel` | Painel: equipe de hoje. Abas: `#/painel/movimento`, `#/painel/profissionais`, `#/painel/unidade` |
 
 ### "Onde devo ir?"
 
@@ -221,6 +234,83 @@ Servem para quando ninguém na unidade fala a língua da pessoa: ela mostra a te
   2. **Falar com a minha unidade de saúde:** mostra cada unidade com horário e "aberta/fechada agora" e, depois, o botão de ligar.
   3. **Pedir ajuda a um familiar:** abre o WhatsApp (`https://wa.me/?text=…`) com uma mensagem pronta na língua da pessoa: "Preciso de ajuda com a minha saúde. Pode me ligar?"
 
+### Movimento agora (só UPAs)
+
+A UPA informa no painel se o movimento está 🟢 **Baixo**, 🟡 **Médio** ou 🔴 **Alto**. O site do cidadão mostra:
+
+| Situação | O que aparece |
+|---|---|
+| Baixo ou Médio, registrado há **até 2 horas** | "🟢 Movimento baixo às 14h20" (ou médio) |
+| Alto, registrado há **até 1 hora** | "🔴 Movimento alto às 14h20" + aviso fixo: "Se você precisa de atendimento, venha mesmo assim. Casos graves são atendidos primeiro. Em emergência, ligue 192." |
+| Vencido ou nunca informado | "⚪ Sem informação recente sobre o movimento" (sem cor) |
+
+- O texto fica sempre no passado, com o horário do registro.
+- Sempre aparecem cor, ícone e palavra juntos, para quem não distingue cores.
+- **Onde aparece:** na lista de unidades, no detalhe da UPA e nos resultados **UPA** e **Urgente** do "Onde devo ir?". **Nunca** no resultado 192.
+- **Ordem das UPAs:**
+  1. Primeiro as que têm alguém que fala o idioma da pessoa, confirmado hoje.
+  2. Entre as empatadas, as de movimento mais baixo ("sem informação" fica entre Médio e Alto).
+  3. **Nenhuma UPA é escondida** por causa do movimento.
+- A validade é conferida no próprio site (`assets/js/movimento.js`). O servidor manda há quantos minutos foi o registro, para não depender do relógio do celular.
+
+## Painel das unidades (`#/painel`)
+
+Usado **só pelas equipes das unidades**. O cidadão continua sem cadastro e sem login. O painel fica em português; os textos estão em `i18n/pt.json`, na seção `painel`, prontos para tradução.
+
+| Aba | O que faz |
+|---|---|
+| **Equipe de hoje** | Cada profissional tem os botões grandes **"Presente hoje"** e **"Não atende hoje"**. Cada toque já grava (`presente_hoje` e `atualizado_em`). **"Confirmar equipe de hoje"** grava todos de uma vez. Quem ainda não foi confirmado hoje aparece com a última marcação como sugestão (borda tracejada). |
+| **Movimento agora** | Só nas UPAs. Três botões grandes 🟢 Baixo / 🟡 Médio / 🔴 Alto. Mostra o último registro e até quando ele aparece no site. |
+| **Profissionais** | Cadastrar, editar e remover: função, turno e idiomas. O nome é opcional e **nunca** aparece no site nem na API pública. |
+| **Dados da unidade** | Telefone, dias e horário de funcionamento (ou 24 horas) e serviços oferecidos. |
+
+Nas trocas de turno (**7h, 13h e 19h**), aparece no topo, de 30 minutos antes até 1 hora depois: "Troca de turno: Atualize a equipe e o movimento de agora."
+
+### Usuários de demonstração
+
+> ⚠️ **CREDENCIAIS SÓ DE DEMONSTRAÇÃO.** Elas estão escritas neste README, que é público. Antes de usar o painel com dados reais, **troque todas as senhas** (veja abaixo) ou apague esses usuários.
+
+Todos usam a senha **`Demo@2026`**:
+
+| Usuário | Unidade |
+|---|---|
+| `ubs.jardim` | UBS Jardim das Flores |
+| `ubs.vila` | UBS Vila Esperança |
+| `ubs.centro` | UBS Centro |
+| `ubs.belavista` | UBS Bela Vista |
+| `ubs.recanto` | UBS Recanto Verde |
+| `upa.norte` | UPA Norte |
+| `upa.sul` | UPA Sul |
+| `hospital` | Hospital Municipal |
+| `consultorio.rua` | Consultório na Rua — Equipe Centro |
+| `ceo` | CEO |
+
+**Como trocar uma senha:**
+
+1. No cPanel, abra o **Terminal**, se a sua conta tiver.
+2. Rode o comando abaixo, trocando `NovaSenha` pela senha nova:
+   `php -r 'echo password_hash("NovaSenha", PASSWORD_DEFAULT), PHP_EOL;'`
+3. Copie o resultado, que começa com `$2y$`.
+4. No phpMyAdmin, abra a tabela `usuarios_painel` e cole esse resultado no campo `senha_hash` do usuário.
+
+**Nunca** grave a senha pura nesse campo. Uma tela "trocar senha" no próprio painel fica como melhoria futura.
+
+### Segurança do painel
+
+| Proteção | Como funciona |
+|---|---|
+| **Senhas** | Guardadas só como hash: `password_hash` para criar, `password_verify` para conferir. |
+| **Sessão** | Sessão PHP. O cookie é **HttpOnly** (o JavaScript não lê), **Secure** (só em https) e **SameSite=Strict** (não é enviado a partir de outros sites). O id da sessão é trocado no login (`session_regenerate_id`). A sessão termina sozinha depois de 2 horas sem uso. |
+| **CSRF** | Toda ação que altera dados exige POST com JSON e o cabeçalho `X-CSRF-Token`, cujo valor vem de `api/sessao.php`. O login também exige o token. |
+| **Tentativas de login** | **5 erros** do mesmo usuário e IP em 15 minutos bloqueiam esse usuário e IP por **15 minutos**. **20 erros** do mesmo IP, somando todos os usuários, bloqueiam o IP. A mensagem de erro é sempre a mesma, para ninguém descobrir quais usuários existem. |
+| **Só a própria unidade** | A unidade vem da **sessão**, nunca do navegador. Toda alteração confere no servidor se o profissional é daquela unidade. Um id de outra unidade dá "não encontrado" e nada é gravado. |
+| **Banco** | PDO com prepared statements em tudo. Todos os campos são validados e têm limite: listas fixas para função, turno, dias e nível; tamanho máximo para os textos; formato para telefone e horário. |
+| **Arquivos internos** | O `.htaccess` bloqueia `sql/`, arquivos ocultos, `api/config.php`, `api/db.php`, `api/auth.php` e arquivos `.md` e `.sql`. |
+
+> 🔒 **O painel só funciona em https.** O cookie é "Secure", então em `http://` o login parece não funcionar. Ative o SSL antes (veja "Publicar na HostGator").
+
+**Limitação:** o horário da unidade não pode passar da meia-noite (ex.: 19h às 7h). Unidades que funcionam à noite devem marcar "Funciona 24 horas".
+
 ## Testar no computador (só as telas)
 
 O site precisa ser aberto **por um servidor**: abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia a leitura dos arquivos de idioma.
@@ -256,6 +346,16 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 4. Toque em **Preciso de ajuda** e teste as 3 opções.
 5. Desligue a internet (F12 → Network → Offline) e abra os cartões de novo: eles continuam funcionando.
 
+**O que testar no movimento e no painel (no computador):**
+
+1. Em **Unidades de saúde**, filtre o tipo **UPA**. Deve aparecer:
+   - na UPA Norte, "🟢 Movimento baixo às…";
+   - na UPA Sul, "🔴 Movimento alto às…", com o aviso para vir mesmo assim.
+
+   Na reserva, os horários são calculados na hora: 25 e 40 minutos atrás.
+2. No "Onde devo ir?", responda **Sim** na 1ª pergunta. O resultado 192 **não** mostra movimento.
+3. Toque em **"Área da unidade"** no rodapé. Sem PHP, o painel explica que só funciona na hospedagem. Para testar o painel de verdade, siga "Testar o painel", mais abaixo.
+
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
 ---
@@ -271,7 +371,9 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 4. Clique no banco `seuusuario_saudemais` na coluna da esquerda.
 5. Vá na aba **Importar** → escolha o arquivo **`sql/schema.sql`** → clique em **Executar**.
 6. Repita o passo 5 com o arquivo **`sql/seed.sql`**.
-7. Pronto: na aba **Estrutura** devem aparecer as tabelas `idiomas`, `unidades`, `servicos`, `unidade_servico`, `profissionais`, `profissional_idioma`, `usuarios_painel` e `noticias`.
+7. Pronto: na aba **Estrutura** devem aparecer as tabelas `idiomas`, `unidades`, `servicos`, `unidade_servico`, `profissionais`, `profissional_idioma`, `usuarios_painel`, `tentativas_login` e `noticias`.
+
+> 🔁 **Já tinha instalado uma etapa anterior?** Importe de novo o `schema.sql` e depois o `seed.sql`. A Etapa 5 criou colunas e tabelas novas (movimento, login por usuário, tentativas de login).
 
 > ⚠️ Importar o `schema.sql` de novo **apaga todos os dados** do Saúde+ e recria as tabelas vazias.
 
@@ -286,7 +388,8 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 | `profissionais` | Equipe de cada unidade: função e turno |
 | `profissional_idioma` | Idiomas que cada profissional fala |
 | `noticias` | Notícias; as traduções da mesma notícia têm o mesmo `grupo_id` |
-| `usuarios_painel` | Login das equipes no painel (senha guardada com criptografia) |
+| `usuarios_painel` | Login das equipes no painel: 1 usuário por unidade; senha guardada só como hash |
+| `tentativas_login` | Erros de login recentes (para o bloqueio de 15 minutos) |
 
 ---
 
@@ -307,13 +410,23 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 - API: `https://seudominio.com/api/unidades.php` → deve mostrar um texto em JSON com 10 unidades.
 - Filtro por idioma: `https://seudominio.com/api/unidades.php?idioma=ht` → só unidades com alguém que fala crioulo haitiano.
 - Filtro por tipo: `.../api/unidades.php?tipo=upa` (tipos: `ubs`, `upa`, `hospital`, `ceo`, `consultorio_rua`)
-- Segurança: `https://seudominio.com/sql/schema.sql` deve dar **erro 404** (bloqueado pelo `.htaccess`).
+- Segurança: `https://seudominio.com/sql/schema.sql` e `https://seudominio.com/api/auth.php` devem dar **erro 404** (bloqueados pelo `.htaccess`).
+- Movimento: em `.../api/unidades.php?tipo=upa`, cada UPA traz `"movimento"` com `nivel`, `em` e `minutos_atras`.
+
+**Testar o painel (na HostGator, com https):**
+
+1. No rodapé do site, toque em **"Área da unidade"** e entre com `upa.norte` / `Demo@2026`.
+2. **Equipe de hoje:** toque em "Não atende hoje" num profissional. Em outra aba do navegador, abra a UPA Norte no site: a situação dessa pessoa muda depois de, no máximo, 5 minutos (ou na hora, se você recarregar a página).
+3. **Movimento agora:** toque em 🔴 Alto. No site, a UPA Norte passa a mostrar "Movimento alto às …" com o aviso.
+4. **Profissionais:** cadastre alguém com o idioma Kreyòl e depois remova.
+5. **Bloqueio:** saia e erre a senha 5 vezes. Na 6ª tentativa, mesmo com a senha certa, deve aparecer "Muitas tentativas erradas…".
+6. Entre com `ubs.centro`: a aba "Movimento agora" não aparece.
 
 Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => true` no `config.php` para ver o detalhe. **Depois volte para `false`.**
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v4'` → `'v5'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v5'` → `'v6'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -322,6 +435,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v4'` → `'v5'`, 
 - O `api/config.php` (senha do banco) **não vai para o Git**: está no `.gitignore`.
 - A API usa **PDO com prepared statements**, o que protege contra ataques de "SQL injection".
 - O cidadão não cria conta e nenhum dado pessoal dele é guardado no servidor. As respostas do "Onde devo ir?" não são salvas em lugar nenhum. O idioma e a cidade escolhidos ficam apenas no próprio celular (localStorage).
+- Os nomes dos profissionais (opcionais) ficam só no painel. A API pública não os envia.
 - Nesta versão, todos os dados são fictícios.
 
 ---
@@ -332,7 +446,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v4'` → `'v5'`, 
 - [x] **Etapa 2 — Unidades de saúde:** lista com filtros por idioma e tipo, selo "Fala [idioma]", detalhe com "Quem fala sua língua", reserva `data/unidades.json`.
 - [x] **Etapa 3 — "Onde devo ir?" + disponibilidade diária:** triagem 192/UPA/UBS com critérios em `triagem.js`, CVV 188, disponibilidade "hoje" dos profissionais.
 - [x] **Etapa 4 — Cartões de comunicação + acessibilidade:** cartões em 7 categorias (corpo e escala de dor), A+, "Ouvir esta tela", "Preciso de ajuda", resultado "Urgente", odontologia (saúde bucal, CEO, urgência odontológica) e Consultório na Rua.
+- [x] **Etapa 5 — Painel das unidades + movimento das UPAs:** login seguro por unidade, equipe de hoje, movimento agora, cadastro de profissionais e dados da unidade; indicador de movimento no site do cidadão.
 - [ ] **Revisão dos critérios da triagem por profissional de saúde** (`assets/js/triagem.js`)
 - [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
-- [ ] Painel das unidades (login das equipes e cadastro de dados)
 - [ ] Revisão das traduções por pessoas fluentes, principalmente o crioulo haitiano

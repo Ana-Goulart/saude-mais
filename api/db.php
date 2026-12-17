@@ -5,6 +5,12 @@
  */
 declare(strict_types=1);
 
+// Arquivo interno: só pode ser incluído por outros arquivos, nunca aberto pelo navegador.
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
 /** Envia uma resposta JSON e encerra. */
 function responder_json(int $status, array $dados): void
 {

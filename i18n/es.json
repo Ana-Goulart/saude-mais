@@ -58,7 +58,8 @@
   },
   "rodape": {
     "emergencia": "En caso de emergencia, llama al 192 (SAMU).",
-    "dados": "Proyecto del Hackathon Tech Girls. Todos los datos son ficticios."
+    "dados": "Proyecto del Hackathon Tech Girls. Todos los datos son ficticios.",
+    "area_unidade": "Área de la unidad"
   },
   "erro": {
     "pagina": "Página no encontrada."
@@ -316,5 +317,12 @@
       "volte_amanha": "Vuelva mañana.",
       "tome_remedio": "Tome este medicamento según la receta."
     }
+  },
+  "movimento": {
+    "baixo": "Poca gente a las {hora}",
+    "medio": "Afluencia media a las {hora}",
+    "alto": "Mucha gente a las {hora}",
+    "sem_info": "Sin información reciente sobre la afluencia",
+    "aviso_alto": "Si necesitas atención, ven de todos modos. Los casos graves se atienden primero. En una emergencia, llama al 192."
   }
 }

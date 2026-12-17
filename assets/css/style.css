@@ -855,3 +855,116 @@ body.com-sobreposicao { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* =========================================================
+   Etapa 5 — Movimento das UPAs e painel das unidades
+   ========================================================= */
+
+/* ---------- Indicador de movimento (site do cidadão) ----------
+   Sempre cor + ícone + palavra: quem não distingue cores lê a palavra. */
+.movimento {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-top: 10px; padding: 10px 12px;
+  border-radius: 12px; border: 2px solid;
+  font-weight: 700; color: var(--texto);
+}
+.movimento-linha { display: flex; align-items: center; gap: 8px; }
+.movimento-icone { font-size: 1.2em; line-height: 1; }
+.movimento-aviso { font-weight: 500; font-size: .98rem; }
+.mov-baixo    { background: #E3F4EA; border-color: #17663D; }
+.mov-medio    { background: #FFF6D6; border-color: #9A6B00; }
+.mov-alto     { background: #FDE7E7; border-color: var(--vermelho); }
+.mov-sem_info { background: var(--branco); border-color: #8A8198; font-weight: 500; color: var(--texto-suave); }
+.bloco-movimento { margin: 12px 0 4px; }
+.bloco-movimento .movimento { font-size: 1.1rem; }
+
+/* ---------- Link discreto no rodapé ---------- */
+.rodape .link-painel { color: var(--texto-suave); font-size: .9rem; }
+
+/* ---------- Painel ---------- */
+.painel h1 { margin-top: 4px; }
+.painel-sobre { margin: 0; color: var(--texto-suave); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .9rem; }
+.painel-conta { color: var(--texto-suave); margin: 4px 0 12px; }
+.botao-link {
+  font: inherit; color: var(--roxo); background: none; border: 0; padding: 8px 4px;
+  text-decoration: underline; cursor: pointer; min-height: 44px;
+}
+.lembrete-turno {
+  margin: 0 0 16px; padding: 14px 16px; border-radius: 12px;
+  background: var(--aviso-fundo); border: 2px solid var(--aviso-borda); font-size: 1.1rem;
+}
+.abas-painel { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.abas-painel .aba {
+  flex: 1 1 auto; min-height: 48px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--roxo); border-radius: 999px;
+  color: var(--roxo); background: var(--branco); font-weight: 700; text-decoration: none;
+}
+.abas-painel .aba-atual { color: var(--branco); background: var(--roxo); }
+
+.painel-msg:empty { display: none; }
+.painel-msg { padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+.painel-msg.msg-ok   { background: #E3F4EA; color: #0F4A2B; border: 2px solid #17663D; }
+.painel-msg.msg-erro { background: #FDE7E7; color: var(--vermelho-escuro); border: 2px solid var(--vermelho); }
+.nota { color: var(--texto-suave); font-size: .95rem; }
+
+/* Equipe de hoje */
+.lista-equipe, .lista-prof-painel { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
+.membro-equipe, .prof-painel {
+  padding: 14px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra);
+  border-left: 6px solid #8A8198;
+}
+.membro-equipe.membro-confirmado { border-left-color: var(--verde); }
+.membro-info { display: flex; flex-direction: column; gap: 2px; }
+.membro-funcao { font-size: 1.15rem; }
+.membro-situacao { margin: 8px 0; font-weight: 600; }
+.membro-situacao.sit-ok { color: #0F4A2B; }
+.membro-situacao.sit-pendente { color: #7A5200; }
+.botoes-presenca { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.botao-presenca {
+  min-height: 64px; padding: 10px; font: inherit; font-size: 1.1rem; font-weight: 700;
+  border-radius: 12px; border: 3px solid #8A8198; background: var(--branco); color: var(--texto); cursor: pointer;
+}
+.botao-presente[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--branco); }
+.botao-ausente[aria-pressed="true"]  { background: #5A5266; border-color: #5A5266; color: var(--branco); }
+/* Escolha ainda não confirmada hoje (sugestão do último registro): tracejada */
+.botao-presenca.sugestao[aria-pressed="true"] { border-style: dashed; opacity: .8; }
+.barra-confirmar { display: grid; gap: 10px; position: sticky; bottom: var(--espaco-samu); background: var(--fundo); padding: 8px 0; }
+.botao-confirmar { background: var(--verde); border-color: var(--verde); }
+.botao-confirmar:hover { background: #0F4A2B; border-color: #0F4A2B; }
+
+/* Movimento agora (painel) */
+.botoes-movimento { display: grid; gap: 12px; margin: 16px 0; }
+.botao-movimento {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 80px; font: inherit; font-size: 1.5rem; font-weight: 800;
+  border-radius: var(--raio); border: 3px solid; color: var(--texto); cursor: pointer;
+}
+.botao-movimento .movimento-icone { font-size: 1.6rem; }
+.botao-movimento[aria-pressed="true"] { outline: 4px solid var(--roxo-escuro); outline-offset: 3px; }
+.botao-movimento[aria-pressed="true"]::after { content: "✔"; }
+.movimento-atual { font-size: 1.1rem; font-weight: 600; }
+
+/* Formulários do painel */
+.form-painel { display: grid; gap: 8px; margin: 16px 0; }
+.form-painel label { font-weight: 700; margin-top: 8px; }
+.form-painel input[type="text"], .form-painel input[type="password"], .form-painel input[type="tel"],
+.form-painel input[type="time"], .form-painel select {
+  font: inherit; font-size: 1.1rem; min-height: 52px; padding: 8px 12px;
+  border: 2px solid var(--lilas-medio); border-radius: 12px; background: var(--branco); color: var(--texto);
+}
+.form-painel fieldset { border: 2px solid var(--lilas-medio); border-radius: 12px; padding: 12px; margin: 8px 0; display: grid; gap: 6px; }
+.form-painel legend { font-weight: 800; padding: 0 6px; }
+.form-painel .marcar { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 44px; margin: 0; }
+.form-painel .marcar input { width: 24px; height: 24px; flex: none; }
+.form-painel h3 { margin: 8px 0 0; }
+.form-profissional { padding: 16px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); }
+.linha-horas { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
+.linha-horas label { margin: 0; }
+.botoes-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.botoes-form .botao { width: auto; flex: 1 1 140px; }
+.botao-pequeno { min-height: 48px; font-size: 1.05rem; }
+.botao-perigo { color: var(--vermelho-escuro); background: var(--branco); border-color: var(--vermelho); }
+.botao-perigo:hover { color: var(--branco); background: var(--vermelho); border-color: var(--vermelho); }
+/* "hidden" sempre esconde, mesmo em elementos com display: grid/flex */
+.painel [hidden] { display: none !important; }

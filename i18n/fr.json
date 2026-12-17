@@ -58,7 +58,8 @@
   },
   "rodape": {
     "emergencia": "En cas d'urgence, appelez le 192 (SAMU).",
-    "dados": "Projet du Hackathon Tech Girls. Toutes les données sont fictives."
+    "dados": "Projet du Hackathon Tech Girls. Toutes les données sont fictives.",
+    "area_unidade": "Espace des centres de santé"
   },
   "erro": {
     "pagina": "Page introuvable."
@@ -316,5 +317,12 @@
       "volte_amanha": "Revenez demain.",
       "tome_remedio": "Prenez ce médicament selon l'ordonnance."
     }
+  },
+  "movimento": {
+    "baixo": "Affluence faible à {hora}",
+    "medio": "Affluence moyenne à {hora}",
+    "alto": "Forte affluence à {hora}",
+    "sem_info": "Pas d'information récente sur l'affluence",
+    "aviso_alto": "Si vous avez besoin de soins, venez quand même. Les cas graves sont pris en charge en premier. En cas d'urgence, appelez le 192."
   }
 }
