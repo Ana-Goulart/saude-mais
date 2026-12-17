@@ -20,6 +20,8 @@
   --raio: 16px;
   --sombra: 0 2px 8px rgba(63, 29, 105, .12);
   --altura-samu: 72px;
+  /* espaço total que a barra do SAMU ocupa no fim da tela (+ folga) */
+  --espaco-samu: calc(var(--altura-samu) + 24px + env(safe-area-inset-bottom, 0px));
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
 
@@ -38,9 +40,12 @@ body {
   line-height: 1.5;
   color: var(--texto);
   background: var(--fundo);
-  /* espaço para o botão do SAMU não cobrir o conteúdo */
-  padding-bottom: calc(var(--altura-samu) + env(safe-area-inset-bottom, 0px));
+  /* espaço para o botão do SAMU não cobrir o rodapé */
+  padding-bottom: var(--espaco-samu);
 }
+
+/* Ao navegar com Tab, a página rola deixando o item fora da área do SAMU */
+html { scroll-padding-bottom: var(--espaco-samu); }
 
 h1, h2 { line-height: 1.25; margin: 0 0 .5em; }
 h1 { font-size: 1.75rem; color: var(--roxo-escuro); }
@@ -127,6 +132,8 @@ main {
   max-width: 640px;
   margin: 0 auto;
   padding: 24px 16px 32px;
+  /* nenhuma tela termina escondida atrás da barra fixa do 192 */
+  padding-bottom: calc(32px + var(--espaco-samu));
 }
 main:focus { outline: none; }
 .tela h1:focus { outline: none; }
@@ -310,10 +317,188 @@ main:focus { outline: none; }
 .samu-num { font-size: 1.5rem; font-weight: 900; letter-spacing: .02em; }
 .samu-rotulo { font-size: .95rem; font-weight: 600; }
 
+/* =========================================================
+   Etapa 2 — Unidades de saúde
+   ========================================================= */
+:root {
+  --verde: #17663D;          /* selo "fala sua língua" (contraste 7:1 com branco) */
+  --verde-claro: #E3F4EA;
+}
+
+.link-voltar {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 48px;
+  margin: -8px 0 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-voltar:hover span { text-decoration: underline; }
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: grid; gap: 4px 12px;
+  margin: 16px 0 8px;
+  padding: 16px;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+}
+.filtros .campo { margin: 0 0 8px; }
+.botao-texto {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 4px;
+  font: inherit; font-weight: 700;
+  color: var(--roxo);
+  text-decoration: underline;
+  background: none; border: 0;
+  cursor: pointer;
+}
+.botao-texto:disabled { color: var(--texto-suave); text-decoration: none; cursor: default; opacity: .7; }
+
+.contagem { margin: 16px 0 8px; font-weight: 700; color: var(--texto-suave); }
+
+/* ---------- Cards das unidades ---------- */
+.lista-unidades { display: grid; gap: 14px; }
+
+.cartao-unidade {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 18px;
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: border-color .15s, transform .1s;
+}
+.cartao-unidade:hover { border-color: var(--roxo); }
+.cartao-unidade:active { transform: scale(.99); }
+.cartao-unidade.fala { border-color: var(--verde); border-width: 3px; }
+
+.cartao-unidade-topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.unidade-nome { margin: 4px 0 2px; font-size: 1.3rem; color: var(--roxo-escuro); }
+.unidade-linha { display: flex; gap: 8px; align-items: flex-start; color: var(--texto-suave); }
+.unidade-linha svg { flex: none; margin-top: 3px; color: var(--roxo); }
+
+.tipo-unidade {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: .9rem; font-weight: 700;
+  border-radius: 999px;
+  color: var(--roxo-escuro);
+  background: var(--lilas);
+}
+.tipo-upa      { color: #7A2E00; background: #FFE7D6; }
+.tipo-hospital { color: #0B4A6F; background: #DDF0FB; }
+
+/* Selo "Fala [idioma]" — bem visível */
+.selo-fala {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px 4px 8px;
+  font-size: .95rem; font-weight: 800;
+  color: var(--branco);
+  background: var(--verde);
+  border-radius: 999px;
+}
+
+/* Idiomas da equipe (siglas) */
+.idiomas-equipe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.idiomas-rotulo { font-size: .95rem; color: var(--texto-suave); }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.chip-idioma {
+  display: inline-grid; place-items: center;
+  min-width: 38px; height: 28px;
+  padding: 0 8px;
+  font-size: .85rem; font-weight: 800; letter-spacing: .04em;
+  color: var(--roxo-escuro);
+  background: var(--fundo);
+  border: 2px solid var(--lilas-medio);
+  border-radius: 8px;
+}
+.chip-idioma.chip-destaque { color: var(--branco); background: var(--verde); border-color: var(--verde); }
+
+.vazio-grande { text-align: center; padding: 24px 16px; }
+.vazio-grande h2 { color: var(--roxo-escuro); }
+.vazio .botao { margin-top: 8px; }
+
+/* ---------- Detalhe da unidade ---------- */
+.cabecalho-unidade h1 { margin-top: 10px; }
+
+.info-unidade {
+  margin: 16px 0 8px;
+  padding: 4px 18px;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+}
+.info-unidade > div { padding: 14px 0; border-bottom: 1px solid var(--lilas); }
+.info-unidade > div:last-child { border-bottom: 0; }
+.info-unidade dt {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 4px;
+  font-size: .95rem; font-weight: 700; color: var(--roxo);
+}
+.info-unidade dd { margin: 0; font-size: 1.1rem; }
+.info-unidade .menor { font-size: .95rem; color: var(--texto-suave); }
+.botao-ligar { margin-top: 6px; font-size: 1.15rem; }
+
+.bloco { margin-top: 28px; }
+.bloco h2 { color: var(--roxo-escuro); }
+
+.lista-servicos {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 8px;
+}
+.lista-servicos li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 14px;
+  background: var(--branco);
+  border-radius: 10px;
+}
+.lista-servicos svg { flex: none; margin-top: 3px; color: var(--verde); }
+
+.grupo-idioma {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+}
+.grupo-idioma.grupo-meu { border-color: var(--verde); border-width: 3px; background: var(--verde-claro); }
+.grupo-idioma-titulo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+.nome-nativo { font-weight: 500; color: var(--texto-suave); }
+.selo-sua-lingua {
+  padding: 2px 10px;
+  font-size: .85rem; font-weight: 800;
+  color: var(--branco); background: var(--verde);
+  border-radius: 999px;
+}
+.grupo-idioma .vazio { margin: 0; }
+
+.lista-profissionais { margin: 0; padding: 0; list-style: none; }
+.lista-profissionais li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--lilas);
+}
+.lista-profissionais li:first-child { border-top: 0; }
+.prof-funcao { font-weight: 700; }
+.prof-turno { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-suave); }
+
+.tela-unidade > .botao { margin-top: 32px; }
+
 /* ---------- Telas maiores (tablet / computador) ---------- */
 @media (min-width: 600px) {
   h1 { font-size: 2rem; }
   .lista-idiomas { grid-template-columns: 1fr 1fr; }
+  .filtros { grid-template-columns: 1fr 1fr; }
+  .filtros .botao-texto { grid-column: 1 / -1; }
+  :root { --espaco-samu: calc(var(--altura-samu) + 40px); } /* barra flutua 16px acima do fim */
   .samu { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%);
           min-height: var(--altura-samu); padding: 8px 32px; border-radius: 999px; }
 }

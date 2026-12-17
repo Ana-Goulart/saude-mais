@@ -3,16 +3,29 @@
     "nome": "Saúde+",
     "slogan": "Le guide santé de votre ville, dans toutes les langues."
   },
-  "acess": { "pular": "Aller au contenu" },
-  "header": { "idioma": "Langue", "ir_inicio": "Saúde+, aller à l'accueil" },
+  "acess": {
+    "pular": "Aller au contenu"
+  },
+  "header": {
+    "idioma": "Langue",
+    "ir_inicio": "Saúde+, aller à l'accueil"
+  },
   "samu": {
     "botao": "192 — SAMU",
     "rotulo": "Urgence : appelez maintenant",
     "aria": "Urgence : appeler le SAMU (ambulance), numéro 192"
   },
-  "aviso": { "sintomas": "Ce site vous oriente, mais il ne remplace pas un professionnel de santé." },
-  "comum": { "voltar": "Retour", "continuar": "Continuer", "em_breve": "Bientôt" },
-  "boas_vindas": { "escolha": "Choisissez votre langue" },
+  "aviso": {
+    "sintomas": "Ce site vous oriente, mais il ne remplace pas un professionnel de santé."
+  },
+  "comum": {
+    "voltar": "Retour",
+    "continuar": "Continuer",
+    "em_breve": "Bientôt"
+  },
+  "boas_vindas": {
+    "escolha": "Choisissez votre langue"
+  },
   "cidade": {
     "titulo": "Où êtes-vous ?",
     "subtitulo": "Choisissez l'État et la ville pour voir les informations de santé locales.",
@@ -41,5 +54,101 @@
     "emergencia": "En cas d'urgence, appelez le 192 (SAMU).",
     "dados": "Projet du Hackathon Tech Girls. Toutes les données sont fictives."
   },
-  "erro": { "pagina": "Page introuvable." }
+  "erro": {
+    "pagina": "Page introuvable."
+  },
+  "unidades": {
+    "filtros": "Filtres",
+    "filtro_idioma": "Langue parlée par l'équipe",
+    "filtro_tipo": "Type de centre",
+    "todos_idiomas": "Toutes les langues",
+    "todos_tipos": "Tous les types",
+    "limpar": "Effacer les filtres",
+    "total_um": "1 centre trouvé",
+    "total_varios": "{n} centres trouvés",
+    "fala": "Parle français",
+    "idiomas_equipe": "Langues de l'équipe",
+    "vazio_titulo": "Aucun centre trouvé",
+    "vazio_texto": "Aucun centre ne correspond à ces filtres. Voulez-vous voir tous les centres ?",
+    "ver_todas": "Voir tous les centres",
+    "carregando": "Chargement des centres…",
+    "erro": "Impossible de charger les centres. Vérifiez votre connexion internet et réessayez.",
+    "tentar": "Réessayer"
+  },
+  "unidade": {
+    "endereco": "Adresse",
+    "telefone": "Téléphone",
+    "ligar": "Appeler : {telefone}",
+    "horario": "Horaires d'ouverture",
+    "especialidades": "Spécialités",
+    "exames": "Examens",
+    "servicos": "Autres services",
+    "quem_fala": "Qui parle votre langue",
+    "quem_fala_desc": "Professionnels de ce centre, regroupés par langue parlée.",
+    "sua_lingua": "Votre langue",
+    "ninguem_fala": "Ce centre n'a pas encore de professionnels qui parlent {idioma}.",
+    "aviso_horarios": "Les horaires des professionnels peuvent changer. Appelez avant d'y aller.",
+    "voltar_lista": "Retour à la liste",
+    "nao_encontrada": "Centre introuvable."
+  },
+  "tipos": {
+    "UBS": "UBS (centre de santé)",
+    "UPA": "UPA (urgences 24 h/24)",
+    "HOSPITAL": "Hôpital"
+  },
+  "dias": {
+    "seg_sex": "Du lundi au vendredi",
+    "seg_sab": "Du lundi au samedi",
+    "todos": "Tous les jours"
+  },
+  "horario": {
+    "intervalo": "{dias}, de {abre} à {fecha}",
+    "24h": "Ouvert 24 h/24, tous les jours"
+  },
+  "turnos": {
+    "manha": "Matin",
+    "tarde": "Après-midi",
+    "noite": "Nuit",
+    "integral": "Matin et après-midi"
+  },
+  "funcoes": {
+    "medico": "Médecin",
+    "enfermeiro": "Infirmier(ère)",
+    "tecnico_enfermagem": "Aide-soignant(e)",
+    "dentista": "Dentiste",
+    "psicologo": "Psychologue",
+    "agente_saude": "Agent(e) de santé communautaire",
+    "farmaceutico": "Pharmacien(ne)",
+    "recepcao": "Accueil",
+    "interprete": "Interprète"
+  },
+  "servicos": {
+    "clinica_geral": "Médecine générale",
+    "pediatria": "Pédiatrie (enfants)",
+    "ginecologia": "Gynécologie et obstétrique",
+    "odontologia": "Soins dentaires (dentiste)",
+    "saude_mental": "Santé mentale (psychologie)",
+    "cardiologia": "Cardiologie (cœur)",
+    "ortopedia": "Orthopédie (os)",
+    "urgencia": "Urgences",
+    "vacinacao": "Vaccination",
+    "pre_natal": "Suivi de grossesse",
+    "curativos": "Pansements",
+    "farmacia": "Pharmacie (médicaments gratuits)",
+    "exame_sangue": "Prise de sang",
+    "exame_urina": "Analyse d'urine",
+    "teste_rapido": "Tests rapides (VIH, syphilis, hépatites)",
+    "preventivo": "Frottis (dépistage du col)",
+    "raio_x": "Radiographie",
+    "eletrocardiograma": "Électrocardiogramme (ECG)",
+    "ultrassom": "Échographie",
+    "tomografia": "Scanner (tomodensitométrie)"
+  },
+  "idiomas": {
+    "pt": "Portugais",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "fr": "Français",
+    "ht": "Créole haïtien"
+  }
 }

@@ -47,7 +47,7 @@ CREATE TABLE unidades (
   uf                 CHAR(2)      NOT NULL DEFAULT 'MG',
   cep                VARCHAR(9)   NULL,
   telefone           VARCHAR(20)  NULL,
-  dias_funcionamento ENUM('seg-sex','seg-sab','todos') NOT NULL DEFAULT 'seg-sex',
+  dias_funcionamento ENUM('seg_sex','seg_sab','todos') NOT NULL DEFAULT 'seg_sex',
   hora_abertura      TIME         NULL,          -- NULL quando funciona 24h
   hora_fechamento    TIME         NULL,
   funciona_24h       TINYINT(1)   NOT NULL DEFAULT 0,
@@ -63,7 +63,7 @@ CREATE TABLE unidades (
 
 -- ---------------------------------------------------------
 -- Especialidades, exames e outros serviços
--- "codigo" é um identificador fixo (ex.: 'pediatria') que o site
+-- "codigo" é um identificador fixo (ex.: 'pediatria', 'raio_x') que o site
 -- usa para mostrar o nome traduzido; "nome" é o nome em português.
 -- ---------------------------------------------------------
 CREATE TABLE servicos (
@@ -87,8 +87,8 @@ CREATE TABLE unidade_servico (
 
 -- ---------------------------------------------------------
 -- Profissionais (nomes SEMPRE fictícios nesta versão)
--- funcao: medico, enfermeiro, tecnico-enfermagem, dentista,
---         psicologo, agente-saude, farmaceutico, recepcao, interprete
+-- funcao: medico, enfermeiro, tecnico_enfermagem, dentista,
+--         psicologo, agente_saude, farmaceutico, recepcao, interprete
 -- turno:  manha, tarde, noite, integral (manhã + tarde)
 -- ---------------------------------------------------------
 CREATE TABLE profissionais (

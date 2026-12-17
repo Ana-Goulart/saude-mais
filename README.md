@@ -56,8 +56,12 @@ saude-mais/
 │   └── js/
 │       ├── i18n.js       Sistema de tradução
 │       ├── cidades.js    Lista de estados e cidades
+│       ├── dados.js      Busca as unidades (API ou reserva)
+│       ├── unidades.js   Telas de lista e detalhe das unidades
 │       └── app.js        Navegação entre telas
 ├── i18n/                 Textos em cada idioma (pt, en, es, fr, ht) + idiomas.json
+├── data/
+│   └── unidades.json     Reserva com os mesmos dados do seed.sql (usada sem PHP)
 ├── icons/                Ícones do app
 ├── api/
 │   ├── config.example.php  Modelo das credenciais do banco
@@ -77,7 +81,39 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 | `#/boas-vindas` | Escolha do idioma |
 | `#/cidade` | Escolha do estado e da cidade |
 | `#/inicio` | Início da cidade (atalhos) |
-| `#/onde-ir`, `#/unidades`, `#/noticias` | Em construção |
+| `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=ht&tipo=UPA`) |
+| `#/unidade/3` | Detalhe da unidade número 3 |
+| `#/onde-ir`, `#/noticias` | Em construção |
+
+### Unidades de saúde
+
+- **Lista:** cada card mostra nome, tipo, bairro, horário e as siglas dos idiomas falados pela equipe. Quando alguém na unidade fala o idioma escolhido no site, aparece um selo verde, por exemplo **"Pale kreyòl"**, e essas unidades vêm primeiro.
+- **Filtros:** idioma falado pela equipe (começa no idioma do site) e tipo de unidade (UBS, UPA, hospital). Os filtros ficam guardados no endereço. Assim, ao voltar do detalhe, a lista continua filtrada.
+- **Detalhe:** endereço, telefone (toque para ligar), horário, especialidades, exames, outros serviços e a seção **"Quem fala sua língua"**, com os profissionais (função e turno) agrupados por idioma. O idioma da pessoa aparece primeiro. Os nomes dos profissionais não são mostrados.
+
+### De onde vêm os dados
+
+1. O site tenta primeiro **`api/unidades.php`**, que lê o MySQL.
+2. Se a API não responder, por exemplo no Live Server (que não roda PHP) ou sem internet, o site usa **`data/unidades.json`** como reserva.
+3. O console do navegador (F12 → Console) mostra qual fonte foi usada:
+   - `[Saúde+] Unidades carregadas da API…`, ou
+   - `[Saúde+] API indisponível… Usando a reserva data/unidades.json`.
+
+> ⚠️ O `data/unidades.json` tem **os mesmos dados do `sql/seed.sql`**. Se você mudar um, mude o outro também.
+
+### Códigos e traduções
+
+Especialidades, exames, serviços, tipos de unidade, turnos, funções e dias da semana são guardados no banco como **códigos** (ex.: `pediatria`, `raio_x`, `manha`, `seg_sex`). O site mostra o nome traduzido que está nos arquivos `i18n/`:
+
+| No banco | Seção no arquivo de idioma |
+|---|---|
+| `servicos.codigo` (ex.: `raio_x`) | `"servicos"` |
+| `unidades.tipo` (`UBS`, `UPA`, `HOSPITAL`) | `"tipos"` |
+| `unidades.dias_funcionamento` (`seg_sex`…) | `"dias"` |
+| `profissionais.funcao` (ex.: `agente_saude`) | `"funcoes"` |
+| `profissionais.turno` (`manha`, `tarde`, `noite`, `integral`) | `"turnos"` |
+
+**Para criar um serviço novo**, cadastre o código no banco e acrescente a tradução nos 5 arquivos de idioma.
 
 ---
 
@@ -91,6 +127,12 @@ Duas formas fáceis:
 - **Terminal:** dentro da pasta do projeto, rode `python3 -m http.server 8080` e abra `http://localhost:8080`. Isso serve só para testar; na hospedagem não se usa Python.
 
 A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
+
+**O que testar nas unidades:**
+
+1. Escolha **Kreyòl ayisyen**, entre em **Sant sante yo** e veja o selo **"Pale kreyòl"**.
+2. Troque os filtros, abra uma unidade e use **"Retounen nan lis la"**: os filtros devem continuar iguais.
+3. Abra o console (F12) e veja a mensagem dizendo que a reserva `data/unidades.json` foi usada.
 
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
@@ -149,7 +191,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e troque `CACHE_VERSION = 'v1'` por `'v2'` (e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v2'` → `'v3'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -165,8 +207,8 @@ Abra o `sw.js` e troque `CACHE_VERSION = 'v1'` por `'v2'` (e assim por diante). 
 ## Situação do projeto
 
 - [x] **Etapa 1 — Base:** layout, 5 idiomas, telas de idioma, cidade e início, banco de dados, API de unidades e PWA.
+- [x] **Etapa 2 — Unidades de saúde:** lista com filtros por idioma e tipo, selo "Fala [idioma]", detalhe com "Quem fala sua língua", reserva `data/unidades.json`.
 - [ ] "Onde devo ir?": orientação por situação
-- [ ] Lista e detalhes das unidades, com filtro por idioma (consumindo a API)
 - [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
 - [ ] Painel das unidades (login das equipes e cadastro de dados)
 - [ ] Revisão das traduções por pessoas fluentes, principalmente o crioulo haitiano

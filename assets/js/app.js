@@ -27,18 +27,30 @@
   }
 
   // ---------- Rotas (telas) ----------
+  // Cada tela recebe (main, rota, ativo). "ativo()" diz se a pessoa ainda
+  // está nesta tela — importante nas telas que esperam dados carregarem.
   const rotas = {
     'boas-vindas': telaBoasVindas,
     'cidade': telaCidade,
     'inicio': telaInicio,
     'onde-ir': function () { telaConstrucao('inicio.onde_ir', true); }, // fala de sintomas -> mostra aviso
-    'unidades': function () { telaConstrucao('inicio.unidades', false); },
+    'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=UPA
+    'unidade': TELAS_UNIDADES.detalhe,      // #/unidade/3
     'noticias': function () { telaConstrucao('inicio.noticias', false); }
   };
-  const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'noticias'];
+  const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'unidade', 'noticias'];
 
-  function rotaAtual() {
-    return location.hash.replace(/^#\/?/, '').split('?')[0];
+  // "#/unidade/3?x=1" -> { nome: 'unidade', partes: ['unidade','3'], params: {x:1} }
+  function lerRota() {
+    const h = location.hash.replace(/^#\/?/, '');
+    const i = h.indexOf('?');
+    const caminho = i >= 0 ? h.slice(0, i) : h;
+    const partes = caminho.split('/').filter(Boolean).map(decodeURIComponent);
+    return {
+      nome: partes[0] || '',
+      partes: partes,
+      params: new URLSearchParams(i >= 0 ? h.slice(i + 1) : '')
+    };
   }
 
   // Para onde mandar quem abre o site "sem tela" (#/ ou sem hash)
@@ -56,13 +68,23 @@
     return document.getElementById(id).content.cloneNode(true);
   }
 
-  function mostrar() {
-    const nome = rotaAtual();
+  let numeroTela = 0; // muda a cada troca de tela
+
+  async function mostrar() {
+    const rota = lerRota();
+    const nome = rota.nome;
     if (!nome) { location.replace('#/' + rotaPadrao()); return; }
     if (precisamDeCidade.includes(nome) && !cidadeSalva()) { location.replace('#/cidade'); return; }
 
+    const minhaTela = ++numeroTela;
+    function ativo() { return minhaTela === numeroTela; }
+
     main.innerHTML = '';
-    (rotas[nome] || tela404)();
+    main.setAttribute('aria-busy', 'true');
+    const tela = rotas.hasOwnProperty(nome) ? rotas[nome] : tela404;
+    await tela(main, rota, ativo);
+    if (!ativo()) return; // a pessoa já foi para outra tela enquanto carregava
+    main.removeAttribute('aria-busy');
     I18N.aplicar(main);
 
     // Título da aba e foco no título da tela (ajuda leitores de tela)

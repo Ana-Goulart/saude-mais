@@ -3,16 +3,29 @@
     "nome": "Saúde+",
     "slogan": "Gid sante vil ou a, nan nenpòt lang."
   },
-  "acess": { "pular": "Ale nan kontni an" },
-  "header": { "idioma": "Lang", "ir_inicio": "Saúde+, ale nan paj akèy la" },
+  "acess": {
+    "pular": "Ale nan kontni an"
+  },
+  "header": {
+    "idioma": "Lang",
+    "ir_inicio": "Saúde+, ale nan paj akèy la"
+  },
   "samu": {
     "botao": "192 — SAMU",
     "rotulo": "Ijans: rele kounye a",
     "aria": "Ijans: rele SAMU (anbilans), nimewo 192"
   },
-  "aviso": { "sintomas": "Sit sa a ba ou oryantasyon, men li pa ranplase yon pwofesyonèl sante." },
-  "comum": { "voltar": "Retounen", "continuar": "Kontinye", "em_breve": "Talè konsa" },
-  "boas_vindas": { "escolha": "Chwazi lang ou" },
+  "aviso": {
+    "sintomas": "Sit sa a ba ou oryantasyon, men li pa ranplase yon pwofesyonèl sante."
+  },
+  "comum": {
+    "voltar": "Retounen",
+    "continuar": "Kontinye",
+    "em_breve": "Talè konsa"
+  },
+  "boas_vindas": {
+    "escolha": "Chwazi lang ou"
+  },
   "cidade": {
     "titulo": "Ki kote ou ye?",
     "subtitulo": "Chwazi eta a ak vil la pou w wè enfòmasyon sante zòn nan.",
@@ -41,5 +54,101 @@
     "emergencia": "An ka ijans, rele 192 (SAMU).",
     "dados": "Pwojè Hackathon Tech Girls. Tout done yo fiktif."
   },
-  "erro": { "pagina": "Nou pa jwenn paj la." }
+  "erro": {
+    "pagina": "Nou pa jwenn paj la."
+  },
+  "unidades": {
+    "filtros": "Filt",
+    "filtro_idioma": "Lang ekip la pale",
+    "filtro_tipo": "Ki kalite sant",
+    "todos_idiomas": "Tout lang yo",
+    "todos_tipos": "Tout kalite",
+    "limpar": "Efase filt yo",
+    "total_um": "Nou jwenn 1 sant",
+    "total_varios": "Nou jwenn {n} sant",
+    "fala": "Pale kreyòl",
+    "idiomas_equipe": "Lang ekip la",
+    "vazio_titulo": "Nou pa jwenn okenn sant",
+    "vazio_texto": "Pa gen okenn sant ki koresponn ak filt sa yo. Èske ou vle wè tout sant yo?",
+    "ver_todas": "Wè tout sant yo",
+    "carregando": "N ap chaje sant yo…",
+    "erro": "Nou pa t ka chaje sant yo. Tcheke entènèt ou epi eseye ankò.",
+    "tentar": "Eseye ankò"
+  },
+  "unidade": {
+    "endereco": "Adrès",
+    "telefone": "Telefòn",
+    "ligar": "Rele: {telefone}",
+    "horario": "Lè li louvri",
+    "especialidades": "Espesyalite",
+    "exames": "Egzamen",
+    "servicos": "Lòt sèvis",
+    "quem_fala": "Ki moun ki pale lang ou",
+    "quem_fala_desc": "Pwofesyonèl nan sant sa a, gwoupe dapre lang yo pale.",
+    "sua_lingua": "Lang ou",
+    "ninguem_fala": "Poko gen pwofesyonèl ki pale {idioma} nan sant sa a.",
+    "aviso_horarios": "Orè pwofesyonèl yo ka chanje. Rele anvan ou ale.",
+    "voltar_lista": "Retounen nan lis la",
+    "nao_encontrada": "Nou pa jwenn sant sa a."
+  },
+  "tipos": {
+    "UBS": "UBS (sant sante)",
+    "UPA": "UPA (ijans 24 sou 24)",
+    "HOSPITAL": "Lopital"
+  },
+  "dias": {
+    "seg_sex": "Lendi rive vandredi",
+    "seg_sab": "Lendi rive samdi",
+    "todos": "Chak jou"
+  },
+  "horario": {
+    "intervalo": "{dias}, de {abre} rive {fecha}",
+    "24h": "Louvri 24 sou 24, chak jou"
+  },
+  "turnos": {
+    "manha": "Maten",
+    "tarde": "Apremidi",
+    "noite": "Lannwit",
+    "integral": "Maten ak apremidi"
+  },
+  "funcoes": {
+    "medico": "Doktè",
+    "enfermeiro": "Enfimyè",
+    "tecnico_enfermagem": "Teknisyen swen",
+    "dentista": "Dantis",
+    "psicologo": "Sikològ",
+    "agente_saude": "Ajan sante kominotè",
+    "farmaceutico": "Famasyen",
+    "recepcao": "Resepsyon",
+    "interprete": "Entèprèt"
+  },
+  "servicos": {
+    "clinica_geral": "Medsin jeneral",
+    "pediatria": "Pedyatri (timoun)",
+    "ginecologia": "Jinekoloji ak obstetrik",
+    "odontologia": "Swen dan (dantis)",
+    "saude_mental": "Sante mantal (sikoloji)",
+    "cardiologia": "Kadyoloji (kè)",
+    "ortopedia": "Òtopedi (zo)",
+    "urgencia": "Ijans",
+    "vacinacao": "Vaksinasyon",
+    "pre_natal": "Swivi gwosès",
+    "curativos": "Pansman",
+    "farmacia": "Famasi (medikaman gratis)",
+    "exame_sangue": "Egzamen san",
+    "exame_urina": "Egzamen pipi",
+    "teste_rapido": "Tès rapid (VIH, sifilis, epatit)",
+    "preventivo": "Tès Papanicolaou (kòl matris)",
+    "raio_x": "Radyografi",
+    "eletrocardiograma": "Elektwokadyogram (ECG)",
+    "ultrassom": "Ekografi",
+    "tomografia": "Tomografi (eskanè)"
+  },
+  "idiomas": {
+    "pt": "Pòtigè",
+    "en": "Angle",
+    "es": "Panyòl",
+    "fr": "Franse",
+    "ht": "Kreyòl ayisyen"
+  }
 }

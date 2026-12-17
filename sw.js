@@ -9,8 +9,9 @@
      assim você sempre vê a versão mais nova; sem internet, usa a cópia salva).
    - Imagens/ícones: "cache first" (mais rápido; quase nunca mudam).
    - API (pasta /api/): nunca vai para o cache, sempre dados atuais.
+     Sem internet, o site usa a cópia salva de data/unidades.json.
    ========================================================= */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2'; // v2: telas de unidades + data/unidades.json
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -20,7 +21,10 @@ const ARQUIVOS_BASE = [
   'assets/css/style.css',
   'assets/js/i18n.js',
   'assets/js/cidades.js',
+  'assets/js/dados.js',
+  'assets/js/unidades.js',
   'assets/js/app.js',
+  'data/unidades.json',
   'i18n/idiomas.json',
   'i18n/pt.json',
   'i18n/en.json',

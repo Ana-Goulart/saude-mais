@@ -3,16 +3,29 @@
     "nome": "Saúde+",
     "slogan": "Your city's health guide, in any language."
   },
-  "acess": { "pular": "Skip to content" },
-  "header": { "idioma": "Language", "ir_inicio": "Saúde+, go to home" },
+  "acess": {
+    "pular": "Skip to content"
+  },
+  "header": {
+    "idioma": "Language",
+    "ir_inicio": "Saúde+, go to home"
+  },
   "samu": {
     "botao": "192 — SAMU",
     "rotulo": "Emergency: call now",
     "aria": "Emergency: call SAMU (ambulance), number 192"
   },
-  "aviso": { "sintomas": "This site gives guidance, but it does not replace a health professional." },
-  "comum": { "voltar": "Back", "continuar": "Continue", "em_breve": "Coming soon" },
-  "boas_vindas": { "escolha": "Choose your language" },
+  "aviso": {
+    "sintomas": "This site gives guidance, but it does not replace a health professional."
+  },
+  "comum": {
+    "voltar": "Back",
+    "continuar": "Continue",
+    "em_breve": "Coming soon"
+  },
+  "boas_vindas": {
+    "escolha": "Choose your language"
+  },
   "cidade": {
     "titulo": "Where are you?",
     "subtitulo": "Choose the state and city to see local health information.",
@@ -41,5 +54,101 @@
     "emergencia": "In an emergency, call 192 (SAMU).",
     "dados": "Tech Girls Hackathon project. All data is fictional."
   },
-  "erro": { "pagina": "Page not found." }
+  "erro": {
+    "pagina": "Page not found."
+  },
+  "unidades": {
+    "filtros": "Filters",
+    "filtro_idioma": "Language spoken by staff",
+    "filtro_tipo": "Type of health center",
+    "todos_idiomas": "All languages",
+    "todos_tipos": "All types",
+    "limpar": "Clear filters",
+    "total_um": "1 health center found",
+    "total_varios": "{n} health centers found",
+    "fala": "Speaks English",
+    "idiomas_equipe": "Staff languages",
+    "vazio_titulo": "No health centers found",
+    "vazio_texto": "No health center matches these filters. Would you like to see all of them?",
+    "ver_todas": "See all health centers",
+    "carregando": "Loading health centers…",
+    "erro": "Could not load the health centers. Check your internet connection and try again.",
+    "tentar": "Try again"
+  },
+  "unidade": {
+    "endereco": "Address",
+    "telefone": "Phone",
+    "ligar": "Call: {telefone}",
+    "horario": "Opening hours",
+    "especialidades": "Specialties",
+    "exames": "Tests and exams",
+    "servicos": "Other services",
+    "quem_fala": "Who speaks your language",
+    "quem_fala_desc": "Staff at this health center, grouped by the languages they speak.",
+    "sua_lingua": "Your language",
+    "ninguem_fala": "There are no staff members who speak {idioma} at this health center yet.",
+    "aviso_horarios": "Staff schedules may change. Call before you go.",
+    "voltar_lista": "Back to the list",
+    "nao_encontrada": "Health center not found."
+  },
+  "tipos": {
+    "UBS": "UBS (health center)",
+    "UPA": "UPA (24-hour urgent care)",
+    "HOSPITAL": "Hospital"
+  },
+  "dias": {
+    "seg_sex": "Monday to Friday",
+    "seg_sab": "Monday to Saturday",
+    "todos": "Every day"
+  },
+  "horario": {
+    "intervalo": "{dias}, {abre} to {fecha}",
+    "24h": "Open 24 hours, every day"
+  },
+  "turnos": {
+    "manha": "Morning",
+    "tarde": "Afternoon",
+    "noite": "Night",
+    "integral": "Morning and afternoon"
+  },
+  "funcoes": {
+    "medico": "Doctor",
+    "enfermeiro": "Nurse",
+    "tecnico_enfermagem": "Nursing technician",
+    "dentista": "Dentist",
+    "psicologo": "Psychologist",
+    "agente_saude": "Community health worker",
+    "farmaceutico": "Pharmacist",
+    "recepcao": "Reception",
+    "interprete": "Interpreter"
+  },
+  "servicos": {
+    "clinica_geral": "General practice",
+    "pediatria": "Pediatrics (children)",
+    "ginecologia": "Gynecology and obstetrics",
+    "odontologia": "Dentistry",
+    "saude_mental": "Mental health (psychology)",
+    "cardiologia": "Cardiology (heart)",
+    "ortopedia": "Orthopedics (bones)",
+    "urgencia": "Urgent and emergency care",
+    "vacinacao": "Vaccination",
+    "pre_natal": "Prenatal care (pregnancy)",
+    "curativos": "Wound dressing",
+    "farmacia": "Pharmacy (free medicines)",
+    "exame_sangue": "Blood test",
+    "exame_urina": "Urine test",
+    "teste_rapido": "Rapid tests (HIV, syphilis, hepatitis)",
+    "preventivo": "Pap smear (cervical screening)",
+    "raio_x": "X-ray",
+    "eletrocardiograma": "Electrocardiogram (ECG)",
+    "ultrassom": "Ultrasound",
+    "tomografia": "CT scan"
+  },
+  "idiomas": {
+    "pt": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French",
+    "ht": "Haitian Creole"
+  }
 }

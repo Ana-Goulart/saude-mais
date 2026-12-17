@@ -20,34 +20,34 @@ INSERT INTO idiomas (codigo, nome_nativo) VALUES
 INSERT INTO unidades
   (id, nome, tipo, endereco, bairro, cep, telefone, dias_funcionamento, hora_abertura, hora_fechamento, funciona_24h, latitude, longitude)
 VALUES
-  (1, 'UBS Jardim das Flores', 'UBS', 'Rua das Acácias, 120',      'Jardim das Flores', '30000-001', '(31) 0000-0101', 'seg-sex', '07:00', '17:00', 0, NULL, NULL),
-  (2, 'UBS Vila Esperança',    'UBS', 'Rua do Sol, 45',            'Vila Esperança',    '30000-002', '(31) 0000-0102', 'seg-sex', '07:00', '17:00', 0, NULL, NULL),
-  (3, 'UBS Centro',            'UBS', 'Praça Central, 10',         'Centro',            '30000-003', '(31) 0000-0103', 'seg-sex', '07:00', '19:00', 0, NULL, NULL),
-  (4, 'UBS Bela Vista',        'UBS', 'Rua dos Ipês, 300',         'Bela Vista',        '30000-004', '(31) 0000-0104', 'seg-sex', '07:00', '19:00', 0, NULL, NULL),
-  (5, 'UBS Recanto Verde',     'UBS', 'Rua das Palmeiras, 88',     'Recanto Verde',     '30000-005', '(31) 0000-0105', 'seg-sab', '07:00', '13:00', 0, NULL, NULL),
+  (1, 'UBS Jardim das Flores', 'UBS', 'Rua das Acácias, 120',      'Jardim das Flores', '30000-001', '(31) 0000-0101', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
+  (2, 'UBS Vila Esperança',    'UBS', 'Rua do Sol, 45',            'Vila Esperança',    '30000-002', '(31) 0000-0102', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
+  (3, 'UBS Centro',            'UBS', 'Praça Central, 10',         'Centro',            '30000-003', '(31) 0000-0103', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
+  (4, 'UBS Bela Vista',        'UBS', 'Rua dos Ipês, 300',         'Bela Vista',        '30000-004', '(31) 0000-0104', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
+  (5, 'UBS Recanto Verde',     'UBS', 'Rua das Palmeiras, 88',     'Recanto Verde',     '30000-005', '(31) 0000-0105', 'seg_sab', '07:00', '13:00', 0, NULL, NULL),
   (6, 'UPA Norte',             'UPA', 'Avenida das Nações, 1500',  'Parque Norte',      '30000-006', '(31) 0000-0106', 'todos',   NULL,    NULL,    1, NULL, NULL),
   (7, 'UPA Sul',               'UPA', 'Avenida Primavera, 900',    'Vale do Sul',       '30000-007', '(31) 0000-0107', 'todos',   NULL,    NULL,    1, NULL, NULL),
   (8, 'Hospital Municipal de Cidade Exemplo', 'HOSPITAL', 'Avenida da Saúde, 2000', 'Centro', '30000-008', '(31) 0000-0108', 'todos', NULL, NULL, 1, NULL, NULL);
 
 -- ---------- Especialidades, serviços e exames ----------
 INSERT INTO servicos (id, codigo, tipo, nome) VALUES
-  ( 1, 'clinica-geral',     'especialidade', 'Clínica geral'),
+  ( 1, 'clinica_geral',     'especialidade', 'Clínica geral'),
   ( 2, 'pediatria',         'especialidade', 'Pediatria'),
   ( 3, 'ginecologia',       'especialidade', 'Ginecologia e obstetrícia'),
   ( 4, 'odontologia',       'especialidade', 'Odontologia (dentista)'),
-  ( 5, 'saude-mental',      'especialidade', 'Saúde mental (psicologia)'),
+  ( 5, 'saude_mental',      'especialidade', 'Saúde mental (psicologia)'),
   ( 6, 'cardiologia',       'especialidade', 'Cardiologia'),
   ( 7, 'ortopedia',         'especialidade', 'Ortopedia'),
   ( 8, 'urgencia',          'especialidade', 'Urgência e emergência'),
   ( 9, 'vacinacao',         'servico',       'Vacinação'),
-  (10, 'pre-natal',         'servico',       'Pré-natal'),
+  (10, 'pre_natal',         'servico',       'Pré-natal'),
   (11, 'curativos',         'servico',       'Curativos'),
   (12, 'farmacia',          'servico',       'Farmácia (remédios gratuitos)'),
-  (13, 'exame-sangue',      'exame',         'Exame de sangue'),
-  (14, 'exame-urina',       'exame',         'Exame de urina'),
-  (15, 'teste-rapido',      'exame',         'Testes rápidos (HIV, sífilis, hepatites)'),
+  (13, 'exame_sangue',      'exame',         'Exame de sangue'),
+  (14, 'exame_urina',       'exame',         'Exame de urina'),
+  (15, 'teste_rapido',      'exame',         'Testes rápidos (HIV, sífilis, hepatites)'),
   (16, 'preventivo',        'exame',         'Preventivo (Papanicolau)'),
-  (17, 'raio-x',            'exame',         'Raio-X'),
+  (17, 'raio_x',            'exame',         'Raio-X'),
   (18, 'eletrocardiograma', 'exame',         'Eletrocardiograma'),
   (19, 'ultrassom',         'exame',         'Ultrassonografia'),
   (20, 'tomografia',        'exame',         'Tomografia');
@@ -76,11 +76,11 @@ INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno) VALU
   -- UBS Jardim das Flores
   ( 1, 1, 'Marina Vale',          'medico',             1,    'manha'),
   ( 2, 1, 'Rafael Montanha',      'enfermeiro',         NULL, 'tarde'),
-  ( 3, 1, 'Célia Aurora',         'agente-saude',       NULL, 'manha'),
+  ( 3, 1, 'Célia Aurora',         'agente_saude',       NULL, 'manha'),
   ( 4, 1, 'Tiago Brisa',          'dentista',           4,    'tarde'),
   -- UBS Vila Esperança
   ( 5, 2, 'Helena Prado Sol',     'medico',             2,    'manha'),
-  ( 6, 2, 'Nadège Florival',      'tecnico-enfermagem', NULL, 'manha'),
+  ( 6, 2, 'Nadège Florival',      'tecnico_enfermagem', NULL, 'manha'),
   ( 7, 2, 'Bruna Lagoa',          'psicologo',          5,    'tarde'),
   -- UBS Centro
   ( 8, 3, 'Otávio Serra',         'medico',             1,    'manha'),
@@ -91,7 +91,7 @@ INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno) VALU
   -- UBS Bela Vista
   (13, 4, 'Fábio Arvoredo',       'medico',             2,    'manha'),
   (14, 4, 'Marie-Ange Solidor',   'enfermeiro',         NULL, 'tarde'),
-  (15, 4, 'Pedro Lírio',          'agente-saude',       NULL, 'manha'),
+  (15, 4, 'Pedro Lírio',          'agente_saude',       NULL, 'manha'),
   -- UBS Recanto Verde
   (16, 5, 'Ana Clara Bosque',     'medico',             1,    'manha'),
   (17, 5, 'Igor Cascata',         'dentista',           4,    'manha'),
@@ -100,7 +100,7 @@ INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno) VALU
   (19, 6, 'Ricardo Penedo',       'medico',             8,    'noite'),
   (20, 6, 'Roseline Dorvil',      'enfermeiro',         NULL, 'noite'),
   (21, 6, 'Mateus Aragem',        'medico',             8,    'manha'),
-  (22, 6, 'Sofia Campina',        'tecnico-enfermagem', NULL, 'tarde'),
+  (22, 6, 'Sofia Campina',        'tecnico_enfermagem', NULL, 'tarde'),
   -- UPA Sul
   (23, 7, 'Carla Duna',           'medico',             8,    'tarde'),
   (24, 7, 'Lucía Paredes',        'enfermeiro',         NULL, 'noite'),

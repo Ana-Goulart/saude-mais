@@ -1,0 +1,894 @@
+{
+  "ok": true,
+  "total": 8,
+  "filtros": {
+    "idioma": null,
+    "tipo": null
+  },
+  "aviso": "Arquivo de reserva gerado a partir de sql/seed.sql. Dados 100% fictícios.",
+  "unidades": [
+    {
+      "id": 4,
+      "nome": "UBS Bela Vista",
+      "tipo": "UBS",
+      "endereco": "Rua dos Ipês, 300",
+      "bairro": "Bela Vista",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-004",
+      "telefone": "(31) 0000-0104",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "07:00",
+        "fecha": "19:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "ginecologia",
+          "nome": "Ginecologia e obstetrícia"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "pre_natal",
+          "nome": "Pré-natal"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Fábio Arvoredo",
+          "funcao": "medico",
+          "especialidade": "pediatria",
+          "turno": "manha",
+          "idiomas": [
+            "pt"
+          ]
+        },
+        {
+          "nome": "Marie-Ange Solidor",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "tarde",
+          "idiomas": [
+            "en",
+            "fr",
+            "ht",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Pedro Lírio",
+          "funcao": "agente_saude",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "UBS Centro",
+      "tipo": "UBS",
+      "endereco": "Praça Central, 10",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-003",
+      "telefone": "(31) 0000-0103",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "07:00",
+        "fecha": "19:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "ginecologia",
+          "nome": "Ginecologia e obstetrícia"
+        },
+        {
+          "codigo": "odontologia",
+          "nome": "Odontologia (dentista)"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        },
+        {
+          "codigo": "saude_mental",
+          "nome": "Saúde mental (psicologia)"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "farmacia",
+          "nome": "Farmácia (remédios gratuitos)"
+        },
+        {
+          "codigo": "pre_natal",
+          "nome": "Pré-natal"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "eletrocardiograma",
+          "nome": "Eletrocardiograma"
+        },
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "preventivo",
+          "nome": "Preventivo (Papanicolau)"
+        },
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Daniela Ribeirinho",
+          "funcao": "farmaceutico",
+          "especialidade": "farmacia",
+          "turno": "tarde",
+          "idiomas": [
+            "pt"
+          ]
+        },
+        {
+          "nome": "Lúcia Ventura",
+          "funcao": "medico",
+          "especialidade": "ginecologia",
+          "turno": "tarde",
+          "idiomas": [
+            "fr",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Otávio Serra",
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Rosana Pires do Campo",
+          "funcao": "recepcao",
+          "especialidade": null,
+          "turno": "integral",
+          "idiomas": [
+            "en",
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Samuel Orvalho",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "nome": "UBS Jardim das Flores",
+      "tipo": "UBS",
+      "endereco": "Rua das Acácias, 120",
+      "bairro": "Jardim das Flores",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-001",
+      "telefone": "(31) 0000-0101",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "07:00",
+        "fecha": "17:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "ginecologia",
+          "nome": "Ginecologia e obstetrícia"
+        },
+        {
+          "codigo": "odontologia",
+          "nome": "Odontologia (dentista)"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "farmacia",
+          "nome": "Farmácia (remédios gratuitos)"
+        },
+        {
+          "codigo": "pre_natal",
+          "nome": "Pré-natal"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "preventivo",
+          "nome": "Preventivo (Papanicolau)"
+        },
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Célia Aurora",
+          "funcao": "agente_saude",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "ht",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Marina Vale",
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Rafael Montanha",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "tarde",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Tiago Brisa",
+          "funcao": "dentista",
+          "especialidade": "odontologia",
+          "turno": "tarde",
+          "idiomas": [
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "UBS Recanto Verde",
+      "tipo": "UBS",
+      "endereco": "Rua das Palmeiras, 88",
+      "bairro": "Recanto Verde",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-005",
+      "telefone": "(31) 0000-0105",
+      "horario": {
+        "dias": "seg_sab",
+        "abre": "07:00",
+        "fecha": "13:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "odontologia",
+          "nome": "Odontologia (dentista)"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "farmacia",
+          "nome": "Farmácia (remédios gratuitos)"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "preventivo",
+          "nome": "Preventivo (Papanicolau)"
+        },
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Ana Clara Bosque",
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "pt"
+          ]
+        },
+        {
+          "nome": "Igor Cascata",
+          "funcao": "dentista",
+          "especialidade": "odontologia",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Valéria Horizonte",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "UBS Vila Esperança",
+      "tipo": "UBS",
+      "endereco": "Rua do Sol, 45",
+      "bairro": "Vila Esperança",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-002",
+      "telefone": "(31) 0000-0102",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "07:00",
+        "fecha": "17:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        },
+        {
+          "codigo": "saude_mental",
+          "nome": "Saúde mental (psicologia)"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "pre_natal",
+          "nome": "Pré-natal"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "preventivo",
+          "nome": "Preventivo (Papanicolau)"
+        },
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Bruna Lagoa",
+          "funcao": "psicologo",
+          "especialidade": "saude_mental",
+          "turno": "tarde",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Helena Prado Sol",
+          "funcao": "medico",
+          "especialidade": "pediatria",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Nadège Florival",
+          "funcao": "tecnico_enfermagem",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "UPA Norte",
+      "tipo": "UPA",
+      "endereco": "Avenida das Nações, 1500",
+      "bairro": "Parque Norte",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-006",
+      "telefone": "(31) 0000-0106",
+      "horario": {
+        "dias": "todos",
+        "abre": null,
+        "fecha": null,
+        "24h": true
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        },
+        {
+          "codigo": "urgencia",
+          "nome": "Urgência e emergência"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "eletrocardiograma",
+          "nome": "Eletrocardiograma"
+        },
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "raio_x",
+          "nome": "Raio-X"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Mateus Aragem",
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Ricardo Penedo",
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "noite",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Roseline Dorvil",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "noite",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Sofia Campina",
+          "funcao": "tecnico_enfermagem",
+          "especialidade": null,
+          "turno": "tarde",
+          "idiomas": [
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "UPA Sul",
+      "tipo": "UPA",
+      "endereco": "Avenida Primavera, 900",
+      "bairro": "Vale do Sul",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-007",
+      "telefone": "(31) 0000-0107",
+      "horario": {
+        "dias": "todos",
+        "abre": null,
+        "fecha": null,
+        "24h": true
+      },
+      "localizacao": null,
+      "idiomas": [
+        "es",
+        "fr",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        },
+        {
+          "codigo": "urgencia",
+          "nome": "Urgência e emergência"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "eletrocardiograma",
+          "nome": "Eletrocardiograma"
+        },
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "raio_x",
+          "nome": "Raio-X"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Carla Duna",
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "tarde",
+          "idiomas": [
+            "fr",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Gustavo Relva",
+          "funcao": "medico",
+          "especialidade": "urgencia",
+          "turno": "noite",
+          "idiomas": [
+            "pt"
+          ]
+        },
+        {
+          "nome": "Lucía Paredes",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "noite",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Hospital Municipal de Cidade Exemplo",
+      "tipo": "HOSPITAL",
+      "endereco": "Avenida da Saúde, 2000",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-008",
+      "telefone": "(31) 0000-0108",
+      "horario": {
+        "dias": "todos",
+        "abre": null,
+        "fecha": null,
+        "24h": true
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "cardiologia",
+          "nome": "Cardiologia"
+        },
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "ginecologia",
+          "nome": "Ginecologia e obstetrícia"
+        },
+        {
+          "codigo": "ortopedia",
+          "nome": "Ortopedia"
+        },
+        {
+          "codigo": "pediatria",
+          "nome": "Pediatria"
+        },
+        {
+          "codigo": "urgencia",
+          "nome": "Urgência e emergência"
+        }
+      ],
+      "servicos": [],
+      "exames": [
+        {
+          "codigo": "eletrocardiograma",
+          "nome": "Eletrocardiograma"
+        },
+        {
+          "codigo": "exame_sangue",
+          "nome": "Exame de sangue"
+        },
+        {
+          "codigo": "exame_urina",
+          "nome": "Exame de urina"
+        },
+        {
+          "codigo": "raio_x",
+          "nome": "Raio-X"
+        },
+        {
+          "codigo": "tomografia",
+          "nome": "Tomografia"
+        },
+        {
+          "codigo": "ultrassom",
+          "nome": "Ultrassonografia"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Beatriz Monteclaro",
+          "funcao": "medico",
+          "especialidade": "cardiologia",
+          "turno": "manha",
+          "idiomas": [
+            "en",
+            "fr",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Daniel Fontaine",
+          "funcao": "interprete",
+          "especialidade": null,
+          "turno": "integral",
+          "idiomas": [
+            "en",
+            "es",
+            "fr",
+            "ht",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Eduardo Pinheiral",
+          "funcao": "medico",
+          "especialidade": "ortopedia",
+          "turno": "tarde",
+          "idiomas": [
+            "es",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Patrícia Neblina",
+          "funcao": "medico",
+          "especialidade": "ginecologia",
+          "turno": "integral",
+          "idiomas": [
+            "en",
+            "pt"
+          ]
+        },
+        {
+          "nome": "Wilfrid Célestin",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "noite",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ]
+        }
+      ]
+    }
+  ]
+}

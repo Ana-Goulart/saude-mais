@@ -3,16 +3,29 @@
     "nome": "Saúde+",
     "slogan": "O guia de saúde da sua cidade, em qualquer língua."
   },
-  "acess": { "pular": "Ir para o conteúdo" },
-  "header": { "idioma": "Idioma", "ir_inicio": "Saúde+, ir para o início" },
+  "acess": {
+    "pular": "Ir para o conteúdo"
+  },
+  "header": {
+    "idioma": "Idioma",
+    "ir_inicio": "Saúde+, ir para o início"
+  },
   "samu": {
     "botao": "192 — SAMU",
     "rotulo": "Emergência: ligue agora",
     "aria": "Emergência: ligar para o SAMU, número 192"
   },
-  "aviso": { "sintomas": "Este site orienta, mas não substitui um profissional de saúde." },
-  "comum": { "voltar": "Voltar", "continuar": "Continuar", "em_breve": "Em breve" },
-  "boas_vindas": { "escolha": "Escolha seu idioma" },
+  "aviso": {
+    "sintomas": "Este site orienta, mas não substitui um profissional de saúde."
+  },
+  "comum": {
+    "voltar": "Voltar",
+    "continuar": "Continuar",
+    "em_breve": "Em breve"
+  },
+  "boas_vindas": {
+    "escolha": "Escolha seu idioma"
+  },
   "cidade": {
     "titulo": "Onde você está?",
     "subtitulo": "Escolha o estado e a cidade para ver as informações de saúde do lugar.",
@@ -41,5 +54,101 @@
     "emergencia": "Em caso de emergência, ligue 192 (SAMU).",
     "dados": "Projeto do Hackathon Tech Girls. Todos os dados são fictícios."
   },
-  "erro": { "pagina": "Página não encontrada." }
+  "erro": {
+    "pagina": "Página não encontrada."
+  },
+  "unidades": {
+    "filtros": "Filtros",
+    "filtro_idioma": "Idioma falado pela equipe",
+    "filtro_tipo": "Tipo de unidade",
+    "todos_idiomas": "Todos os idiomas",
+    "todos_tipos": "Todos os tipos",
+    "limpar": "Limpar filtros",
+    "total_um": "1 unidade encontrada",
+    "total_varios": "{n} unidades encontradas",
+    "fala": "Fala português",
+    "idiomas_equipe": "Idiomas da equipe",
+    "vazio_titulo": "Nenhuma unidade encontrada",
+    "vazio_texto": "Nenhuma unidade atende a esses filtros. Que tal ver todas as unidades?",
+    "ver_todas": "Ver todas as unidades",
+    "carregando": "Carregando unidades…",
+    "erro": "Não foi possível carregar as unidades. Verifique sua internet e tente de novo.",
+    "tentar": "Tentar de novo"
+  },
+  "unidade": {
+    "endereco": "Endereço",
+    "telefone": "Telefone",
+    "ligar": "Ligar: {telefone}",
+    "horario": "Horário de funcionamento",
+    "especialidades": "Especialidades",
+    "exames": "Exames",
+    "servicos": "Outros serviços",
+    "quem_fala": "Quem fala sua língua",
+    "quem_fala_desc": "Profissionais desta unidade, agrupados pelo idioma que falam.",
+    "sua_lingua": "Sua língua",
+    "ninguem_fala": "Nesta unidade ainda não há profissionais que falem {idioma}.",
+    "aviso_horarios": "Os horários dos profissionais podem mudar. Ligue antes de ir.",
+    "voltar_lista": "Voltar para a lista",
+    "nao_encontrada": "Unidade não encontrada."
+  },
+  "tipos": {
+    "UBS": "UBS (posto de saúde)",
+    "UPA": "UPA (pronto atendimento 24h)",
+    "HOSPITAL": "Hospital"
+  },
+  "dias": {
+    "seg_sex": "Segunda a sexta",
+    "seg_sab": "Segunda a sábado",
+    "todos": "Todos os dias"
+  },
+  "horario": {
+    "intervalo": "{dias}, das {abre} às {fecha}",
+    "24h": "Aberto 24 horas, todos os dias"
+  },
+  "turnos": {
+    "manha": "Manhã",
+    "tarde": "Tarde",
+    "noite": "Noite",
+    "integral": "Manhã e tarde"
+  },
+  "funcoes": {
+    "medico": "Médico(a)",
+    "enfermeiro": "Enfermeiro(a)",
+    "tecnico_enfermagem": "Técnico(a) de enfermagem",
+    "dentista": "Dentista",
+    "psicologo": "Psicólogo(a)",
+    "agente_saude": "Agente comunitário(a) de saúde",
+    "farmaceutico": "Farmacêutico(a)",
+    "recepcao": "Recepção",
+    "interprete": "Intérprete"
+  },
+  "servicos": {
+    "clinica_geral": "Clínica geral",
+    "pediatria": "Pediatria (crianças)",
+    "ginecologia": "Ginecologia e obstetrícia",
+    "odontologia": "Odontologia (dentista)",
+    "saude_mental": "Saúde mental (psicologia)",
+    "cardiologia": "Cardiologia (coração)",
+    "ortopedia": "Ortopedia (ossos)",
+    "urgencia": "Urgência e emergência",
+    "vacinacao": "Vacinação",
+    "pre_natal": "Pré-natal (gestantes)",
+    "curativos": "Curativos",
+    "farmacia": "Farmácia (remédios gratuitos)",
+    "exame_sangue": "Exame de sangue",
+    "exame_urina": "Exame de urina",
+    "teste_rapido": "Testes rápidos (HIV, sífilis, hepatites)",
+    "preventivo": "Preventivo (Papanicolau)",
+    "raio_x": "Raio-X",
+    "eletrocardiograma": "Eletrocardiograma",
+    "ultrassom": "Ultrassonografia",
+    "tomografia": "Tomografia"
+  },
+  "idiomas": {
+    "pt": "Português",
+    "en": "Inglês",
+    "es": "Espanhol",
+    "fr": "Francês",
+    "ht": "Crioulo haitiano"
+  }
 }
