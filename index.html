@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saúde+</title>
+  <meta name="description" content="Saúde+ — o guia de saúde da sua cidade, em qualquer língua.">
+  <meta name="theme-color" content="#5B2E91">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <button type="button" class="pular" id="pular" data-i18n="acess.pular">Ir para o conteúdo</button>
+
+  <header class="topo">
+    <div class="topo-interno">
+      <a class="logo" id="logo" href="#/" data-i18n-aria="header.ir_inicio">
+        <img src="icons/icon.svg" alt="" width="36" height="36">
+        <span data-i18n="app.nome">Saúde+</span>
+      </a>
+      <label class="seletor-idioma">
+        <span class="sr" data-i18n="header.idioma">Idioma</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8Zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg>
+        <select id="seletor-idioma"></select>
+      </label>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <p class="carregando">…</p>
+  </main>
+
+  <footer class="rodape">
+    <p data-i18n="rodape.emergencia"></p>
+    <p data-i18n="rodape.dados"></p>
+  </footer>
+
+  <!-- Botão de emergência: fixo em todas as telas -->
+  <a class="samu" href="tel:192" data-i18n-aria="samu.aria">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+    <span class="samu-textos">
+      <span class="samu-num" data-i18n="samu.botao">192 — SAMU</span>
+      <span class="samu-rotulo" data-i18n="samu.rotulo"></span>
+    </span>
+  </a>
+
+  <!-- ===== Modelos das telas (o JavaScript copia o modelo da tela atual para dentro do <main>) ===== -->
+
+  <template id="tela-boas-vindas">
+    <section class="tela tela-boas-vindas">
+      <img class="logo-grande" src="icons/icon.svg" alt="" width="96" height="96">
+      <h1 data-i18n="app.nome"></h1>
+      <p class="slogan" data-i18n="app.slogan"></p>
+      <h2 data-i18n="boas_vindas.escolha"></h2>
+      <div class="lista-idiomas" id="lista-idiomas"></div>
+    </section>
+  </template>
+
+  <template id="tela-cidade">
+    <section class="tela">
+      <h1 data-i18n="cidade.titulo"></h1>
+      <p class="subtitulo" data-i18n="cidade.subtitulo"></p>
+      <label class="campo">
+        <span data-i18n="cidade.estado"></span>
+        <select id="seletor-estado"></select>
+      </label>
+      <h2 data-i18n="cidade.cidades"></h2>
+      <div class="lista-cidades" id="lista-cidades"></div>
+    </section>
+  </template>
+
+  <template id="tela-inicio">
+    <section class="tela">
+      <p class="local">
+        <span id="nome-cidade"></span>
+        <a href="#/cidade" data-i18n="cidade.trocar"></a>
+      </p>
+      <h1 data-i18n="inicio.pergunta"></h1>
+      <nav class="atalhos" data-i18n-aria="inicio.atalhos">
+        <a class="cartao" href="#/onde-ir">
+          <span class="cartao-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+          </span>
+          <span class="cartao-textos">
+            <span class="cartao-titulo" data-i18n="inicio.onde_ir"></span>
+            <span class="cartao-desc" data-i18n="inicio.onde_ir_desc"></span>
+          </span>
+        </a>
+        <a class="cartao" href="#/unidades">
+          <span class="cartao-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2Zm-3 10h-3v3h-2v-3H8v-2h3V8h2v3h3v2Z"/></svg>
+          </span>
+          <span class="cartao-textos">
+            <span class="cartao-titulo" data-i18n="inicio.unidades"></span>
+            <span class="cartao-desc" data-i18n="inicio.unidades_desc"></span>
+          </span>
+        </a>
+        <a class="cartao" href="#/noticias">
+          <span class="cartao-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2ZM6 8h5v5H6V8Zm12 9H6v-2h12v2Zm0-4h-5v-2h5v2Zm0-4h-5V8h5v1Z"/></svg>
+          </span>
+          <span class="cartao-textos">
+            <span class="cartao-titulo" data-i18n="inicio.noticias"></span>
+            <span class="cartao-desc" data-i18n="inicio.noticias_desc"></span>
+          </span>
+        </a>
+      </nav>
+    </section>
+  </template>
+
+  <template id="tela-construcao">
+    <section class="tela tela-construcao">
+      <h1 id="titulo-construcao"></h1>
+      <p class="aviso-saude" id="aviso-saude" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+        <span data-i18n="aviso.sintomas"></span>
+      </p>
+      <div class="caixa-construcao">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="56" height="56"><path fill="currentColor" d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4Z"/></svg>
+        <h2 data-i18n="construcao.titulo"></h2>
+        <p data-i18n="construcao.texto"></p>
+      </div>
+      <a class="botao botao-secundario" href="#/inicio" data-i18n="comum.voltar"></a>
+    </section>
+  </template>
+
+  <template id="tela-404">
+    <section class="tela">
+      <h1 data-i18n="erro.pagina"></h1>
+      <a class="botao" href="#/" data-i18n="comum.voltar"></a>
+    </section>
+  </template>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/cidades.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Credenciais do banco — NUNCA vão para o Git
+api/config.php
+
+# Arquivos do sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

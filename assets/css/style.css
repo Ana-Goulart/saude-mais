@@ -1,0 +1,324 @@
+/* =========================================================
+   Saúde+ — estilos (mobile-first: pensado primeiro para celular)
+   ========================================================= */
+
+:root {
+  --roxo: #5B2E91;          /* cor principal */
+  --roxo-escuro: #3F1D69;
+  --lilas: #EDE4F7;         /* fundo de destaques */
+  --lilas-medio: #C9B3E8;
+  --fundo: #F8F5FC;
+  --branco: #FFFFFF;
+  --texto: #221A2E;
+  --texto-suave: #54496A;
+  --vermelho: #C62828;      /* emergência */
+  --vermelho-escuro: #9A1B1B;
+  --amarelo-foco: #FFC233;
+  --aviso-fundo: #FFF4DB;
+  --aviso-borda: #E0A100;
+
+  --raio: 16px;
+  --sombra: 0 2px 8px rgba(63, 29, 105, .12);
+  --altura-samu: 72px;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  font-size: 1.0625rem;      /* 17px: leitura confortável no celular */
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+  /* espaço para o botão do SAMU não cobrir o conteúdo */
+  padding-bottom: calc(var(--altura-samu) + env(safe-area-inset-bottom, 0px));
+}
+
+h1, h2 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 1.75rem; color: var(--roxo-escuro); }
+h2 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+a  { color: var(--roxo); }
+
+/* Texto só para leitores de tela */
+.sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Contorno de foco bem visível (navegação por teclado) */
+:focus-visible {
+  outline: 3px solid var(--roxo-escuro);
+  outline-offset: 3px;
+}
+.topo :focus-visible, .samu:focus-visible {
+  outline-color: var(--amarelo-foco);
+}
+
+/* Link "ir para o conteúdo" — aparece só ao usar o teclado */
+.pular {
+  position: absolute;
+  left: 8px; top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  font: inherit; font-weight: 700;
+  color: var(--branco);
+  background: var(--roxo-escuro);
+  border: 0; border-radius: 8px;
+}
+.pular:focus { top: 8px; }
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--roxo);
+  color: var(--branco);
+  box-shadow: var(--sombra);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topo-interno {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 64px;
+  padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px;
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em;
+}
+.logo img { border-radius: 10px; background: var(--branco); }
+
+.seletor-idioma {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 48px;
+  padding: 0 4px 0 10px;
+  border: 2px solid rgba(255,255,255,.6);
+  border-radius: 999px;
+}
+.seletor-idioma select {
+  min-height: 44px;
+  max-width: 9.5rem;
+  font: inherit; font-size: 1rem; font-weight: 600;
+  color: var(--branco);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.seletor-idioma select option { color: var(--texto); }
+
+/* ---------- Conteúdo ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+}
+main:focus { outline: none; }
+.tela h1:focus { outline: none; }
+
+.carregando { text-align: center; color: var(--texto-suave); padding: 48px 0; }
+.subtitulo, .slogan { color: var(--texto-suave); font-size: 1.125rem; }
+
+/* ---------- Boas-vindas ---------- */
+.tela-boas-vindas { text-align: center; }
+.tela-boas-vindas h1 { font-size: 2.25rem; margin-bottom: .25em; }
+.tela-boas-vindas h2 { margin-top: 1.5em; }
+.logo-grande {
+  display: block; margin: 8px auto 16px;
+  border-radius: 24px; box-shadow: var(--sombra);
+}
+
+.lista-idiomas, .lista-cidades {
+  display: grid; gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- Botões grandes ---------- */
+.botao, .botao-opcao {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  font: inherit; font-size: 1.25rem; font-weight: 700;
+  text-align: center; text-decoration: none;
+  color: var(--branco);
+  background: var(--roxo);
+  border: 2px solid var(--roxo);
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: background-color .15s, transform .1s;
+}
+.botao:hover, .botao-opcao:hover { background: var(--roxo-escuro); border-color: var(--roxo-escuro); }
+.botao:active, .botao-opcao:active { transform: scale(.98); }
+
+.botao-secundario {
+  color: var(--roxo);
+  background: var(--branco);
+}
+.botao-secundario:hover { color: var(--branco); }
+
+/* Botão de idioma / cidade: nome grande + texto menor */
+.botao-opcao {
+  flex-direction: column; gap: 2px;
+  color: var(--roxo-escuro);
+  background: var(--branco);
+  border-color: var(--lilas-medio);
+  box-shadow: var(--sombra);
+}
+.botao-opcao:hover { color: var(--branco); }
+.botao-opcao .menor { font-size: .95rem; font-weight: 500; opacity: .85; }
+.botao-opcao[aria-pressed="true"], .botao-opcao[aria-current="true"] {
+  border-color: var(--roxo);
+  background: var(--lilas);
+}
+.botao-opcao[aria-pressed="true"]:hover, .botao-opcao[aria-current="true"]:hover {
+  color: var(--branco); background: var(--roxo-escuro);
+}
+.botao-opcao:disabled {
+  cursor: not-allowed;
+  color: var(--texto-suave);
+  background: #F1EEF5;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* ---------- Campos ---------- */
+.campo { display: block; margin: 20px 0 24px; font-weight: 700; }
+.campo span { display: block; margin-bottom: 6px; }
+.campo select {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  font: inherit; font-weight: 500;
+  color: var(--texto);
+  background: var(--branco);
+  border: 2px solid var(--lilas-medio);
+  border-radius: 12px;
+}
+.vazio {
+  padding: 16px;
+  color: var(--texto-suave);
+  background: var(--branco);
+  border: 2px dashed var(--lilas-medio);
+  border-radius: var(--raio);
+}
+
+/* ---------- Início da cidade ---------- */
+.local {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  margin-bottom: 8px;
+  color: var(--texto-suave); font-weight: 600;
+}
+.local a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.atalhos { display: grid; gap: 14px; margin-top: 16px; }
+.cartao {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 96px;
+  padding: 16px 18px;
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: border-color .15s, transform .1s;
+}
+.cartao:hover { border-color: var(--roxo); }
+.cartao:active { transform: scale(.98); }
+.cartao-icone {
+  flex: none;
+  display: grid; place-items: center;
+  width: 60px; height: 60px;
+  color: var(--roxo);
+  background: var(--lilas);
+  border-radius: 50%;
+}
+.cartao-textos { display: flex; flex-direction: column; }
+.cartao-titulo { font-size: 1.3rem; font-weight: 800; color: var(--roxo-escuro); }
+.cartao-desc { color: var(--texto-suave); }
+
+/* ---------- Em construção ---------- */
+.caixa-construcao {
+  margin: 20px 0 28px;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--roxo);
+  background: var(--branco);
+  border: 2px dashed var(--lilas-medio);
+  border-radius: var(--raio);
+}
+.caixa-construcao h2 { margin-top: 12px; color: var(--roxo-escuro); }
+.caixa-construcao p { color: var(--texto-suave); margin: 0; }
+
+/* ---------- Aviso de saúde (telas com sintomas) ---------- */
+.aviso-saude {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px;
+  font-weight: 600;
+  color: #5A3E00;
+  background: var(--aviso-fundo);
+  border-left: 6px solid var(--aviso-borda);
+  border-radius: 10px;
+}
+.aviso-saude[hidden] { display: none; }
+.aviso-saude svg { flex: none; margin-top: 1px; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 20px 16px 28px;
+  text-align: center;
+  font-size: .95rem;
+  color: var(--texto-suave);
+  background: var(--lilas);
+}
+.rodape p { max-width: 640px; margin: 0 auto .4em; }
+.rodape p:first-child { font-weight: 700; color: var(--roxo-escuro); }
+
+/* ---------- Botão fixo do SAMU ---------- */
+.samu {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: calc(var(--altura-samu) + env(safe-area-inset-bottom, 0px));
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  color: var(--branco);
+  text-decoration: none;
+  background: var(--vermelho);
+  box-shadow: 0 -2px 10px rgba(0,0,0,.2);
+}
+.samu:hover { background: var(--vermelho-escuro); }
+.samu-textos { display: flex; flex-direction: column; line-height: 1.15; }
+.samu-num { font-size: 1.5rem; font-weight: 900; letter-spacing: .02em; }
+.samu-rotulo { font-size: .95rem; font-weight: 600; }
+
+/* ---------- Telas maiores (tablet / computador) ---------- */
+@media (min-width: 600px) {
+  h1 { font-size: 2rem; }
+  .lista-idiomas { grid-template-columns: 1fr 1fr; }
+  .samu { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%);
+          min-height: var(--altura-samu); padding: 8px 32px; border-radius: 999px; }
+}
+
+/* Quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

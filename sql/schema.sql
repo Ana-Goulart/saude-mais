@@ -1,0 +1,166 @@
+-- =========================================================
+-- Saúde+ — estrutura do banco de dados (MySQL 5.7+ / MariaDB 10.3+)
+--
+-- ATENÇÃO: este arquivo APAGA as tabelas do Saúde+ (se existirem)
+-- e cria tudo de novo. Use só na instalação ou para recomeçar do zero.
+--
+-- Na HostGator: crie o banco pelo cPanel, abra o phpMyAdmin,
+-- selecione o banco e importe este arquivo. Depois importe seed.sql.
+-- =========================================================
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS noticias;
+DROP TABLE IF EXISTS usuarios_painel;
+DROP TABLE IF EXISTS profissional_idioma;
+DROP TABLE IF EXISTS profissionais;
+DROP TABLE IF EXISTS unidade_servico;
+DROP TABLE IF EXISTS servicos;
+DROP TABLE IF EXISTS unidades;
+DROP TABLE IF EXISTS idiomas;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- ---------------------------------------------------------
+-- Idiomas que os profissionais podem falar
+-- (códigos iguais aos da interface: pt, en, es, fr, ht)
+-- ---------------------------------------------------------
+CREATE TABLE idiomas (
+  codigo      VARCHAR(5)   NOT NULL,
+  nome_nativo VARCHAR(60)  NOT NULL,          -- nome escrito na própria língua
+  PRIMARY KEY (codigo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Unidades de saúde (UBS, UPA, hospital)
+-- O horário é guardado em campos separados para que o site
+-- possa mostrá-lo traduzido em qualquer idioma.
+-- ---------------------------------------------------------
+CREATE TABLE unidades (
+  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome               VARCHAR(150) NOT NULL,
+  tipo               ENUM('UBS','UPA','HOSPITAL') NOT NULL,
+  endereco           VARCHAR(200) NOT NULL,
+  bairro             VARCHAR(100) NOT NULL,
+  cidade             VARCHAR(100) NOT NULL DEFAULT 'Cidade Exemplo',
+  uf                 CHAR(2)      NOT NULL DEFAULT 'MG',
+  cep                VARCHAR(9)   NULL,
+  telefone           VARCHAR(20)  NULL,
+  dias_funcionamento ENUM('seg-sex','seg-sab','todos') NOT NULL DEFAULT 'seg-sex',
+  hora_abertura      TIME         NULL,          -- NULL quando funciona 24h
+  hora_fechamento    TIME         NULL,
+  funciona_24h       TINYINT(1)   NOT NULL DEFAULT 0,
+  latitude           DECIMAL(9,6) NULL,
+  longitude          DECIMAL(9,6) NULL,
+  ativo              TINYINT(1)   NOT NULL DEFAULT 1,
+  criado_em          TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_unidades_tipo (tipo),
+  KEY idx_unidades_cidade (cidade, uf)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Especialidades, exames e outros serviços
+-- "codigo" é um identificador fixo (ex.: 'pediatria') que o site
+-- usa para mostrar o nome traduzido; "nome" é o nome em português.
+-- ---------------------------------------------------------
+CREATE TABLE servicos (
+  id      INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  codigo  VARCHAR(50)  NOT NULL,
+  tipo    ENUM('especialidade','exame','servico') NOT NULL,
+  nome    VARCHAR(120) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_servicos_codigo (codigo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Quais serviços cada unidade oferece (ligação muitos-para-muitos)
+CREATE TABLE unidade_servico (
+  unidade_id INT UNSIGNED NOT NULL,
+  servico_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (unidade_id, servico_id),
+  KEY idx_us_servico (servico_id),
+  CONSTRAINT fk_us_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE CASCADE,
+  CONSTRAINT fk_us_servico FOREIGN KEY (servico_id) REFERENCES servicos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Profissionais (nomes SEMPRE fictícios nesta versão)
+-- funcao: medico, enfermeiro, tecnico-enfermagem, dentista,
+--         psicologo, agente-saude, farmaceutico, recepcao, interprete
+-- turno:  manha, tarde, noite, integral (manhã + tarde)
+-- ---------------------------------------------------------
+CREATE TABLE profissionais (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  unidade_id  INT UNSIGNED NOT NULL,
+  nome        VARCHAR(120) NOT NULL,
+  funcao      VARCHAR(40)  NOT NULL,
+  servico_id  INT UNSIGNED NULL,               -- especialidade (opcional)
+  turno       ENUM('manha','tarde','noite','integral') NOT NULL,
+  ativo       TINYINT(1)   NOT NULL DEFAULT 1,
+  PRIMARY KEY (id),
+  KEY idx_prof_unidade (unidade_id),
+  CONSTRAINT fk_prof_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE CASCADE,
+  CONSTRAINT fk_prof_servico FOREIGN KEY (servico_id) REFERENCES servicos (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Idiomas falados por cada profissional
+CREATE TABLE profissional_idioma (
+  profissional_id INT UNSIGNED NOT NULL,
+  idioma          VARCHAR(5)   NOT NULL,
+  PRIMARY KEY (profissional_id, idioma),
+  KEY idx_pi_idioma (idioma),
+  CONSTRAINT fk_pi_prof   FOREIGN KEY (profissional_id) REFERENCES profissionais (id) ON DELETE CASCADE,
+  CONSTRAINT fk_pi_idioma FOREIGN KEY (idioma) REFERENCES idiomas (codigo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Usuários do painel (quem cadastra dados das unidades).
+-- O cidadão NÃO tem cadastro; esta tabela é só para as equipes.
+-- senha_hash: gerado com password_hash() do PHP — nunca a senha pura.
+-- unidade_id NULL + papel 'admin' = equipe da secretaria de saúde.
+-- ---------------------------------------------------------
+CREATE TABLE usuarios_painel (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome          VARCHAR(120) NOT NULL,
+  email         VARCHAR(190) NOT NULL,
+  senha_hash    VARCHAR(255) NOT NULL,
+  papel         ENUM('admin','unidade') NOT NULL DEFAULT 'unidade',
+  unidade_id    INT UNSIGNED NULL,
+  ativo         TINYINT(1)   NOT NULL DEFAULT 1,
+  ultimo_acesso DATETIME     NULL,
+  criado_em     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_usuarios_email (email),
+  CONSTRAINT fk_usuario_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------
+-- Notícias de saúde da cidade
+-- Cada tradução é uma linha. As traduções da MESMA notícia
+-- compartilham o mesmo grupo_id — assim o site pode mostrar
+-- "esta notícia em outros idiomas".
+-- ---------------------------------------------------------
+CREATE TABLE noticias (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  grupo_id      INT UNSIGNED NOT NULL,
+  idioma        VARCHAR(5)   NOT NULL,
+  titulo        VARCHAR(200) NOT NULL,
+  resumo        VARCHAR(400) NULL,
+  conteudo      TEXT         NOT NULL,
+  cidade        VARCHAR(100) NOT NULL DEFAULT 'Cidade Exemplo',
+  uf            CHAR(2)      NOT NULL DEFAULT 'MG',
+  unidade_id    INT UNSIGNED NULL,             -- notícia ligada a uma unidade (opcional)
+  autor_id      INT UNSIGNED NULL,             -- quem publicou no painel
+  publicada     TINYINT(1)   NOT NULL DEFAULT 1,
+  publicado_em  DATETIME     NOT NULL,
+  criado_em     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_noticia_grupo_idioma (grupo_id, idioma),  -- 1 tradução por idioma
+  KEY idx_noticias_lista (idioma, publicada, publicado_em),
+  CONSTRAINT fk_noticia_idioma  FOREIGN KEY (idioma)     REFERENCES idiomas (codigo),
+  CONSTRAINT fk_noticia_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE SET NULL,
+  CONSTRAINT fk_noticia_autor   FOREIGN KEY (autor_id)   REFERENCES usuarios_painel (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,45 @@
+{
+  "app": {
+    "nome": "Saúde+",
+    "slogan": "Your city's health guide, in any language."
+  },
+  "acess": { "pular": "Skip to content" },
+  "header": { "idioma": "Language", "ir_inicio": "Saúde+, go to home" },
+  "samu": {
+    "botao": "192 — SAMU",
+    "rotulo": "Emergency: call now",
+    "aria": "Emergency: call SAMU (ambulance), number 192"
+  },
+  "aviso": { "sintomas": "This site gives guidance, but it does not replace a health professional." },
+  "comum": { "voltar": "Back", "continuar": "Continue", "em_breve": "Coming soon" },
+  "boas_vindas": { "escolha": "Choose your language" },
+  "cidade": {
+    "titulo": "Where are you?",
+    "subtitulo": "Choose the state and city to see local health information.",
+    "estado": "State",
+    "cidades": "Cities",
+    "sem_cidades": "We don't have cities in this state yet. Coming soon!",
+    "mais_em_breve": "More cities coming soon.",
+    "trocar": "Change city"
+  },
+  "inicio": {
+    "local": "📍 {cidade}",
+    "pergunta": "How can we help you?",
+    "atalhos": "Main shortcuts",
+    "onde_ir": "Where should I go?",
+    "onde_ir_desc": "Find the right place for your situation",
+    "unidades": "Health centers",
+    "unidades_desc": "Addresses, opening hours and languages spoken",
+    "noticias": "News",
+    "noticias_desc": "Health notices and campaigns in the city"
+  },
+  "construcao": {
+    "titulo": "Under construction",
+    "texto": "This part of Saúde+ is being prepared. Please come back soon!"
+  },
+  "rodape": {
+    "emergencia": "In an emergency, call 192 (SAMU).",
+    "dados": "Tech Girls Hackathon project. All data is fictional."
+  },
+  "erro": { "pagina": "Page not found." }
+}

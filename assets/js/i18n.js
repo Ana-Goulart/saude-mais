@@ -1,0 +1,105 @@
+/* =========================================================
+   Saúde+ — sistema de tradução (i18n)
+   Todos os textos ficam em i18n/<idioma>.json.
+   O idioma escolhido fica salvo no navegador (localStorage).
+   ========================================================= */
+const I18N = (function () {
+  'use strict';
+
+  const CHAVE = 'saudemais.idioma'; // nome do "espaço" no localStorage
+  const PADRAO = 'pt';              // idioma reserva quando falta uma tradução
+
+  let lista = [];    // idiomas disponíveis (i18n/idiomas.json)
+  let textos = {};   // textos do idioma atual
+  let reserva = {};  // textos em português (usados se faltar algo)
+  let atual = PADRAO;
+
+  async function buscar(url) {
+    const resposta = await fetch(url, { cache: 'no-cache' });
+    if (!resposta.ok) throw new Error('Não foi possível carregar ' + url);
+    return resposta.json();
+  }
+
+  function codigos() {
+    return lista.map(function (i) { return i.codigo; });
+  }
+
+  // Idioma que a pessoa já escolheu antes (ou null)
+  function salvo() {
+    try {
+      const v = localStorage.getItem(CHAVE);
+      return codigos().includes(v) ? v : null;
+    } catch (e) {
+      return null; // navegador bloqueou o localStorage
+    }
+  }
+
+  // Primeira visita: tenta usar o idioma do celular
+  function detectar() {
+    const preferidos = navigator.languages || [navigator.language || ''];
+    for (const l of preferidos) {
+      const c = String(l).toLowerCase().split('-')[0];
+      if (codigos().includes(c)) return c;
+    }
+    return PADRAO;
+  }
+
+  async function carregar(cod) {
+    textos = cod === PADRAO ? reserva : await buscar('i18n/' + cod + '.json');
+    atual = cod;
+    document.documentElement.lang = cod;
+  }
+
+  async function iniciar() {
+    lista = await buscar('i18n/idiomas.json');
+    reserva = await buscar('i18n/' + PADRAO + '.json');
+    await carregar(salvo() || detectar());
+  }
+
+  // Troca o idioma e salva a escolha
+  async function definir(cod) {
+    if (!codigos().includes(cod)) return;
+    await carregar(cod);
+    try { localStorage.setItem(CHAVE, cod); } catch (e) { /* ignora */ }
+  }
+
+  function procurar(obj, chave) {
+    return chave.split('.').reduce(function (o, k) {
+      return o && typeof o === 'object' ? o[k] : undefined;
+    }, obj);
+  }
+
+  // t('inicio.ola', { cidade: 'X' }) -> texto traduzido
+  function t(chave, vars) {
+    let s = procurar(textos, chave);
+    if (typeof s !== 'string') s = procurar(reserva, chave);
+    if (typeof s !== 'string') return chave;
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, k) {
+        return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m;
+      });
+    }
+    return s;
+  }
+
+  // Preenche os elementos marcados com data-i18n / data-i18n-aria
+  function aplicar(raiz) {
+    raiz = raiz || document;
+    raiz.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.dataset.i18n);
+    });
+    raiz.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.dataset.i18nAria));
+    });
+  }
+
+  return {
+    iniciar: iniciar,
+    definir: definir,
+    salvo: salvo,
+    t: t,
+    aplicar: aplicar,
+    get atual() { return atual; },
+    get lista() { return lista; }
+  };
+})();

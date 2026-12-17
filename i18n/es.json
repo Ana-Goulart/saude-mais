@@ -1,0 +1,45 @@
+{
+  "app": {
+    "nome": "Saúde+",
+    "slogan": "La guía de salud de tu ciudad, en cualquier idioma."
+  },
+  "acess": { "pular": "Ir al contenido" },
+  "header": { "idioma": "Idioma", "ir_inicio": "Saúde+, ir al inicio" },
+  "samu": {
+    "botao": "192 — SAMU",
+    "rotulo": "Emergencia: llama ahora",
+    "aria": "Emergencia: llamar al SAMU (ambulancia), número 192"
+  },
+  "aviso": { "sintomas": "Este sitio orienta, pero no sustituye a un profesional de la salud." },
+  "comum": { "voltar": "Volver", "continuar": "Continuar", "em_breve": "Próximamente" },
+  "boas_vindas": { "escolha": "Elige tu idioma" },
+  "cidade": {
+    "titulo": "¿Dónde estás?",
+    "subtitulo": "Elige el estado y la ciudad para ver la información de salud del lugar.",
+    "estado": "Estado",
+    "cidades": "Ciudades",
+    "sem_cidades": "Todavía no tenemos ciudades en este estado. ¡Próximamente!",
+    "mais_em_breve": "Pronto llegarán otras ciudades.",
+    "trocar": "Cambiar ciudad"
+  },
+  "inicio": {
+    "local": "📍 {cidade}",
+    "pergunta": "¿Cómo podemos ayudarte?",
+    "atalhos": "Accesos principales",
+    "onde_ir": "¿A dónde debo ir?",
+    "onde_ir_desc": "Descubre el lugar adecuado para tu caso",
+    "unidades": "Centros de salud",
+    "unidades_desc": "Direcciones, horarios e idiomas que se hablan",
+    "noticias": "Noticias",
+    "noticias_desc": "Avisos y campañas de salud de la ciudad"
+  },
+  "construcao": {
+    "titulo": "En construcción",
+    "texto": "Esta parte de Saúde+ se está preparando. ¡Vuelve pronto!"
+  },
+  "rodape": {
+    "emergencia": "En caso de emergencia, llama al 192 (SAMU).",
+    "dados": "Proyecto del Hackathon Tech Girls. Todos los datos son ficticios."
+  },
+  "erro": { "pagina": "Página no encontrada." }
+}

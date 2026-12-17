@@ -1,0 +1,198 @@
+-- =========================================================
+-- Saúde+ — dados de exemplo (100% FICTÍCIOS)
+-- Cidade, endereços, telefones e nomes de pessoas são inventados.
+-- Nenhum CPF, nome real ou dado de saúde real.
+-- Importe DEPOIS de schema.sql.
+-- =========================================================
+
+SET NAMES utf8mb4;
+
+-- ---------- Idiomas ----------
+INSERT INTO idiomas (codigo, nome_nativo) VALUES
+  ('pt', 'Português'),
+  ('en', 'English'),
+  ('es', 'Español'),
+  ('fr', 'Français'),
+  ('ht', 'Kreyòl ayisyen');
+
+-- ---------- Unidades (5 UBS, 2 UPAs, 1 hospital) ----------
+-- Telefones começam com 0 de propósito: são números que não existem.
+INSERT INTO unidades
+  (id, nome, tipo, endereco, bairro, cep, telefone, dias_funcionamento, hora_abertura, hora_fechamento, funciona_24h, latitude, longitude)
+VALUES
+  (1, 'UBS Jardim das Flores', 'UBS', 'Rua das Acácias, 120',      'Jardim das Flores', '30000-001', '(31) 0000-0101', 'seg-sex', '07:00', '17:00', 0, NULL, NULL),
+  (2, 'UBS Vila Esperança',    'UBS', 'Rua do Sol, 45',            'Vila Esperança',    '30000-002', '(31) 0000-0102', 'seg-sex', '07:00', '17:00', 0, NULL, NULL),
+  (3, 'UBS Centro',            'UBS', 'Praça Central, 10',         'Centro',            '30000-003', '(31) 0000-0103', 'seg-sex', '07:00', '19:00', 0, NULL, NULL),
+  (4, 'UBS Bela Vista',        'UBS', 'Rua dos Ipês, 300',         'Bela Vista',        '30000-004', '(31) 0000-0104', 'seg-sex', '07:00', '19:00', 0, NULL, NULL),
+  (5, 'UBS Recanto Verde',     'UBS', 'Rua das Palmeiras, 88',     'Recanto Verde',     '30000-005', '(31) 0000-0105', 'seg-sab', '07:00', '13:00', 0, NULL, NULL),
+  (6, 'UPA Norte',             'UPA', 'Avenida das Nações, 1500',  'Parque Norte',      '30000-006', '(31) 0000-0106', 'todos',   NULL,    NULL,    1, NULL, NULL),
+  (7, 'UPA Sul',               'UPA', 'Avenida Primavera, 900',    'Vale do Sul',       '30000-007', '(31) 0000-0107', 'todos',   NULL,    NULL,    1, NULL, NULL),
+  (8, 'Hospital Municipal de Cidade Exemplo', 'HOSPITAL', 'Avenida da Saúde, 2000', 'Centro', '30000-008', '(31) 0000-0108', 'todos', NULL, NULL, 1, NULL, NULL);
+
+-- ---------- Especialidades, serviços e exames ----------
+INSERT INTO servicos (id, codigo, tipo, nome) VALUES
+  ( 1, 'clinica-geral',     'especialidade', 'Clínica geral'),
+  ( 2, 'pediatria',         'especialidade', 'Pediatria'),
+  ( 3, 'ginecologia',       'especialidade', 'Ginecologia e obstetrícia'),
+  ( 4, 'odontologia',       'especialidade', 'Odontologia (dentista)'),
+  ( 5, 'saude-mental',      'especialidade', 'Saúde mental (psicologia)'),
+  ( 6, 'cardiologia',       'especialidade', 'Cardiologia'),
+  ( 7, 'ortopedia',         'especialidade', 'Ortopedia'),
+  ( 8, 'urgencia',          'especialidade', 'Urgência e emergência'),
+  ( 9, 'vacinacao',         'servico',       'Vacinação'),
+  (10, 'pre-natal',         'servico',       'Pré-natal'),
+  (11, 'curativos',         'servico',       'Curativos'),
+  (12, 'farmacia',          'servico',       'Farmácia (remédios gratuitos)'),
+  (13, 'exame-sangue',      'exame',         'Exame de sangue'),
+  (14, 'exame-urina',       'exame',         'Exame de urina'),
+  (15, 'teste-rapido',      'exame',         'Testes rápidos (HIV, sífilis, hepatites)'),
+  (16, 'preventivo',        'exame',         'Preventivo (Papanicolau)'),
+  (17, 'raio-x',            'exame',         'Raio-X'),
+  (18, 'eletrocardiograma', 'exame',         'Eletrocardiograma'),
+  (19, 'ultrassom',         'exame',         'Ultrassonografia'),
+  (20, 'tomografia',        'exame',         'Tomografia');
+
+-- ---------- O que cada unidade oferece ----------
+INSERT INTO unidade_servico (unidade_id, servico_id) VALUES
+  -- UBS Jardim das Flores
+  (1,1),(1,2),(1,3),(1,4),(1,9),(1,10),(1,11),(1,12),(1,13),(1,14),(1,15),(1,16),
+  -- UBS Vila Esperança
+  (2,1),(2,2),(2,5),(2,9),(2,10),(2,11),(2,13),(2,15),(2,16),
+  -- UBS Centro
+  (3,1),(3,2),(3,3),(3,4),(3,5),(3,9),(3,10),(3,11),(3,12),(3,13),(3,14),(3,15),(3,16),(3,18),
+  -- UBS Bela Vista
+  (4,1),(4,2),(4,3),(4,9),(4,10),(4,11),(4,13),(4,14),(4,15),
+  -- UBS Recanto Verde
+  (5,1),(5,2),(5,4),(5,9),(5,11),(5,12),(5,15),(5,16),
+  -- UPA Norte
+  (6,1),(6,2),(6,8),(6,11),(6,13),(6,14),(6,17),(6,18),
+  -- UPA Sul
+  (7,1),(7,2),(7,8),(7,11),(7,13),(7,14),(7,17),(7,18),
+  -- Hospital Municipal
+  (8,1),(8,2),(8,3),(8,6),(8,7),(8,8),(8,13),(8,14),(8,17),(8,18),(8,19),(8,20);
+
+-- ---------- Profissionais (todos os nomes são INVENTADOS) ----------
+INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno) VALUES
+  -- UBS Jardim das Flores
+  ( 1, 1, 'Marina Vale',          'medico',             1,    'manha'),
+  ( 2, 1, 'Rafael Montanha',      'enfermeiro',         NULL, 'tarde'),
+  ( 3, 1, 'Célia Aurora',         'agente-saude',       NULL, 'manha'),
+  ( 4, 1, 'Tiago Brisa',          'dentista',           4,    'tarde'),
+  -- UBS Vila Esperança
+  ( 5, 2, 'Helena Prado Sol',     'medico',             2,    'manha'),
+  ( 6, 2, 'Nadège Florival',      'tecnico-enfermagem', NULL, 'manha'),
+  ( 7, 2, 'Bruna Lagoa',          'psicologo',          5,    'tarde'),
+  -- UBS Centro
+  ( 8, 3, 'Otávio Serra',         'medico',             1,    'manha'),
+  ( 9, 3, 'Lúcia Ventura',        'medico',             3,    'tarde'),
+  (10, 3, 'Samuel Orvalho',       'enfermeiro',         NULL, 'manha'),
+  (11, 3, 'Rosana Pires do Campo','recepcao',           NULL, 'integral'),
+  (12, 3, 'Daniela Ribeirinho',   'farmaceutico',       12,   'tarde'),
+  -- UBS Bela Vista
+  (13, 4, 'Fábio Arvoredo',       'medico',             2,    'manha'),
+  (14, 4, 'Marie-Ange Solidor',   'enfermeiro',         NULL, 'tarde'),
+  (15, 4, 'Pedro Lírio',          'agente-saude',       NULL, 'manha'),
+  -- UBS Recanto Verde
+  (16, 5, 'Ana Clara Bosque',     'medico',             1,    'manha'),
+  (17, 5, 'Igor Cascata',         'dentista',           4,    'manha'),
+  (18, 5, 'Valéria Horizonte',    'enfermeiro',         NULL, 'manha'),
+  -- UPA Norte
+  (19, 6, 'Ricardo Penedo',       'medico',             8,    'noite'),
+  (20, 6, 'Roseline Dorvil',      'enfermeiro',         NULL, 'noite'),
+  (21, 6, 'Mateus Aragem',        'medico',             8,    'manha'),
+  (22, 6, 'Sofia Campina',        'tecnico-enfermagem', NULL, 'tarde'),
+  -- UPA Sul
+  (23, 7, 'Carla Duna',           'medico',             8,    'tarde'),
+  (24, 7, 'Lucía Paredes',        'enfermeiro',         NULL, 'noite'),
+  (25, 7, 'Gustavo Relva',        'medico',             8,    'noite'),
+  -- Hospital Municipal
+  (26, 8, 'Beatriz Monteclaro',   'medico',             6,    'manha'),
+  (27, 8, 'Eduardo Pinheiral',    'medico',             7,    'tarde'),
+  (28, 8, 'Wilfrid Célestin',     'enfermeiro',         NULL, 'noite'),
+  (29, 8, 'Patrícia Neblina',     'medico',             3,    'integral'),
+  (30, 8, 'Daniel Fontaine',      'interprete',         NULL, 'integral');
+
+-- ---------- Idiomas de cada profissional ----------
+INSERT INTO profissional_idioma (profissional_id, idioma) VALUES
+  ( 1,'pt'),( 1,'es'),
+  ( 2,'pt'),( 2,'ht'),( 2,'fr'),
+  ( 3,'pt'),( 3,'ht'),
+  ( 4,'pt'),
+  ( 5,'pt'),( 5,'en'),
+  ( 6,'pt'),( 6,'ht'),( 6,'fr'),
+  ( 7,'pt'),( 7,'es'),
+  ( 8,'pt'),( 8,'en'),( 8,'es'),
+  ( 9,'pt'),( 9,'fr'),
+  (10,'pt'),(10,'en'),
+  (11,'pt'),(11,'es'),(11,'en'),
+  (12,'pt'),
+  (13,'pt'),
+  (14,'pt'),(14,'ht'),(14,'fr'),(14,'en'),
+  (15,'pt'),(15,'es'),
+  (16,'pt'),
+  (17,'pt'),(17,'en'),
+  (18,'pt'),(18,'es'),
+  (19,'pt'),(19,'es'),
+  (20,'pt'),(20,'ht'),(20,'fr'),
+  (21,'pt'),(21,'en'),
+  (22,'pt'),
+  (23,'pt'),(23,'fr'),
+  (24,'pt'),(24,'es'),
+  (25,'pt'),
+  (26,'pt'),(26,'en'),(26,'fr'),
+  (27,'pt'),(27,'es'),
+  (28,'pt'),(28,'ht'),(28,'fr'),
+  (29,'pt'),(29,'en'),
+  (30,'pt'),(30,'ht'),(30,'fr'),(30,'en'),(30,'es');
+
+-- ---------- Usuários do painel ----------
+-- Nenhum usuário é criado aqui de propósito (não deixamos senha padrão no Git).
+-- O primeiro usuário será criado na etapa do painel.
+
+-- ---------- Notícias (grupo_id junta as traduções da mesma notícia) ----------
+INSERT INTO noticias (grupo_id, idioma, titulo, resumo, conteudo, unidade_id, publicado_em) VALUES
+  -- Grupo 1: campanha de vacinação (5 idiomas)
+  (1, 'pt', 'Campanha de vacinação contra a gripe',
+   'Todas as UBS vacinam de 15 de dezembro a 31 de janeiro.',
+   'De 15 de dezembro a 31 de janeiro, todas as UBS de Cidade Exemplo aplicam a vacina contra a gripe, de segunda a sexta, das 8h às 16h. Leve um documento com foto. Não é preciso agendar. Imigrantes também podem se vacinar, mesmo sem documentos brasileiros.',
+   NULL, '2026-12-10 09:00:00'),
+  (1, 'en', 'Flu vaccination campaign',
+   'All UBS health centers vaccinate from December 15 to January 31.',
+   'From December 15 to January 31, all UBS health centers in Cidade Exemplo offer the flu vaccine, Monday to Friday, from 8 a.m. to 4 p.m. Bring an ID with a photo. No appointment needed. Immigrants can also get vaccinated, even without Brazilian documents.',
+   NULL, '2026-12-10 09:00:00'),
+  (1, 'es', 'Campaña de vacunación contra la gripe',
+   'Todas las UBS vacunan del 15 de diciembre al 31 de enero.',
+   'Del 15 de diciembre al 31 de enero, todas las UBS de Cidade Exemplo aplican la vacuna contra la gripe, de lunes a viernes, de 8 a 16 h. Lleva un documento con foto. No es necesario pedir cita. Los inmigrantes también pueden vacunarse, aunque no tengan documentos brasileños.',
+   NULL, '2026-12-10 09:00:00'),
+  (1, 'fr', 'Campagne de vaccination contre la grippe',
+   'Toutes les UBS vaccinent du 15 décembre au 31 janvier.',
+   'Du 15 décembre au 31 janvier, toutes les UBS de Cidade Exemplo administrent le vaccin contre la grippe, du lundi au vendredi, de 8 h à 16 h. Apportez une pièce d''identité avec photo. Pas besoin de rendez-vous. Les personnes immigrées peuvent aussi se faire vacciner, même sans documents brésiliens.',
+   NULL, '2026-12-10 09:00:00'),
+  (1, 'ht', 'Kanpay vaksinasyon kont grip',
+   'Tout UBS ap bay vaksen soti 15 desanm rive 31 janvye.',
+   'Soti 15 desanm rive 31 janvye, tout UBS nan Cidade Exemplo ap bay vaksen kont grip, lendi rive vandredi, de 8è dimaten a 4è aprèmidi. Pote yon dokiman ki gen foto ou. Ou pa bezwen pran randevou. Imigran yo ka pran vaksen tou, menm si yo pa gen dokiman brezilyen.',
+   NULL, '2026-12-10 09:00:00'),
+
+  -- Grupo 2: serviço de intérprete no hospital (3 idiomas)
+  (2, 'pt', 'Hospital Municipal agora tem intérprete',
+   'Atendimento com intérprete de crioulo haitiano, francês, inglês e espanhol.',
+   'O Hospital Municipal de Cidade Exemplo passou a contar com um intérprete na recepção, em horário integral. Ele ajuda pacientes que falam crioulo haitiano, francês, inglês e espanhol a se comunicar com a equipe. É só pedir na chegada.',
+   8, '2026-12-05 14:00:00'),
+  (2, 'ht', 'Lopital Minisipal la gen yon entèprèt kounye a',
+   'Sèvis ak entèprèt an kreyòl ayisyen, franse, angle ak panyòl.',
+   'Lopital Minisipal Cidade Exemplo gen yon entèprèt nan resepsyon an, tout lajounen. Li ede pasyan ki pale kreyòl ayisyen, franse, angle ak panyòl kominike ak ekip la. Ou jis bezwen mande lè ou rive.',
+   8, '2026-12-05 14:00:00'),
+  (2, 'fr', 'L''Hôpital municipal a maintenant un interprète',
+   'Accueil avec interprète en créole haïtien, français, anglais et espagnol.',
+   'L''Hôpital municipal de Cidade Exemplo dispose désormais d''un interprète à l''accueil, toute la journée. Il aide les patients qui parlent créole haïtien, français, anglais et espagnol à communiquer avec l''équipe. Il suffit de le demander à l''arrivée.',
+   8, '2026-12-05 14:00:00'),
+
+  -- Grupo 3: prevenção da dengue (2 idiomas)
+  (3, 'pt', 'Dengue: elimine a água parada',
+   'O período de chuvas aumenta os casos. Confira os cuidados.',
+   'Com a chegada das chuvas, os focos do mosquito da dengue aumentam. Tire a água de vasos de plantas, pneus e garrafas, e mantenha caixas d''água tampadas. Em caso de febre alta, dor no corpo ou manchas na pele, procure uma UBS.',
+   NULL, '2026-11-28 10:00:00'),
+  (3, 'es', 'Dengue: elimina el agua estancada',
+   'La temporada de lluvias aumenta los casos. Conoce los cuidados.',
+   'Con la llegada de las lluvias, aumentan los criaderos del mosquito del dengue. Vacía el agua de macetas, neumáticos y botellas, y mantén los tanques de agua tapados. Si tienes fiebre alta, dolor en el cuerpo o manchas en la piel, acude a una UBS.',
+   NULL, '2026-11-28 10:00:00');

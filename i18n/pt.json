@@ -1,0 +1,45 @@
+{
+  "app": {
+    "nome": "Saúde+",
+    "slogan": "O guia de saúde da sua cidade, em qualquer língua."
+  },
+  "acess": { "pular": "Ir para o conteúdo" },
+  "header": { "idioma": "Idioma", "ir_inicio": "Saúde+, ir para o início" },
+  "samu": {
+    "botao": "192 — SAMU",
+    "rotulo": "Emergência: ligue agora",
+    "aria": "Emergência: ligar para o SAMU, número 192"
+  },
+  "aviso": { "sintomas": "Este site orienta, mas não substitui um profissional de saúde." },
+  "comum": { "voltar": "Voltar", "continuar": "Continuar", "em_breve": "Em breve" },
+  "boas_vindas": { "escolha": "Escolha seu idioma" },
+  "cidade": {
+    "titulo": "Onde você está?",
+    "subtitulo": "Escolha o estado e a cidade para ver as informações de saúde do lugar.",
+    "estado": "Estado",
+    "cidades": "Cidades",
+    "sem_cidades": "Ainda não temos cidades neste estado. Em breve!",
+    "mais_em_breve": "Outras cidades chegarão em breve.",
+    "trocar": "Trocar cidade"
+  },
+  "inicio": {
+    "local": "📍 {cidade}",
+    "pergunta": "Como podemos ajudar você?",
+    "atalhos": "Atalhos principais",
+    "onde_ir": "Onde devo ir?",
+    "onde_ir_desc": "Descubra o lugar certo para o seu caso",
+    "unidades": "Unidades de saúde",
+    "unidades_desc": "Endereços, horários e idiomas falados",
+    "noticias": "Notícias",
+    "noticias_desc": "Avisos e campanhas de saúde da cidade"
+  },
+  "construcao": {
+    "titulo": "Em construção",
+    "texto": "Esta parte do Saúde+ está sendo preparada. Volte em breve!"
+  },
+  "rodape": {
+    "emergencia": "Em caso de emergência, ligue 192 (SAMU).",
+    "dados": "Projeto do Hackathon Tech Girls. Todos os dados são fictícios."
+  },
+  "erro": { "pagina": "Página não encontrada." }
+}

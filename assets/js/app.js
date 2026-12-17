@@ -1,0 +1,247 @@
+/* =========================================================
+   Saúde+ — navegação entre telas
+   As telas usam "hash" no endereço (#/boas-vindas, #/cidade, #/inicio...).
+   Assim a página é sempre o mesmo index.html e atualizar (F5)
+   ou abrir um link direto nunca dá erro 404 na hospedagem.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const CHAVE_CIDADE = 'saudemais.cidade';
+  const main = document.getElementById('conteudo');
+  let primeiraTela = true;
+
+  // ---------- Cidade salva no navegador ----------
+  function cidadeSalva() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CHAVE_CIDADE) || 'null');
+      return c && c.id && c.uf ? c : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function salvarCidade(uf, cidade) {
+    try {
+      localStorage.setItem(CHAVE_CIDADE, JSON.stringify({ uf: uf, id: cidade.id, nome: cidade.nome }));
+    } catch (e) { /* ignora */ }
+  }
+
+  // ---------- Rotas (telas) ----------
+  const rotas = {
+    'boas-vindas': telaBoasVindas,
+    'cidade': telaCidade,
+    'inicio': telaInicio,
+    'onde-ir': function () { telaConstrucao('inicio.onde_ir', true); }, // fala de sintomas -> mostra aviso
+    'unidades': function () { telaConstrucao('inicio.unidades', false); },
+    'noticias': function () { telaConstrucao('inicio.noticias', false); }
+  };
+  const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'noticias'];
+
+  function rotaAtual() {
+    return location.hash.replace(/^#\/?/, '').split('?')[0];
+  }
+
+  // Para onde mandar quem abre o site "sem tela" (#/ ou sem hash)
+  function rotaPadrao() {
+    if (!I18N.salvo()) return 'boas-vindas';
+    if (!cidadeSalva()) return 'cidade';
+    return 'inicio';
+  }
+
+  function ir(rota) {
+    location.hash = '#/' + rota;
+  }
+
+  function copiarModelo(id) {
+    return document.getElementById(id).content.cloneNode(true);
+  }
+
+  function mostrar() {
+    const nome = rotaAtual();
+    if (!nome) { location.replace('#/' + rotaPadrao()); return; }
+    if (precisamDeCidade.includes(nome) && !cidadeSalva()) { location.replace('#/cidade'); return; }
+
+    main.innerHTML = '';
+    (rotas[nome] || tela404)();
+    I18N.aplicar(main);
+
+    // Título da aba e foco no título da tela (ajuda leitores de tela)
+    const h1 = main.querySelector('h1');
+    if (h1) {
+      h1.setAttribute('tabindex', '-1');
+      const titulo = h1.textContent.trim();
+      const nomeApp = I18N.t('app.nome');
+      document.title = titulo && titulo !== nomeApp ? titulo + ' · ' + nomeApp : nomeApp;
+      if (!primeiraTela) h1.focus();
+    }
+    if (!primeiraTela) window.scrollTo(0, 0);
+    primeiraTela = false;
+  }
+
+  // ---------- Tela 1: boas-vindas / escolha do idioma ----------
+  function telaBoasVindas() {
+    main.appendChild(copiarModelo('tela-boas-vindas'));
+    const lista = main.querySelector('#lista-idiomas');
+    const escolhido = I18N.salvo();
+
+    I18N.lista.forEach(function (idioma) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'botao-opcao';
+      b.lang = idioma.codigo; // leitor de tela pronuncia no idioma certo
+      b.setAttribute('aria-pressed', String(idioma.codigo === escolhido));
+
+      const nome = document.createElement('span');
+      nome.textContent = idioma.nome;
+      const saudacao = document.createElement('span');
+      saudacao.className = 'menor';
+      saudacao.textContent = idioma.saudacao;
+      b.append(nome, saudacao);
+
+      b.addEventListener('click', async function () {
+        await I18N.definir(idioma.codigo);
+        atualizarMoldura();
+        ir(cidadeSalva() ? 'inicio' : 'cidade');
+      });
+      lista.appendChild(b);
+    });
+  }
+
+  // ---------- Tela 2: estado e cidade ----------
+  function telaCidade() {
+    main.appendChild(copiarModelo('tela-cidade'));
+    const seletor = main.querySelector('#seletor-estado');
+    const lista = main.querySelector('#lista-cidades');
+    const atual = cidadeSalva();
+
+    LOCAIS.estados.forEach(function (e) {
+      const op = document.createElement('option');
+      op.value = e.uf;
+      op.textContent = e.nome + ' (' + e.uf + ')';
+      seletor.appendChild(op);
+    });
+    seletor.value = atual ? atual.uf : LOCAIS.estadoPadrao;
+
+    function desenharCidades() {
+      const uf = seletor.value;
+      const cidades = LOCAIS.cidades[uf] || [];
+      lista.innerHTML = '';
+
+      if (!cidades.length) {
+        const p = document.createElement('p');
+        p.className = 'vazio';
+        p.textContent = I18N.t('cidade.sem_cidades');
+        lista.appendChild(p);
+        return;
+      }
+
+      cidades.forEach(function (c) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'botao-opcao';
+        b.disabled = !c.ativo;
+        if (atual && atual.id === c.id) b.setAttribute('aria-current', 'true');
+
+        const nome = document.createElement('span');
+        nome.textContent = c.nome + ' – ' + uf;
+        b.appendChild(nome);
+        if (!c.ativo) {
+          const breve = document.createElement('span');
+          breve.className = 'menor';
+          breve.textContent = I18N.t('comum.em_breve');
+          b.appendChild(breve);
+        }
+
+        b.addEventListener('click', function () {
+          salvarCidade(uf, c);
+          ir('inicio');
+        });
+        lista.appendChild(b);
+      });
+
+      const mais = document.createElement('p');
+      mais.className = 'subtitulo';
+      mais.textContent = I18N.t('cidade.mais_em_breve');
+      lista.appendChild(mais);
+    }
+
+    seletor.addEventListener('change', desenharCidades);
+    desenharCidades();
+  }
+
+  // ---------- Tela 3: início da cidade ----------
+  function telaInicio() {
+    main.appendChild(copiarModelo('tela-inicio'));
+    const c = cidadeSalva();
+    main.querySelector('#nome-cidade').textContent = I18N.t('inicio.local', { cidade: c.nome + ' – ' + c.uf });
+  }
+
+  // ---------- Telas ainda em construção ----------
+  function telaConstrucao(chaveTitulo, falaDeSintomas) {
+    main.appendChild(copiarModelo('tela-construcao'));
+    main.querySelector('#titulo-construcao').textContent = I18N.t(chaveTitulo);
+    main.querySelector('#aviso-saude').hidden = !falaDeSintomas;
+  }
+
+  function tela404() {
+    main.appendChild(copiarModelo('tela-404'));
+  }
+
+  // ---------- Cabeçalho, rodapé e seletor de idioma ----------
+  function montarSeletorIdioma() {
+    const sel = document.getElementById('seletor-idioma');
+    sel.innerHTML = '';
+    I18N.lista.forEach(function (idioma) {
+      const op = document.createElement('option');
+      op.value = idioma.codigo;
+      op.lang = idioma.codigo;
+      op.textContent = idioma.nome;
+      sel.appendChild(op);
+    });
+    sel.value = I18N.atual;
+    sel.addEventListener('change', async function () {
+      await I18N.definir(sel.value);
+      atualizarMoldura();
+      mostrar(); // redesenha a tela atual no novo idioma
+    });
+  }
+
+  // Textos fixos fora do <main> (cabeçalho, rodapé, botão SAMU)
+  function atualizarMoldura() {
+    I18N.aplicar(document.querySelector('.topo'));
+    I18N.aplicar(document.querySelector('.rodape'));
+    I18N.aplicar(document.querySelector('.samu'));
+    document.getElementById('pular').textContent = I18N.t('acess.pular');
+    document.getElementById('seletor-idioma').value = I18N.atual;
+  }
+
+  // ---------- Início ----------
+  async function iniciar() {
+    try {
+      await I18N.iniciar();
+    } catch (e) {
+      // Única mensagem fixa no código: aparece só se os arquivos de idioma não carregarem.
+      main.innerHTML = '<p class="vazio">Não foi possível carregar o Saúde+. Abra o site por um servidor (veja o README).<br>' +
+        'Unable to load Saúde+. Please open it through a web server (see README).</p>';
+      console.error(e);
+      return;
+    }
+    montarSeletorIdioma();
+    atualizarMoldura();
+
+    document.getElementById('pular').addEventListener('click', function () { main.focus(); });
+    window.addEventListener('hashchange', mostrar);
+    mostrar();
+  }
+
+  iniciar();
+
+  // ---------- PWA: registra o service worker ----------
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function (e) {
+        console.warn('Service worker não registrado:', e);
+      });
+    });
+  }
+})();

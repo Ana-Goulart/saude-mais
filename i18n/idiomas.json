@@ -1,0 +1,7 @@
+[
+  { "codigo": "pt", "nome": "Português",      "saudacao": "Bem-vindo" },
+  { "codigo": "en", "nome": "English",        "saudacao": "Welcome" },
+  { "codigo": "es", "nome": "Español",        "saudacao": "Bienvenido" },
+  { "codigo": "fr", "nome": "Français",       "saudacao": "Bienvenue" },
+  { "codigo": "ht", "nome": "Kreyòl ayisyen", "saudacao": "Byenvini" }
+]

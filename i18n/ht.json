@@ -1,0 +1,45 @@
+{
+  "app": {
+    "nome": "Saúde+",
+    "slogan": "Gid sante vil ou a, nan nenpòt lang."
+  },
+  "acess": { "pular": "Ale nan kontni an" },
+  "header": { "idioma": "Lang", "ir_inicio": "Saúde+, ale nan paj akèy la" },
+  "samu": {
+    "botao": "192 — SAMU",
+    "rotulo": "Ijans: rele kounye a",
+    "aria": "Ijans: rele SAMU (anbilans), nimewo 192"
+  },
+  "aviso": { "sintomas": "Sit sa a ba ou oryantasyon, men li pa ranplase yon pwofesyonèl sante." },
+  "comum": { "voltar": "Retounen", "continuar": "Kontinye", "em_breve": "Talè konsa" },
+  "boas_vindas": { "escolha": "Chwazi lang ou" },
+  "cidade": {
+    "titulo": "Ki kote ou ye?",
+    "subtitulo": "Chwazi eta a ak vil la pou w wè enfòmasyon sante zòn nan.",
+    "estado": "Eta",
+    "cidades": "Vil yo",
+    "sem_cidades": "Nou poko gen vil nan eta sa a. Talè konsa!",
+    "mais_em_breve": "Lòt vil ap vini talè konsa.",
+    "trocar": "Chanje vil"
+  },
+  "inicio": {
+    "local": "📍 {cidade}",
+    "pergunta": "Kijan nou ka ede ou?",
+    "atalhos": "Chemen prensipal yo",
+    "onde_ir": "Ki kote mwen dwe ale?",
+    "onde_ir_desc": "Jwenn bon kote pou sitiyasyon ou",
+    "unidades": "Sant sante yo",
+    "unidades_desc": "Adrès, lè yo louvri ak lang yo pale",
+    "noticias": "Nouvèl",
+    "noticias_desc": "Avi ak kanpay sante nan vil la"
+  },
+  "construcao": {
+    "titulo": "Nou ap travay sou li",
+    "texto": "Pati sa a nan Saúde+ ap prepare. Tounen talè!"
+  },
+  "rodape": {
+    "emergencia": "An ka ijans, rele 192 (SAMU).",
+    "dados": "Pwojè Hackathon Tech Girls. Tout done yo fiktif."
+  },
+  "erro": { "pagina": "Nou pa jwenn paj la." }
+}
