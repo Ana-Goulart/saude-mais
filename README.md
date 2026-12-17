@@ -419,6 +419,9 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
    - O `.htaccess` começa com ponto e pode ficar escondido. No Gerenciador, ative **Configurações → "Mostrar arquivos ocultos"**.
 5. Confira se o PHP está na versão 8: cPanel → **"Selecionar versão do PHP"** (ou **MultiPHP Manager**).
 6. Ative o **SSL (https)**, gratuito na HostGator: cPanel → **SSL/TLS Status** → AutoSSL. **O PWA só pode ser instalado com https.**
+   - O `.htaccess` manda automaticamente quem abre `http://` para `https://`, mantendo o caminho, o `?…` e o `#/…`.
+   - A pasta `api/` usa o código 308, para um envio de dados (POST) não se perder no caminho.
+   - ⚠️ **Ative o SSL antes de enviar o `.htaccess`.** Sem certificado, o redirecionamento leva para um endereço https que não abre. Se o site parar de abrir por isso, apague temporariamente o bloco `<IfModule mod_rewrite.c>` do `.htaccess`.
 
 ### Testar depois de publicar
 
@@ -426,6 +429,7 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 - API: `https://seudominio.com/api/unidades.php` → deve mostrar um texto em JSON com 10 unidades.
 - Filtro por idioma: `https://seudominio.com/api/unidades.php?idioma=ht` → só unidades com alguém que fala crioulo haitiano.
 - Filtro por tipo: `.../api/unidades.php?tipo=upa` (tipos: `ubs`, `upa`, `hospital`, `ceo`, `consultorio_rua`)
+- https: abra `http://seudominio.com/#/unidades` (com **http**). O navegador deve ir sozinho para `https://seudominio.com/#/unidades`, já na lista de unidades.
 - Segurança: `https://seudominio.com/sql/schema.sql` e `https://seudominio.com/api/auth.php` devem dar **erro 404** (bloqueados pelo `.htaccess`).
 - Movimento: em `.../api/unidades.php?tipo=upa`, cada UPA traz `"movimento"` com `nivel`, `em` e `minutos_atras`.
 

@@ -8,6 +8,33 @@ DirectoryIndex index.html
 # Não listar o conteúdo das pastas
 Options -Indexes
 
+# ---------------------------------------------------------
+# http:// -> https:// (redirecionamento automático)
+# ATENÇÃO: só funciona depois que o SSL estiver ativo (cPanel -> SSL/TLS Status).
+# - A parte depois do "#" (#/unidades, #/painel...) nunca vai ao servidor:
+#   o navegador a mantém sozinho depois do redirecionamento.
+# - O "?..." (ex.: api/unidades.php?tipo=upa) é mantido automaticamente.
+# - .well-known/ não é redirecionada: a HostGator valida o certificado por http.
+# - Funciona também se o site estiver numa subpasta (ex.: seudominio.com/saude/).
+# - Atrás de proxy/CDN (ex.: Cloudflare), X-Forwarded-Proto evita redirecionar sem fim.
+# ---------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Pasta api/: 308 mantém o método e os dados (um POST continua POST).
+  # (Com 301, o navegador trocaria POST por GET e o login/painel perderiam os dados.)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+  RewriteCond %{REQUEST_URI} !/\.well-known/
+  RewriteRule ^api/ https://%{HTTP_HOST}%{REQUEST_URI} [R=308,L]
+
+  # Resto do site: 301 (redirecionamento permanente)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+  RewriteCond %{REQUEST_URI} !/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Bloqueia acesso pelo navegador a arquivos internos:
 # - pasta sql/ (estrutura do banco e senhas de demonstração em hash)
 # - arquivos ocultos (.git, .htaccess, .gitignore...)
