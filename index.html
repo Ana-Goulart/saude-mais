@@ -14,38 +14,44 @@
 <body>
   <button type="button" class="pular" id="pular" data-i18n="acess.pular">Ir para o conteúdo</button>
 
-  <header class="topo">
+  <header class="topo" id="topo">
+    <!-- Linha 1: logo + idioma (sempre visível) -->
     <div class="topo-interno">
       <a class="logo" id="logo" href="#/" data-i18n-aria="header.ir_inicio">
-        <img src="icons/icon.svg" alt="" width="36" height="36">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
         <span data-i18n="app.nome">Saúde+</span>
       </a>
+      <!-- Mostra só globo + sigla ("PT"). O <select> invisível fica por cima:
+           ao tocar, o celular abre a lista com os nomes completos dos idiomas. -->
       <label class="seletor-idioma">
         <span class="sr" data-i18n="header.idioma">Idioma</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8Zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg>
+        <span class="sigla-idioma" id="sigla-idioma" aria-hidden="true">PT</span>
+        <svg class="seta" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
         <select id="seletor-idioma"></select>
       </label>
     </div>
-    <!-- Ferramentas de acessibilidade (todas as telas) -->
-    <div class="barra-ferramentas" role="toolbar" data-i18n-aria="acess.ferramentas">
-      <button type="button" class="ferramenta" id="btn-tamanho">
-        <span class="ferramenta-a" aria-hidden="true">A+</span>
-        <span class="nivel" aria-hidden="true">0/2</span>
-      </button>
-      <button type="button" class="ferramenta" id="btn-ouvir" aria-pressed="false" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
-        <span class="rotulo"></span>
-      </button>
-      <button type="button" class="ferramenta ferramenta-ajuda" id="btn-ajuda">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.1-7.7-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.3Z"/></svg>
-        <span data-i18n="ajuda.botao"></span>
-      </button>
+    <!-- Linha 2: ferramentas de acessibilidade (some ao rolar para baixo) -->
+    <div class="topo-linha2" id="topo-linha2">
+      <div class="barra-ferramentas" role="toolbar" data-i18n-aria="acess.ferramentas">
+        <button type="button" class="ferramenta ferramenta-tamanho" id="btn-tamanho">
+          <span class="ferramenta-a" aria-hidden="true">A+</span>
+        </button>
+        <button type="button" class="ferramenta" id="btn-ouvir" aria-pressed="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+          <span class="rotulo" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="ferramenta ferramenta-ajuda" id="btn-ajuda" data-i18n-aria="ajuda.botao">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.1-7.7-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.3Z"/></svg>
+          <span class="rotulo" aria-hidden="true" data-i18n="ajuda.botao_curto"></span>
+        </button>
+      </div>
+      <p class="aviso-voz" id="aviso-voz" role="status" hidden>
+        <span aria-hidden="true">🔇</span>
+        <span class="texto"></span>
+        <button type="button" class="fechar-aviso" data-i18n-aria="comum.fechar">✕</button>
+      </p>
     </div>
-    <p class="aviso-voz" id="aviso-voz" role="status" hidden>
-      <span aria-hidden="true">🔇</span>
-      <span class="texto"></span>
-      <button type="button" class="fechar-aviso" data-i18n-aria="comum.fechar">✕</button>
-    </p>
   </header>
 
   <main id="conteudo" tabindex="-1">

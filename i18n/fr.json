@@ -6,10 +6,14 @@
   "acess": {
     "pular": "Aller au contenu",
     "ferramentas": "Accessibilité",
-    "tamanho": "Agrandir le texte (actuellement : niveau {n} sur {max})",
     "ouvir": "Écouter cet écran",
     "parar": "Arrêter la lecture",
-    "sem_voz": "La lecture à voix haute n'est pas disponible en {idioma} sur cet appareil."
+    "sem_voz": "La lecture à voix haute n'est pas disponible en {idioma} sur cet appareil.",
+    "tamanho_0": "Agrandir le texte",
+    "tamanho_1": "Texte grand. Touchez pour agrandir encore",
+    "tamanho_2": "Texte très grand. Touchez pour revenir à la normale",
+    "ouvir_curto": "Écouter",
+    "parar_curto": "Arrêter"
   },
   "header": {
     "idioma": "Langue",
@@ -253,7 +257,8 @@
     "escolha_unidade": "Choisissez le centre",
     "escolha_unidade_desc": "Vérifiez les horaires avant d'appeler.",
     "aberta_agora": "Ouvert maintenant",
-    "fechada_agora": "Fermé maintenant : personne ne répondra peut-être."
+    "fechada_agora": "Fermé maintenant : personne ne répondra peut-être.",
+    "botao_curto": "Aide"
   },
   "cartoes": {
     "titulo": "Cartes de communication",

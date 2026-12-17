@@ -119,10 +119,13 @@ const ACESSIBILIDADE = (function () {
   function aplicarTamanho(n) {
     if (n > 0) document.documentElement.setAttribute('data-tamanho', String(n));
     else document.documentElement.removeAttribute('data-tamanho');
+    // O botão mostra o que o PRÓXIMO toque faz: "A+" (normal), "A++" (nível 1)
+    // e "A" (nível 2: voltar ao normal). Fica destacado enquanto o aumento está ativo.
     const b = document.getElementById('btn-tamanho');
     if (b) {
-      b.setAttribute('aria-label', t('acess.tamanho', { n: n, max: NIVEL_MAXIMO }));
-      b.querySelector('.nivel').textContent = n + '/' + NIVEL_MAXIMO;
+      b.querySelector('.ferramenta-a').textContent = ['A+', 'A++', 'A'][n];
+      b.classList.toggle('ativo', n > 0);
+      b.setAttribute('aria-label', t('acess.tamanho_' + n));
     }
   }
   function trocarTamanho() {
@@ -160,7 +163,9 @@ const ACESSIBILIDADE = (function () {
   function atualizarBotaoOuvir() {
     const b = document.getElementById('btn-ouvir');
     if (!b) return;
-    b.querySelector('.rotulo').textContent = lendo ? t('acess.parar') : t('acess.ouvir');
+    // Na tela: texto curto ("Ouvir" / "Parar"); para leitores de tela: o texto completo
+    b.querySelector('.rotulo').textContent = lendo ? t('acess.parar_curto') : t('acess.ouvir_curto');
+    b.setAttribute('aria-label', lendo ? t('acess.parar') : t('acess.ouvir'));
     b.setAttribute('aria-pressed', String(lendo));
   }
 
@@ -282,6 +287,46 @@ const ACESSIBILIDADE = (function () {
   }
 
   // =========================================================
+  // Cabeçalho compacto: ao rolar para baixo, a linha 2 (A+, Ouvir, Ajuda)
+  // se esconde atrás da linha 1; ao rolar para cima, volta.
+  // O botão do 192 é outro elemento e continua sempre visível.
+  // =========================================================
+  const LIMIAR_ROLAGEM = 8;   // px de movimento antes de reagir (evita "tremer")
+  let ultimoY = 0;
+  let agendado = false;
+
+  function recolherLinha2(recolher) {
+    const topo = document.getElementById('topo');
+    const linha2 = document.getElementById('topo-linha2');
+    if (!topo || !linha2) return;
+    // não esconde enquanto o foco do teclado estiver nos botões da linha 2
+    if (recolher && linha2.contains(document.activeElement)) recolher = false;
+    topo.classList.toggle('topo-recolhido', recolher);
+    linha2.inert = recolher; // escondida: fora do Tab e dos leitores de tela
+  }
+
+  function aoRolar() {
+    agendado = false;
+    const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const linha2 = document.getElementById('topo-linha2');
+    const alturaLinha2 = linha2 ? linha2.offsetHeight : 0;
+    if (y <= alturaLinha2) recolherLinha2(false);                 // perto do topo: sempre aparece
+    else if (y > ultimoY + LIMIAR_ROLAGEM) recolherLinha2(true);  // descendo
+    else if (y < ultimoY - LIMIAR_ROLAGEM) recolherLinha2(false); // subindo
+    else return;
+    ultimoY = y;
+  }
+
+  function iniciarRolagem() {
+    window.addEventListener('scroll', function () {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(aoRolar);
+    }, { passive: true });
+    document.getElementById('topo-linha2').addEventListener('focusin', function () { recolherLinha2(false); });
+  }
+
+  // =========================================================
   // Início e atualização (troca de idioma / de tela)
   // =========================================================
   function iniciar() {
@@ -294,6 +339,7 @@ const ACESSIBILIDADE = (function () {
     });
     aplicarTamanho(nivelSalvo());
     VOZ.aoCarregarVozes(avaliarVoz);
+    iniciarRolagem();
     atualizar();
   }
 
@@ -309,12 +355,15 @@ const ACESSIBILIDADE = (function () {
   function aoTrocarTela() {
     pararLeitura();
     fecharSobreposicao();
+    ultimoY = 0;
+    recolherLinha2(false); // tela nova começa com o cabeçalho completo
   }
 
   return {
     iniciar: iniciar,
     atualizar: atualizar,
     aoTrocarTela: aoTrocarTela,
+    aoRolar: aoRolar, // usado nos testes
     abrirSobreposicao: abrirSobreposicao,
     fecharSobreposicao: fecharSobreposicao,
     el: el,

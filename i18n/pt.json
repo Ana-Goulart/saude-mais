@@ -6,10 +6,14 @@
   "acess": {
     "pular": "Ir para o conteúdo",
     "ferramentas": "Acessibilidade",
-    "tamanho": "Aumentar letras (agora: nível {n} de {max})",
     "ouvir": "Ouvir esta tela",
     "parar": "Parar leitura",
-    "sem_voz": "Leitura em voz alta indisponível em {idioma} neste aparelho."
+    "sem_voz": "Leitura em voz alta indisponível em {idioma} neste aparelho.",
+    "tamanho_0": "Aumentar letras",
+    "tamanho_1": "Letras grandes. Toque para aumentar mais",
+    "tamanho_2": "Letras muito grandes. Toque para voltar ao normal",
+    "ouvir_curto": "Ouvir",
+    "parar_curto": "Parar"
   },
   "header": {
     "idioma": "Idioma",
@@ -253,7 +257,8 @@
     "escolha_unidade": "Escolha a unidade",
     "escolha_unidade_desc": "Confira o horário antes de ligar.",
     "aberta_agora": "Aberta agora",
-    "fechada_agora": "Fechada agora: talvez ninguém atenda."
+    "fechada_agora": "Fechada agora: talvez ninguém atenda.",
+    "botao_curto": "Ajuda"
   },
   "cartoes": {
     "titulo": "Cartões de comunicação",

@@ -241,6 +241,7 @@
     I18N.aplicar(document.querySelector('.samu'));
     document.getElementById('pular').textContent = I18N.t('acess.pular');
     document.getElementById('seletor-idioma').value = I18N.atual;
+    document.getElementById('sigla-idioma').textContent = I18N.atual.toUpperCase(); // "PT", "HT"…
     ACESSIBILIDADE.atualizar(); // botões A+, Ouvir (há voz neste idioma?) e Ajuda
   }
 

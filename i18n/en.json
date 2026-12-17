@@ -6,10 +6,14 @@
   "acess": {
     "pular": "Skip to content",
     "ferramentas": "Accessibility",
-    "tamanho": "Larger text (now: level {n} of {max})",
     "ouvir": "Listen to this screen",
     "parar": "Stop reading",
-    "sem_voz": "Read-aloud is not available in {idioma} on this device."
+    "sem_voz": "Read-aloud is not available in {idioma} on this device.",
+    "tamanho_0": "Larger text",
+    "tamanho_1": "Large text. Tap to make it even larger",
+    "tamanho_2": "Very large text. Tap to go back to normal",
+    "ouvir_curto": "Listen",
+    "parar_curto": "Stop"
   },
   "header": {
     "idioma": "Language",
@@ -253,7 +257,8 @@
     "escolha_unidade": "Choose the health center",
     "escolha_unidade_desc": "Check the opening hours before calling.",
     "aberta_agora": "Open now",
-    "fechada_agora": "Closed now: nobody may answer."
+    "fechada_agora": "Closed now: nobody may answer.",
+    "botao_curto": "Help"
   },
   "cartoes": {
     "titulo": "Communication cards",

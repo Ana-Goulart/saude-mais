@@ -6,10 +6,14 @@
   "acess": {
     "pular": "Ale nan kontni an",
     "ferramentas": "Aksè",
-    "tamanho": "Grosi lèt yo (kounye a: nivo {n} sou {max})",
     "ouvir": "Koute ekran sa a",
     "parar": "Sispann li",
-    "sem_voz": "Lekti awotvwa pa disponib an {idioma} sou aparèy sa a."
+    "sem_voz": "Lekti awotvwa pa disponib an {idioma} sou aparèy sa a.",
+    "tamanho_0": "Fè lèt yo pi gwo",
+    "tamanho_1": "Lèt yo gwo. Peze pou fè yo pi gwo ankò",
+    "tamanho_2": "Lèt yo trè gwo. Peze pou tounen nòmal",
+    "ouvir_curto": "Koute",
+    "parar_curto": "Kanpe"
   },
   "header": {
     "idioma": "Lang",
@@ -253,7 +257,8 @@
     "escolha_unidade": "Chwazi sant lan",
     "escolha_unidade_desc": "Tcheke lè li louvri anvan ou rele.",
     "aberta_agora": "Louvri kounye a",
-    "fechada_agora": "Fèmen kounye a: petèt pèsonn p ap reponn."
+    "fechada_agora": "Fèmen kounye a: petèt pèsonn p ap reponn.",
+    "botao_curto": "Èd"
   },
   "cartoes": {
     "titulo": "Kat kominikasyon",

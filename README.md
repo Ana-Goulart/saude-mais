@@ -224,9 +224,22 @@ Servem para quando ninguém na unidade fala a língua da pessoa: ela mostra a te
 - **Sem internet:** funciona, porque todos os arquivos estão no cache do service worker.
 - **No detalhe da unidade:** o botão "Usar cartões de comunicação" aparece quando ninguém confirmou hoje que fala a língua da pessoa.
 
+### Cabeçalho compacto
+
+O cabeçalho tem no máximo uns 108px de altura num celular de 375px de largura.
+
+- **Linha 1:** logo "Saúde+" e o seletor de idioma compacto (globo + sigla, ex.: "PT"). Ao tocar, abre a lista com os nomes completos dos idiomas.
+- **Linha 2:** **A+**, **Ouvir** e **Ajuda**, na mesma linha e com a mesma largura.
+  - Em telas com menos de 360px, aparecem só os ícones. O nome completo continua disponível para leitores de tela.
+  - Ao rolar a página para baixo, a linha 2 se esconde atrás da linha 1. Ao rolar para cima, ela volta.
+- **Barra do 192:** continua sempre visível.
+- **Tamanho fixo:** as medidas do cabeçalho são em px, de propósito. O A+ aumenta o conteúdo, não o cabeçalho.
+
 ### Acessibilidade (cabeçalho de todas as telas)
 
 - **A+:** aumenta letras e botões em 2 níveis. A escolha fica salva no navegador.
+  - O botão mostra o que o próximo toque faz: **"A+"** no normal, **"A++"** no nível 1 e **"A"** (voltar ao normal) no nível 2.
+  - Fica destacado em branco enquanto o aumento está ativo.
 - **Ouvir esta tela:** lê o texto da tela no idioma escolhido.
   - Se o celular não tiver voz para o idioma (o crioulo haitiano quase nunca tem), o botão some e aparece um aviso discreto.
 - **Preciso de ajuda** (amarelo, diferente do botão vermelho do 192). Abre 3 opções:
@@ -426,7 +439,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v5'` → `'v6'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v6'` → `'v7'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
