@@ -699,15 +699,18 @@ html[data-tamanho] .resposta { min-height: 112px; }
 }
 
 /* ---------- Sobreposição (janela por cima; o 192 continua visível) ---------- */
-body.com-sobreposicao { overflow: hidden; }
+html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
+/* Cobre a tela INTEIRA; a barra do 192 (z-index 20) fica por cima, embaixo.
+   O espaço de baixo (padding) é exatamente a altura da barra: nada da página aparece entre os dois. */
 .sobreposicao {
-  position: fixed; left: 0; right: 0; top: 0;
-  bottom: var(--espaco-samu);
+  --altura-barra-192: calc(var(--altura-samu) + env(safe-area-inset-bottom, 0px));
+  position: fixed; inset: 0;
   z-index: 15;
   display: flex; justify-content: center;
-  padding: 12px;
+  padding: 12px 12px calc(var(--altura-barra-192) + 12px);
   background: rgba(34, 26, 46, .55);
   overflow-y: auto;
+  overscroll-behavior: contain; /* rolar dentro da janela não rola a página de trás */
 }
 .sobreposicao-caixa {
   position: relative;
@@ -800,22 +803,30 @@ body.com-sobreposicao { overflow: hidden; }
 .caixa-profissional { display: block; margin-top: 4px; }
 .caixa-profissional p { margin: 0; }
 
-/* Tela cheia: letras bem grandes, fundo claro */
-.tela-cheia { padding: 0; background: #FFFDF5; }
+/* Tela cheia: fundo claro e OPACO em toda a área acima da barra do 192 */
+.tela-cheia { padding: 0 0 var(--altura-barra-192); background: #FFFDF5; }
 .tela-cheia .sobreposicao-caixa {
   max-width: none; min-height: 100%;
   border-radius: 0; box-shadow: none;
   background: #FFFDF5;
   display: flex; flex-direction: column;
 }
+/* A frase ocupa o espaço livre, centralizada na vertical, para ser lida de longe */
+.tc-frase {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  text-align: center;
+  padding: 16px 0;
+}
 .tc-principal {
-  margin: 48px 0 16px;
-  font-size: clamp(2.2rem, 9vw, 4rem);
+  margin: 0 0 .4em;
+  font-size: clamp(2rem, 7vw + 1rem, 3.5rem);
   font-weight: 900; line-height: 1.15;
   color: #111;
+  overflow-wrap: anywhere;
 }
-.tc-secundario { font-size: clamp(1.3rem, 5vw, 2rem); color: #333; }
-.tela-cheia .com-falas { margin-top: auto; }
+.tc-secundario { margin: 0; font-size: clamp(1.25rem, 3vw + .75rem, 2rem); color: #333; }
+.tela-cheia .com-falas { margin-top: 8px; }
 
 /* Corpo (onde dói) */
 .figura-corpo { max-width: 360px; margin: 8px auto; }
@@ -1000,3 +1011,5 @@ body.com-sobreposicao { overflow: hidden; }
 .botao-perigo:hover { color: var(--branco); background: var(--vermelho); border-color: var(--vermelho); }
 /* "hidden" sempre esconde, mesmo em elementos com display: grid/flex */
 .painel [hidden] { display: none !important; }
+/* Na tela cheia (coluna flex), o "Fechar" fica no canto direito, sem esticar */
+.tela-cheia .botao-fechar { align-self: flex-end; float: none; }

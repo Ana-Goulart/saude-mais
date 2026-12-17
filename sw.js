@@ -11,7 +11,7 @@
    - API (pasta /api/): nunca vai para o cache, sempre dados atuais.
      Sem internet, o site usa a cópia salva de data/unidades.json.
    ========================================================= */
-const CACHE_VERSION = 'v6'; // v6: cabeçalho compacto (idioma com sigla, A+ / Ouvir / Ajuda numa linha)
+const CACHE_VERSION = 'v7'; // v7: cartões em tela cheia (sem "null", cobre a tela toda, frase maior)
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [

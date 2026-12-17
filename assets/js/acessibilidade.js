@@ -51,6 +51,28 @@ const ACESSIBILIDADE = (function () {
   // =========================================================
   let sobreposicaoAberta = null;
 
+  // Trava a rolagem da página de trás enquanto a janela está aberta.
+  // (No iPhone, overflow: hidden não basta: fixamos o body na posição atual.)
+  let rolagemGuardada = 0;
+  function travarRolagem() {
+    rolagemGuardada = window.scrollY || window.pageYOffset || 0;
+    const b = document.body.style;
+    b.position = 'fixed';
+    b.top = -rolagemGuardada + 'px';
+    b.left = '0';
+    b.right = '0';
+    b.width = '100%';
+    document.documentElement.classList.add('com-sobreposicao');
+    document.body.classList.add('com-sobreposicao');
+  }
+  function liberarRolagem() {
+    const b = document.body.style;
+    b.position = b.top = b.left = b.right = b.width = '';
+    document.documentElement.classList.remove('com-sobreposicao');
+    document.body.classList.remove('com-sobreposicao');
+    window.scrollTo(0, rolagemGuardada);
+  }
+
   function abrirSobreposicao(opcoes) {
     fecharSobreposicao();
     // para onde o foco volta ao fechar (o Safari não foca botões ao clicar,
@@ -87,14 +109,14 @@ const ACESSIBILIDADE = (function () {
         VOZ.parar();
         fundo.remove();
         document.removeEventListener('keydown', tecla);
-        document.body.classList.remove('com-sobreposicao');
+        liberarRolagem();
         if (anterior && anterior.focus && document.contains(anterior)) anterior.focus();
       }
     };
 
     opcoes.montar(caixa, fecharSobreposicao);
+    travarRolagem();
     document.body.append(fundo);
-    document.body.classList.add('com-sobreposicao');
     document.addEventListener('keydown', tecla);
     fechar.focus();
     return sobreposicaoAberta;

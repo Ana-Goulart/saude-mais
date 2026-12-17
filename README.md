@@ -177,6 +177,8 @@ As unidades confirmadas hoje aparecem primeiro.
 
 ### Códigos e traduções
 
+**Verificação automática:** ao carregar um idioma, o site compara o arquivo com o `pt.json` e lista no console (F12) as chaves que faltam, por exemplo "[Saúde+] Faltam 2 tradução(ões) em i18n/ht.json: …". A seção `painel` fica só em português, de propósito.
+
 Especialidades, exames, serviços, tipos de unidade, turnos, funções e dias da semana são guardados no banco como **códigos** (ex.: `pediatria`, `raio_x`, `manha`, `seg_sex`). O site mostra o nome traduzido que está nos arquivos `i18n/`:
 
 | No banco | Seção no arquivo de idioma |
@@ -211,7 +213,8 @@ Servem para quando ninguém na unidade fala a língua da pessoa: ela mostra a te
 
 - **Frases fixas:** estão nos arquivos `i18n/`, seção `cartoes.frases`. O site **não usa tradutor automático**.
 - **Como cada cartão aparece:** a frase em **português, em letras grandes**, para o profissional ler, e embaixo, menor, na língua da pessoa. Nas **respostas do profissional** é o contrário: a língua do paciente fica em destaque.
-- **"Mostrar para o profissional":** abre o cartão em tela cheia, com fundo claro. O botão do 192 continua visível.
+- **"Mostrar para o profissional":** abre o cartão em tela cheia: fundo claro e opaco em toda a área acima da barra do 192, frase centralizada e com letras bem grandes. A página de trás não rola enquanto o cartão está aberto.
+- **Tradução faltando:** se o site está em português, aparece só a frase em PT. Se faltar a tradução de uma frase, o cartão mostra só o português (nunca "null" ou o nome da chave) e o console (F12) avisa qual chave falta.
 - **"Falar em português":** o celular lê a frase em voz alta (voz pt-BR). O botão só aparece se o navegador tiver esse recurso.
 - **Categorias:**
   - Básico
@@ -439,7 +442,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v6'` → `'v7'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v7'` → `'v8'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 

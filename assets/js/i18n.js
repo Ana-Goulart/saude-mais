@@ -48,6 +48,27 @@ const I18N = (function () {
     textos = cod === PADRAO ? reserva : await buscar('i18n/' + cod + '.json');
     atual = cod;
     document.documentElement.lang = cod;
+    avisarFaltando();
+  }
+
+  // Verificação automática: chaves que existem em pt.json e faltam no idioma atual.
+  // (A seção "painel" é só em português de propósito.) Aparece no console (F12).
+  function chavesFaltando() {
+    const faltam = [];
+    (function andar(obj, prefixo) {
+      Object.keys(obj).forEach(function (k) {
+        const chave = prefixo + k;
+        if (chave === 'painel') return;
+        if (obj[k] && typeof obj[k] === 'object') andar(obj[k], chave + '.');
+        else if (typeof procurar(textos, chave) !== 'string') faltam.push(chave);
+      });
+    })(reserva, '');
+    return faltam;
+  }
+  function avisarFaltando() {
+    if (atual === PADRAO) return;
+    const faltam = chavesFaltando();
+    if (faltam.length) console.warn('[Saúde+] Faltam ' + faltam.length + ' tradução(ões) em i18n/' + atual + '.json: ' + faltam.join(', '));
   }
 
   async function iniciar() {
@@ -74,6 +95,13 @@ const I18N = (function () {
     let s = procurar(textos, chave);
     if (typeof s !== 'string') s = procurar(reserva, chave);
     return preencher(s, chave, vars);
+  }
+
+  // Só no idioma atual, SEM usar o português como reserva: devolve null se faltar.
+  // Usado onde mostrar o texto errado seria pior que não mostrar nada (cartões).
+  function tAtual(chave, vars) {
+    const s = procurar(textos, chave);
+    return typeof s === 'string' ? preencher(s, chave, vars) : null;
   }
 
   // Sempre em português (ex.: cartões de comunicação, para o profissional ler)
@@ -108,6 +136,8 @@ const I18N = (function () {
     salvo: salvo,
     t: t,
     tPt: tPt,
+    tAtual: tAtual,
+    chavesFaltando: chavesFaltando,
     aplicar: aplicar,
     get atual() { return atual; },
     get lista() { return lista; }

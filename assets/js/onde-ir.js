@@ -37,6 +37,11 @@ const TELA_ONDE_IR = (function () {
     (filhos || []).forEach(function (f) { if (f) e.append(f); });
     return e;
   }
+  // Como pai.append(...), mas ignora itens vazios: append(null) escreveria "null" na tela
+  function anexar(pai) {
+    for (let i = 1; i < arguments.length; i++) if (arguments[i]) pai.append(arguments[i]);
+  }
+
 
   const ICONES = {
     sim: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z',
@@ -179,7 +184,7 @@ const TELA_ONDE_IR = (function () {
     let carregar = null;
 
     if (r.tipo === '192') {
-      secao.append(
+      anexar(secao,
         el('div', { class: 'resultado-icone', 'aria-hidden': 'true', text: '🚨' }),
         el('h1', { text: t('triagem.r192_titulo') }),
         el('p', { class: 'resultado-texto', text: t('triagem.r192_texto') }),
@@ -196,7 +201,7 @@ const TELA_ONDE_IR = (function () {
       ]);
       if (r.tipo === 'urgente') {
         // Dúvida num sinal de PERIGO: ligar 192; se não conseguir, ir à UPA
-        secao.append(
+        anexar(secao,
           el('div', { class: 'resultado-icone', 'aria-hidden': 'true', text: '⚠️' }),
           el('h1', { text: t('triagem.rurgente_titulo') }),
           el('p', { class: 'resultado-texto', text: t('triagem.rurgente_texto') }),
@@ -208,7 +213,7 @@ const TELA_ONDE_IR = (function () {
           lista
         );
       } else {
-        secao.append(
+        anexar(secao,
         el('div', { class: 'resultado-icone', 'aria-hidden': 'true',
           text: { upa: '🏥', ubs: '🩺', upa_odonto: '🦷', ubs_bucal: '🦷' }[r.tipo] }),
         el('h1', { text: t('triagem.' + chave + '_titulo') }),

@@ -33,12 +33,33 @@ const TELA_CARTOES = (function () {
     return lang === 'en' ? nome : nome.toLocaleLowerCase(lang);
   }
 
-  // Textos de uma frase em português e na língua do usuário
+  function avisarSemTraducao(chave) {
+    console.warn('[Saúde+] Tradução faltando em i18n/' + I18N.atual + '.json: ' + chave + ' (o cartão mostra só o português)');
+  }
+
+  // Textos de uma frase: "pt" (sempre) e "trad" (língua do usuário).
+  // trad = null quando o site está em português OU quando falta a tradução
+  // (nesse caso não aparece nada — nunca "null" ou a chave — e fica um aviso no console).
+  // varsTrad com algum valor null (ex.: nome da parte do corpo sem tradução) também = sem tradução.
   function textos(id, varsPt, varsTrad) {
-    return {
-      pt: I18N.tPt('cartoes.frases.' + id, varsPt),
-      trad: t('cartoes.frases.' + id, varsTrad || varsPt)
-    };
+    const chave = 'cartoes.frases.' + id;
+    let trad = null;
+    if (I18N.atual !== 'pt') {
+      const vars = varsTrad || varsPt;
+      const faltaVar = vars && Object.keys(vars).find(function (k) { return vars[k] === null; });
+      if (faltaVar) avisarSemTraducao(vars[faltaVar + '_chave'] || chave);
+      else {
+        trad = I18N.tAtual(chave, vars);
+        if (trad === null) avisarSemTraducao(chave);
+      }
+    }
+    return { pt: I18N.tPt(chave, varsPt), trad: trad };
+  }
+
+  // Texto de apoio (nome de idioma, parte do corpo) só no idioma atual, ou null
+  function varTraduzida(chave, transformar) {
+    const s = I18N.tAtual(chave);
+    return s === null ? null : (transformar ? transformar(s) : s);
   }
 
   function textosFrase(id) {
@@ -46,7 +67,7 @@ const TELA_CARTOES = (function () {
     if (id === 'eu_falo' || id === 'alguem_fala') {
       return textos(id,
         { idioma: idiomaNaFrase(I18N.tPt('idiomas.' + meu), 'pt') },
-        { idioma: idiomaNaFrase(t('idiomas.' + meu), meu) });
+        { idioma: varTraduzida('idiomas.' + meu, function (s) { return idiomaNaFrase(s, meu); }), idioma_chave: 'idiomas.' + meu });
     }
     return textos(id);
   }
@@ -54,7 +75,7 @@ const TELA_CARTOES = (function () {
   // ---------- Cartão em tela cheia ----------
   function mostrarTelaCheia(tx, paraPaciente, origem) {
     const meu = I18N.atual;
-    const temTraducao = meu !== 'pt';
+    const temTraducao = !!tx.trad; // falso em português ou se faltar a tradução
     ACESSIBILIDADE.abrirSobreposicao({
       origem: origem,
       rotulo: tx.pt,
@@ -66,7 +87,8 @@ const TELA_CARTOES = (function () {
         const secundario = !temTraducao ? null : (paraPaciente
           ? el('p', { class: 'tc-secundario', lang: 'pt-BR', text: tx.pt })
           : el('p', { class: 'tc-secundario', lang: meu, text: tx.trad }));
-        caixa.append(principal, secundario, acoesFala(tx, paraPaciente));
+        // el() ignora o "null" (append(null) escreveria a palavra "null" na tela)
+        caixa.append(el('div', { class: 'tc-frase' }, [principal, secundario]), acoesFala(tx, paraPaciente));
       }
     });
   }
@@ -82,7 +104,7 @@ const TELA_CARTOES = (function () {
       ]);
       b.addEventListener('click', function () { VOZ.falar(tx.pt, 'pt'); });
       caixa.append(b);
-      if (paraPaciente && meu !== 'pt' && VOZ.temVoz(meu)) {
+      if (paraPaciente && tx.trad && VOZ.temVoz(meu)) {
         const b2 = el('button', { type: 'button', class: 'botao botao-secundario botao-falar' }, [
           el('span', { 'aria-hidden': 'true', text: '🔊' }),
           el('span', { text: t('cartoes.falar_idioma', { idioma: idiomaNaFrase(t('idiomas.' + meu), meu) }) })
@@ -97,7 +119,7 @@ const TELA_CARTOES = (function () {
   // ---------- Um cartão na lista ----------
   function cartaoFrase(tx, paraPaciente) {
     const meu = I18N.atual;
-    const temTraducao = meu !== 'pt';
+    const temTraducao = !!tx.trad;
     const mostrar = el('button', { type: 'button', class: 'botao botao-mostrar' }, [
       el('span', { 'aria-hidden': 'true', text: '⛶' }),
       el('span', { text: paraPaciente ? t('cartoes.mostrar_paciente') : t('cartoes.mostrar') })
@@ -148,7 +170,8 @@ const TELA_CARTOES = (function () {
         svg.querySelectorAll('.parte').forEach(function (x) { x.classList.remove('selecionada'); x.setAttribute('aria-pressed', 'false'); });
         g.classList.add('selecionada');
         g.setAttribute('aria-pressed', 'true');
-        const tx = textos('doi_aqui', { parte: I18N.tPt('cartoes.partes.' + parte) }, { parte: t('cartoes.partes.' + parte) });
+        const tx = textos('doi_aqui', { parte: I18N.tPt('cartoes.partes.' + parte) },
+          { parte: varTraduzida('cartoes.partes.' + parte), parte_chave: 'cartoes.partes.' + parte });
         resultado.innerHTML = '';
         resultado.append(cartaoFrase(tx, false));
       }
@@ -167,7 +190,7 @@ const TELA_CARTOES = (function () {
     const escala = el('div', { class: 'escala-dor', role: 'group', 'aria-label': t('cartoes.categorias.intensidade') });
     for (let n = 0; n <= 10; n++) {
       const tx = textos('dor_nivel', { n: n });
-      const b = el('button', { type: 'button', class: 'nivel-dor nivel-' + n, 'aria-label': tx.trad, 'aria-pressed': 'false' }, [
+      const b = el('button', { type: 'button', class: 'nivel-dor nivel-' + n, 'aria-label': tx.trad || tx.pt, 'aria-pressed': 'false' }, [
         el('span', { class: 'carinha', 'aria-hidden': 'true', text: CARINHAS[n] }),
         el('span', { class: 'numero', 'aria-hidden': 'true', text: String(n) })
       ]);
