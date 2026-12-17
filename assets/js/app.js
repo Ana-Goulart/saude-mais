@@ -33,7 +33,7 @@
     'boas-vindas': telaBoasVindas,
     'cidade': telaCidade,
     'inicio': telaInicio,
-    'onde-ir': function () { telaConstrucao('inicio.onde_ir', true); }, // fala de sintomas -> mostra aviso
+    'onde-ir': TELA_ONDE_IR.mostrar,        // triagem (critérios em triagem.js)
     'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=UPA
     'unidade': TELAS_UNIDADES.detalhe,      // #/unidade/3
     'noticias': function () { telaConstrucao('inicio.noticias', false); }
@@ -69,6 +69,7 @@
   }
 
   let numeroTela = 0; // muda a cada troca de tela
+  let telaAnterior = null;
 
   async function mostrar() {
     const rota = lerRota();
@@ -76,6 +77,8 @@
     if (!nome) { location.replace('#/' + rotaPadrao()); return; }
     if (precisamDeCidade.includes(nome) && !cidadeSalva()) { location.replace('#/cidade'); return; }
 
+    rota.anterior = telaAnterior; // qual tela estava aberta antes (ou a mesma, ao trocar idioma)
+    telaAnterior = nome;
     const minhaTela = ++numeroTela;
     function ativo() { return minhaTela === numeroTela; }
 

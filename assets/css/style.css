@@ -374,7 +374,8 @@ main:focus { outline: none; }
 }
 .cartao-unidade:hover { border-color: var(--roxo); }
 .cartao-unidade:active { transform: scale(.99); }
-.cartao-unidade.fala { border-color: var(--verde); border-width: 3px; }
+.cartao-unidade.fala-confirmado { border-color: var(--verde); border-width: 3px; }
+.cartao-unidade.fala-nao_confirmado { border-color: var(--aviso-borda); }
 
 .cartao-unidade-topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .unidade-nome { margin: 4px 0 2px; font-size: 1.3rem; color: var(--roxo-escuro); }
@@ -491,6 +492,126 @@ main:focus { outline: none; }
 .prof-turno { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-suave); }
 
 .tela-unidade > .botao { margin-top: 32px; }
+
+/* =========================================================
+   Etapa 3 — Disponibilidade diária
+   ========================================================= */
+.selo-fala { flex-wrap: wrap; }
+.selo-status { font-weight: 600; }
+.selo-status::before { content: "·"; margin: 0 6px 0 2px; }
+.selo-fala.selo-nao_confirmado {
+  color: #5A3E00; background: var(--aviso-fundo);
+  box-shadow: inset 0 0 0 2px var(--aviso-borda);
+}
+.selo-fala.selo-ausente {
+  color: var(--texto-suave); background: #F1EEF5;
+  box-shadow: inset 0 0 0 2px #BDB3CC;
+}
+
+.lista-profissionais li { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.prof-situacao { display: inline-flex; align-items: flex-start; gap: 6px; font-weight: 700; }
+.prof-situacao svg { flex: none; margin-top: 2px; }
+.sit-presente       { color: var(--verde); }
+.sit-nao-confirmado { color: #6B4A00; }
+.sit-ausente        { color: var(--texto-suave); }
+.prof-atualizado { font-size: .9rem; color: var(--texto-suave); }
+
+/* =========================================================
+   Etapa 3 — "Onde devo ir?"
+   ========================================================= */
+.tela-triagem .aviso-saude { margin-top: 16px; }
+
+.caixa-alerta, .caixa-info {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.caixa-alerta { color: var(--vermelho-escuro); background: #FDECEC; border-left: 6px solid var(--vermelho); }
+.caixa-info   { color: var(--roxo-escuro);     background: var(--lilas); border-left: 6px solid var(--roxo); }
+.caixa-alerta svg, .caixa-info svg { flex: none; }
+
+.privacidade { display: flex; gap: 8px; align-items: center; color: var(--texto-suave); }
+
+/* Progresso */
+.progresso {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.etapa-nome { color: var(--roxo-escuro); }
+.etapa-perigo .etapa-nome { color: var(--vermelho-escuro); }
+.etapa-contagem { color: var(--texto-suave); }
+.barra-progresso {
+  flex-basis: 100%;
+  height: 10px;
+  background: var(--lilas);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-progresso-preenchida { height: 100%; background: var(--roxo); border-radius: 999px; }
+
+/* Pergunta */
+.pergunta-contexto { margin-bottom: 4px; color: var(--texto-suave); font-weight: 600; }
+.pergunta-icone { font-size: 3.5rem; line-height: 1.2; margin: 4px 0; }
+.pergunta-texto { font-size: 1.6rem; margin-bottom: 20px; }
+
+.respostas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.resposta {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 96px;
+  padding: 12px;
+  font: inherit; font-size: 1.35rem; font-weight: 800;
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: background-color .15s, transform .1s;
+}
+.resposta:active { transform: scale(.98); }
+.resposta-sim { color: var(--branco); background: var(--roxo); border: 3px solid var(--roxo); }
+.resposta-sim:hover { background: var(--roxo-escuro); }
+.resposta-nao { color: var(--roxo-escuro); background: var(--branco); border: 3px solid var(--roxo); }
+.resposta-nao:hover { background: var(--lilas); }
+.resposta-incerto {
+  grid-column: 1 / -1;
+  flex-direction: row; gap: 10px;
+  min-height: 64px;
+  font-size: 1.15rem;
+  color: var(--roxo-escuro); background: var(--lilas);
+  border: 3px dashed var(--lilas-medio);
+}
+.resposta-incerto:hover { border-color: var(--roxo); }
+
+.link-anterior { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; }
+
+/* Resultados */
+.resultado-icone { font-size: 4rem; line-height: 1.1; text-align: center; margin-bottom: 8px; }
+.resultado h1 { text-align: center; }
+.resultado-texto { font-size: 1.2rem; font-weight: 600; }
+.resultado-192 h1 { color: var(--vermelho-escuro); font-size: 2rem; }
+.resultado .caixa-alerta, .resultado .caixa-info { margin-bottom: 12px; }
+.resultado h2 { margin-top: 24px; color: var(--roxo-escuro); }
+.resultado .lista-unidades { margin-bottom: 16px; }
+.resultado > .botao { margin-top: 12px; }
+
+.botao-emergencia {
+  min-height: 88px;
+  margin: 8px 0 16px;
+  font-size: 1.4rem;
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  box-shadow: 0 4px 14px rgba(198, 40, 40, .35);
+}
+.botao-emergencia:hover { background: var(--vermelho-escuro); border-color: var(--vermelho-escuro); }
+
+.caixa-cvv {
+  margin: 16px 0;
+  padding: 18px;
+  background: #F3ECFB;
+  border: 3px solid var(--roxo);
+  border-radius: var(--raio);
+}
+.caixa-cvv h2 { margin-top: 0; }
+.caixa-cvv .menor { font-size: .95rem; color: var(--texto-suave); }
 
 /* ---------- Telas maiores (tablet / computador) ---------- */
 @media (min-width: 600px) {

@@ -73,7 +73,10 @@
     "ver_todas": "Voir tous les centres",
     "carregando": "Chargement des centres…",
     "erro": "Impossible de charger les centres. Vérifiez votre connexion internet et réessayez.",
-    "tentar": "Réessayer"
+    "tentar": "Réessayer",
+    "selo_confirmado": "confirmé aujourd'hui",
+    "selo_nao_confirmado": "non confirmé aujourd'hui",
+    "selo_ausente": "absent aujourd'hui"
   },
   "unidade": {
     "endereco": "Adresse",
@@ -87,9 +90,13 @@
     "quem_fala_desc": "Professionnels de ce centre, regroupés par langue parlée.",
     "sua_lingua": "Votre langue",
     "ninguem_fala": "Ce centre n'a pas encore de professionnels qui parlent {idioma}.",
-    "aviso_horarios": "Les horaires des professionnels peuvent changer. Appelez avant d'y aller.",
     "voltar_lista": "Retour à la liste",
-    "nao_encontrada": "Centre introuvable."
+    "nao_encontrada": "Centre introuvable.",
+    "hoje_atende": "Aujourd'hui : accueil en {idioma} — {turno}",
+    "ausente_hoje": "Absent(e) aujourd'hui",
+    "nao_confirmado": "Disponibilité non confirmée aujourd'hui",
+    "atualizado": "mis à jour le {data} à {hora}",
+    "sem_atualizacao": "aucune mise à jour enregistrée"
   },
   "tipos": {
     "UBS": "UBS (centre de santé)",
@@ -150,5 +157,54 @@
     "es": "Espagnol",
     "fr": "Français",
     "ht": "Créole haïtien"
+  },
+  "triagem": {
+    "intro": "Répondez à quelques questions rapides sur la personne qui a besoin de soins. À la fin, nous indiquons le service le plus adapté : SAMU (192), UPA ou UBS.",
+    "intro_emergencia": "S'il s'agit d'une urgence, n'attendez pas : appelez le 192 maintenant.",
+    "privacidade": "Vos réponses ne sont pas enregistrées.",
+    "comecar": "Commencer",
+    "etapa_perigo": "Signes de danger",
+    "etapa_urgencia": "Signes d'urgence",
+    "progresso": "Question {n} sur {total}",
+    "contexto": "La personne qui a besoin de soins a-t-elle ceci en ce moment ?",
+    "sim": "Oui",
+    "nao": "Non",
+    "nao_sei": "Je ne suis pas sûr(e)",
+    "anterior": "Question précédente",
+    "recomecar": "Recommencer",
+    "r192_titulo": "Appelez le 192 maintenant",
+    "r192_texto": "Appelez maintenant. Si vous ne pouvez pas parler, demandez de l'aide à quelqu'un près de vous.",
+    "r192_botao": "Appeler le 192 (SAMU)",
+    "r192_extra": "Le SAMU est gratuit et fonctionne 24 h/24, tous les jours.",
+    "cvv_titulo": "Vous n'êtes pas seul(e)",
+    "cvv_texto": "Si vous pensez à vous faire du mal, parlez au CVV (Centro de Valorização da Vida) : l'appel est gratuit, confidentiel et disponible 24 h/24.",
+    "cvv_idioma": "Écoute en portugais.",
+    "cvv_botao": "Appeler le CVV — 188",
+    "rupa_titulo": "Allez dans une UPA (urgences)",
+    "rupa_texto": "L'UPA (unité de soins d'urgence) est ouverte 24 h/24 et prend en charge les urgences, sans rendez-vous.",
+    "rubs_titulo": "Allez dans une UBS (centre de santé)",
+    "rubs_texto": "L'UBS s'occupe des consultations, vaccins, ordonnances, suivi de grossesse, examens et symptômes légers. Apportez une pièce d'identité avec photo, si vous en avez une.",
+    "incerto": "Comme vous n'étiez pas sûr(e), nous vous indiquons l'UPA, qui est l'option la plus sûre.",
+    "publico_sensivel": "Bébés, personnes âgées et femmes enceintes : en cas de doute, consultez plus tôt.",
+    "se_piorar": "Si cela s'aggrave, appelez le 192.",
+    "lista_upa": "UPA à {cidade}",
+    "lista_ubs": "UBS à {cidade}",
+    "lista_dica": "D'abord, les centres avec des professionnels qui parlent votre langue.",
+    "sinais": {
+      "dor_peito": "Douleur forte ou serrement dans la poitrine ?",
+      "falta_ar": "Fort essoufflement ou difficulté à respirer ?",
+      "desmaio": "Évanouissement ou difficulté à se réveiller ?",
+      "convulsao": "Convulsions (le corps tremble sans contrôle) ?",
+      "avc": "Signes d'AVC : visage déformé, faiblesse ou engourdissement d'un côté du corps, ou difficulté à parler ?",
+      "sangramento": "Saignement abondant qui ne s'arrête pas ?",
+      "acidente": "Accident grave, chute de hauteur ou brûlure étendue ?",
+      "autolesao": "Pensées de vous faire du mal ou de mettre fin à vos jours ?",
+      "febre": "Forte fièvre qui ne baisse pas avec un médicament ?",
+      "dor_forte": "Douleur forte qui ne passe pas ?",
+      "desidratacao": "Vomissements ou diarrhée, sans pouvoir boire ?",
+      "corte": "Une coupure qui pourrait nécessiter des points de suture ?",
+      "fratura": "Os peut-être cassé ?",
+      "asma": "Crise d'asthme ou sifflement qui ne s'améliore pas avec l'inhalateur ?"
+    }
   }
 }

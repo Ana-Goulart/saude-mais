@@ -6,6 +6,8 @@
 -- =========================================================
 
 SET NAMES utf8mb4;
+-- Horário de Brasília, para CURDATE() bater com o "hoje" do Brasil
+SET time_zone = '-03:00';
 
 -- ---------- Idiomas ----------
 INSERT INTO idiomas (codigo, nome_nativo) VALUES
@@ -72,45 +74,49 @@ INSERT INTO unidade_servico (unidade_id, servico_id) VALUES
   (8,1),(8,2),(8,3),(8,6),(8,7),(8,8),(8,13),(8,14),(8,17),(8,18),(8,19),(8,20);
 
 -- ---------- Profissionais (todos os nomes são INVENTADOS) ----------
-INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno) VALUES
+-- presente_hoje + atualizado_em: disponibilidade informada pela unidade.
+-- As datas são RELATIVAS ao dia da importação (CURDATE() = hoje), para a
+-- demonstração sempre ter registros "de hoje" e registros antigos.
+-- Ao reimportar este arquivo em outro dia, as datas "andam" junto.
+INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno, presente_hoje, atualizado_em) VALUES
   -- UBS Jardim das Flores
-  ( 1, 1, 'Marina Vale',          'medico',             1,    'manha'),
-  ( 2, 1, 'Rafael Montanha',      'enfermeiro',         NULL, 'tarde'),
-  ( 3, 1, 'Célia Aurora',         'agente_saude',       NULL, 'manha'),
-  ( 4, 1, 'Tiago Brisa',          'dentista',           4,    'tarde'),
+  ( 1, 1, 'Marina Vale',          'medico',             1,    'manha', 1, TIMESTAMP(CURDATE(), '07:05:00')),
+  ( 2, 1, 'Rafael Montanha',      'enfermeiro',         NULL, 'tarde', 1, TIMESTAMP(CURDATE(), '07:40:00')),
+  ( 3, 1, 'Célia Aurora',         'agente_saude',       NULL, 'manha', 0, TIMESTAMP(CURDATE(), '07:10:00')),
+  ( 4, 1, 'Tiago Brisa',          'dentista',           4,    'tarde', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 5 DAY), '13:00:00')),
   -- UBS Vila Esperança
-  ( 5, 2, 'Helena Prado Sol',     'medico',             2,    'manha'),
-  ( 6, 2, 'Nadège Florival',      'tecnico_enfermagem', NULL, 'manha'),
-  ( 7, 2, 'Bruna Lagoa',          'psicologo',          5,    'tarde'),
+  ( 5, 2, 'Helena Prado Sol',     'medico',             2,    'manha', 1, TIMESTAMP(CURDATE(), '07:20:00')),
+  ( 6, 2, 'Nadège Florival',      'tecnico_enfermagem', NULL, 'manha', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 3 DAY), '07:00:00')),
+  ( 7, 2, 'Bruna Lagoa',          'psicologo',          5,    'tarde', 1, TIMESTAMP(CURDATE(), '07:35:00')),
   -- UBS Centro
-  ( 8, 3, 'Otávio Serra',         'medico',             1,    'manha'),
-  ( 9, 3, 'Lúcia Ventura',        'medico',             3,    'tarde'),
-  (10, 3, 'Samuel Orvalho',       'enfermeiro',         NULL, 'manha'),
-  (11, 3, 'Rosana Pires do Campo','recepcao',           NULL, 'integral'),
-  (12, 3, 'Daniela Ribeirinho',   'farmaceutico',       12,   'tarde'),
+  ( 8, 3, 'Otávio Serra',         'medico',             1,    'manha', 1, TIMESTAMP(CURDATE(), '06:50:00')),
+  ( 9, 3, 'Lúcia Ventura',        'medico',             3,    'tarde', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '13:10:00')),
+  (10, 3, 'Samuel Orvalho',       'enfermeiro',         NULL, 'manha', 0, TIMESTAMP(CURDATE(), '07:00:00')),
+  (11, 3, 'Rosana Pires do Campo','recepcao',           NULL, 'integral', 1, TIMESTAMP(CURDATE(), '07:30:00')),
+  (12, 3, 'Daniela Ribeirinho',   'farmaceutico',       12,   'tarde', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 7 DAY), '13:05:00')),
   -- UBS Bela Vista
-  (13, 4, 'Fábio Arvoredo',       'medico',             2,    'manha'),
-  (14, 4, 'Marie-Ange Solidor',   'enfermeiro',         NULL, 'tarde'),
-  (15, 4, 'Pedro Lírio',          'agente_saude',       NULL, 'manha'),
+  (13, 4, 'Fábio Arvoredo',       'medico',             2,    'manha', 1, TIMESTAMP(CURDATE(), '07:15:00')),
+  (14, 4, 'Marie-Ange Solidor',   'enfermeiro',         NULL, 'tarde', 1, TIMESTAMP(CURDATE(), '07:25:00')),
+  (15, 4, 'Pedro Lírio',          'agente_saude',       NULL, 'manha', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '07:00:00')),
   -- UBS Recanto Verde
-  (16, 5, 'Ana Clara Bosque',     'medico',             1,    'manha'),
-  (17, 5, 'Igor Cascata',         'dentista',           4,    'manha'),
-  (18, 5, 'Valéria Horizonte',    'enfermeiro',         NULL, 'manha'),
+  (16, 5, 'Ana Clara Bosque',     'medico',             1,    'manha', 1, TIMESTAMP(CURDATE(), '07:00:00')),
+  (17, 5, 'Igor Cascata',         'dentista',           4,    'manha', 0, TIMESTAMP(CURDATE(), '07:05:00')),
+  (18, 5, 'Valéria Horizonte',    'enfermeiro',         NULL, 'manha', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 4 DAY), '07:10:00')),
   -- UPA Norte
-  (19, 6, 'Ricardo Penedo',       'medico',             8,    'noite'),
-  (20, 6, 'Roseline Dorvil',      'enfermeiro',         NULL, 'noite'),
-  (21, 6, 'Mateus Aragem',        'medico',             8,    'manha'),
-  (22, 6, 'Sofia Campina',        'tecnico_enfermagem', NULL, 'tarde'),
+  (19, 6, 'Ricardo Penedo',       'medico',             8,    'noite', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '19:00:00')),
+  (20, 6, 'Roseline Dorvil',      'enfermeiro',         NULL, 'noite', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '19:10:00')),
+  (21, 6, 'Mateus Aragem',        'medico',             8,    'manha', 1, TIMESTAMP(CURDATE(), '06:45:00')),
+  (22, 6, 'Sofia Campina',        'tecnico_enfermagem', NULL, 'tarde', 1, TIMESTAMP(CURDATE(), '07:45:00')),
   -- UPA Sul
-  (23, 7, 'Carla Duna',           'medico',             8,    'tarde'),
-  (24, 7, 'Lucía Paredes',        'enfermeiro',         NULL, 'noite'),
-  (25, 7, 'Gustavo Relva',        'medico',             8,    'noite'),
+  (23, 7, 'Carla Duna',           'medico',             8,    'tarde', 1, TIMESTAMP(CURDATE(), '07:35:00')),
+  (24, 7, 'Lucía Paredes',        'enfermeiro',         NULL, 'noite', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '19:05:00')),
+  (25, 7, 'Gustavo Relva',        'medico',             8,    'noite', 0, TIMESTAMP(CURDATE(), '06:30:00')),
   -- Hospital Municipal
-  (26, 8, 'Beatriz Monteclaro',   'medico',             6,    'manha'),
-  (27, 8, 'Eduardo Pinheiral',    'medico',             7,    'tarde'),
-  (28, 8, 'Wilfrid Célestin',     'enfermeiro',         NULL, 'noite'),
-  (29, 8, 'Patrícia Neblina',     'medico',             3,    'integral'),
-  (30, 8, 'Daniel Fontaine',      'interprete',         NULL, 'integral');
+  (26, 8, 'Beatriz Monteclaro',   'medico',             6,    'manha', 1, TIMESTAMP(CURDATE(), '06:55:00')),
+  (27, 8, 'Eduardo Pinheiral',    'medico',             7,    'tarde', 1, TIMESTAMP(CURDATE(), '07:20:00')),
+  (28, 8, 'Wilfrid Célestin',     'enfermeiro',         NULL, 'noite', 0, TIMESTAMP(CURDATE(), '06:40:00')),
+  (29, 8, 'Patrícia Neblina',     'medico',             3,    'integral', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 6 DAY), '08:00:00')),
+  (30, 8, 'Daniel Fontaine',      'interprete',         NULL, 'integral', 1, TIMESTAMP(CURDATE(), '07:00:00'));
 
 -- ---------- Idiomas de cada profissional ----------
 INSERT INTO profissional_idioma (profissional_id, idioma) VALUES

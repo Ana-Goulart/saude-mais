@@ -98,6 +98,11 @@ CREATE TABLE profissionais (
   funcao      VARCHAR(40)  NOT NULL,
   servico_id  INT UNSIGNED NULL,               -- especialidade (opcional)
   turno       ENUM('manha','tarde','noite','integral') NOT NULL,
+  -- Disponibilidade do dia (informada pela unidade no painel).
+  -- presente_hoje só vale se atualizado_em for de HOJE; se for de outro dia,
+  -- o site mostra "Disponibilidade não confirmada hoje".
+  presente_hoje TINYINT(1) NOT NULL DEFAULT 0,
+  atualizado_em DATETIME   NULL,               -- horário de Brasília
   ativo       TINYINT(1)   NOT NULL DEFAULT 1,
   PRIMARY KEY (id),
   KEY idx_prof_unidade (unidade_id),

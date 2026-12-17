@@ -73,7 +73,10 @@
     "ver_todas": "See all health centers",
     "carregando": "Loading health centers…",
     "erro": "Could not load the health centers. Check your internet connection and try again.",
-    "tentar": "Try again"
+    "tentar": "Try again",
+    "selo_confirmado": "confirmed today",
+    "selo_nao_confirmado": "not confirmed today",
+    "selo_ausente": "not available today"
   },
   "unidade": {
     "endereco": "Address",
@@ -87,9 +90,13 @@
     "quem_fala_desc": "Staff at this health center, grouped by the languages they speak.",
     "sua_lingua": "Your language",
     "ninguem_fala": "There are no staff members who speak {idioma} at this health center yet.",
-    "aviso_horarios": "Staff schedules may change. Call before you go.",
     "voltar_lista": "Back to the list",
-    "nao_encontrada": "Health center not found."
+    "nao_encontrada": "Health center not found.",
+    "hoje_atende": "Today: service in {idioma} — {turno}",
+    "ausente_hoje": "Not working today",
+    "nao_confirmado": "Availability not confirmed today",
+    "atualizado": "updated on {data} at {hora}",
+    "sem_atualizacao": "no update recorded"
   },
   "tipos": {
     "UBS": "UBS (health center)",
@@ -150,5 +157,54 @@
     "es": "Spanish",
     "fr": "French",
     "ht": "Haitian Creole"
+  },
+  "triagem": {
+    "intro": "Answer a few quick questions about the person who needs care. At the end, we suggest the right service: SAMU (192), UPA or UBS.",
+    "intro_emergencia": "If it is an emergency, don't wait: call 192 now.",
+    "privacidade": "Your answers are not saved.",
+    "comecar": "Start",
+    "etapa_perigo": "Danger signs",
+    "etapa_urgencia": "Urgent signs",
+    "progresso": "Question {n} of {total}",
+    "contexto": "Does the person who needs care have this right now?",
+    "sim": "Yes",
+    "nao": "No",
+    "nao_sei": "I'm not sure",
+    "anterior": "Previous question",
+    "recomecar": "Start over",
+    "r192_titulo": "Call 192 now",
+    "r192_texto": "Call now. If you can't speak, ask someone nearby for help.",
+    "r192_botao": "Call 192 (SAMU ambulance)",
+    "r192_extra": "SAMU is free and available 24 hours a day, every day.",
+    "cvv_titulo": "You are not alone",
+    "cvv_texto": "If you are thinking about hurting yourself, talk to CVV (Centro de Valorização da Vida): the call is free, confidential and available 24 hours a day.",
+    "cvv_idioma": "Support is in Portuguese.",
+    "cvv_botao": "Call CVV — 188",
+    "rupa_titulo": "Go to an UPA (urgent care)",
+    "rupa_texto": "The UPA (urgent care center) is open 24 hours and treats urgent cases, no appointment needed.",
+    "rubs_titulo": "Go to a UBS (health center)",
+    "rubs_texto": "The UBS handles appointments, vaccines, prescriptions, prenatal care, tests and mild symptoms. Bring a photo ID if you have one.",
+    "incerto": "Since you weren't sure, we suggest the UPA, which is the safest option.",
+    "publico_sensivel": "Babies, older adults and pregnant women: when in doubt, seek care sooner.",
+    "se_piorar": "If it gets worse, call 192.",
+    "lista_upa": "UPAs in {cidade}",
+    "lista_ubs": "UBS in {cidade}",
+    "lista_dica": "Centers with staff who speak your language are shown first.",
+    "sinais": {
+      "dor_peito": "Severe chest pain or tightness?",
+      "falta_ar": "Severe shortness of breath or trouble breathing?",
+      "desmaio": "Fainting, or hard to wake up?",
+      "convulsao": "Seizure (body shaking out of control)?",
+      "avc": "Stroke signs: drooping face, weakness or numbness on one side of the body, or slurred speech?",
+      "sangramento": "Heavy bleeding that won't stop?",
+      "acidente": "Serious accident, fall from a height or large burn?",
+      "autolesao": "Thoughts of hurting yourself or ending your life?",
+      "febre": "High fever that doesn't go down with medicine?",
+      "dor_forte": "Severe pain that won't go away?",
+      "desidratacao": "Vomiting or diarrhea, and unable to keep fluids down?",
+      "corte": "A cut that may need stitches?",
+      "fratura": "Possible broken bone?",
+      "asma": "Asthma attack or wheezing that doesn't get better with the inhaler?"
+    }
   }
 }

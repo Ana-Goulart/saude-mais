@@ -127,7 +127,8 @@ try {
 
     // ---------- 4) Profissionais ----------
     $stmt = $pdo->prepare(
-        "SELECT p.id, p.unidade_id, p.nome, p.funcao, p.turno, s.codigo AS especialidade
+        "SELECT p.id, p.unidade_id, p.nome, p.funcao, p.turno, p.presente_hoje, p.atualizado_em,
+                s.codigo AS especialidade
            FROM profissionais p
            LEFT JOIN servicos s ON s.id = p.servico_id
           WHERE p.ativo = 1 AND p.unidade_id IN ($marcadores)
@@ -143,6 +144,9 @@ try {
             'especialidade' => $p['especialidade'],
             'turno'         => $p['turno'],
             'idiomas'       => $idiomas,
+            // disponibilidade: o site só considera presente_hoje se atualizado_em for de hoje
+            'presente_hoje' => (bool)$p['presente_hoje'],
+            'atualizado_em' => $p['atualizado_em'],   // "AAAA-MM-DD HH:MM:SS", horário de Brasília
         ];
         // idiomas falados na unidade = soma dos idiomas da equipe
         $unidades[$uid]['idiomas'] = array_values(array_unique(array_merge($unidades[$uid]['idiomas'], $idiomas)));

@@ -58,6 +58,8 @@ saude-mais/
 │       ├── cidades.js    Lista de estados e cidades
 │       ├── dados.js      Busca as unidades (API ou reserva)
 │       ├── unidades.js   Telas de lista e detalhe das unidades
+│       ├── triagem.js    CRITÉRIOS do "Onde devo ir?" (para revisão profissional)
+│       ├── onde-ir.js    Tela do "Onde devo ir?" (perguntas e resultados)
 │       └── app.js        Navegação entre telas
 ├── i18n/                 Textos em cada idioma (pt, en, es, fr, ht) + idiomas.json
 ├── data/
@@ -83,7 +85,55 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 | `#/inicio` | Início da cidade (atalhos) |
 | `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=ht&tipo=UPA`) |
 | `#/unidade/3` | Detalhe da unidade número 3 |
-| `#/onde-ir`, `#/noticias` | Em construção |
+| `#/onde-ir` | "Onde devo ir?" (perguntas e resultado na mesma tela) |
+| `#/noticias` | Em construção |
+
+### "Onde devo ir?"
+
+A ferramenta **orienta para o tipo de serviço** (192, UPA ou UBS). Ela **nunca dá diagnóstico**.
+
+1. Uma pergunta por tela, com os botões **Sim**, **Não** e **Não tenho certeza**.
+2. **Sinais de perigo** (8 perguntas): qualquer "Sim" leva ao resultado **192**. Na pergunta sobre pensamentos de se machucar, o resultado também mostra o **CVV (188)**.
+3. **Sinais de urgência** (6 perguntas): qualquer "Sim" leva ao resultado **UPA**.
+4. "Não" em todas as perguntas leva ao resultado **UBS**.
+5. **"Não tenho certeza"** em qualquer pergunta leva ao resultado **UPA**, a opção mais segura.
+
+O que cada resultado mostra:
+
+| Resultado | Conteúdo |
+|---|---|
+| **192** | Botão grande para ligar 192 |
+| **UPA** | Lista das UPAs da cidade, com as que falam a língua da pessoa primeiro |
+| **UBS** | Lista das UBS, também ordenada pela língua, e o botão "Ver todas as unidades" |
+
+Todos os resultados mostram o aviso "Este site orienta, mas não substitui um profissional de saúde." e o botão "Recomeçar". Os resultados UPA e UBS mostram também a observação para bebês, idosos e gestantes.
+
+**Os critérios ficam todos em [`assets/js/triagem.js`](assets/js/triagem.js)**, comentados, para revisão por um profissional de saúde. Os textos das perguntas ficam em `i18n/*.json`, na seção `triagem.sinais`.
+
+**Privacidade:** as respostas ficam só na memória da página. Nada é salvo: nem no navegador (localStorage/sessionStorage), nem no servidor. O endereço também não muda a cada pergunta, então as respostas não ficam no histórico.
+
+### Disponibilidade diária dos profissionais
+
+Cada profissional tem os campos **`presente_hoje`** (sim/não) e **`atualizado_em`** (data e hora). Futuramente, a unidade vai atualizá-los pelo painel.
+
+| Situação | O que o site mostra |
+|---|---|
+| Atualizado **hoje** e presente | "Hoje: atendimento em [idioma] — [turno]" |
+| Atualizado **hoje** e ausente | "Não atende hoje" |
+| **Sem atualização hoje** | "Disponibilidade não confirmada hoje" (o campo `presente_hoje` é ignorado) |
+
+Sempre aparece também "atualizado em DD/MM às HH:MM".
+
+Na lista, o selo do idioma indica a situação do dia:
+- **verde:** "confirmado hoje";
+- **amarelo:** "não confirmado hoje";
+- **cinza:** "ausente hoje".
+
+As unidades confirmadas hoje aparecem primeiro.
+
+**Datas dos dados de exemplo:**
+- No **`seed.sql`**, as datas são **relativas ao dia da importação** (`CURDATE()`). Por isso, sempre há registros "de hoje" e registros antigos. **No dia da apresentação, reimporte o `seed.sql`.** Isso apaga e recria só os dados de exemplo.
+- O **`data/unidades.json`** foi gerado com "hoje" = 17/12/2026. Quando ele é usado em outro dia, o site **desloca as datas** para a demonstração continuar fazendo sentido e avisa no console: `[Saúde+] Demonstração: datas da reserva deslocadas…`. Isso acontece **só com a reserva**, nunca com a API.
 
 ### Unidades de saúde
 
@@ -133,6 +183,14 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 1. Escolha **Kreyòl ayisyen**, entre em **Sant sante yo** e veja o selo **"Pale kreyòl"**.
 2. Troque os filtros, abra uma unidade e use **"Retounen nan lis la"**: os filtros devem continuar iguais.
 3. Abra o console (F12) e veja a mensagem dizendo que a reserva `data/unidades.json` foi usada.
+4. Abra a **UBS Jardim das Flores**. Em "Quem fala sua língua", deve aparecer "Hoje: atendimento em…" para alguns profissionais e "Disponibilidade não confirmada hoje" para outros.
+
+**O que testar no "Onde devo ir?":**
+
+1. Responda **Sim** na primeira pergunta: deve aparecer o botão vermelho para ligar 192.
+2. Recomece e responda **Não** às 7 primeiras e **Sim** na 8ª (pensamentos de se machucar): devem aparecer o 192 e o CVV (188).
+3. Recomece e responda **Não tenho certeza** em qualquer pergunta: o resultado deve ser UPA.
+4. Recomece e responda **Não** em todas as 14 perguntas: o resultado deve ser UBS, com a lista das UBS.
 
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
@@ -191,7 +249,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v2'` → `'v3'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v3'` → `'v4'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -199,7 +257,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v2'` → `'v3'`, 
 
 - O `api/config.php` (senha do banco) **não vai para o Git**: está no `.gitignore`.
 - A API usa **PDO com prepared statements**, o que protege contra ataques de "SQL injection".
-- O cidadão não cria conta e nenhum dado pessoal dele é guardado no servidor. O idioma e a cidade escolhidos ficam apenas no próprio celular (localStorage).
+- O cidadão não cria conta e nenhum dado pessoal dele é guardado no servidor. As respostas do "Onde devo ir?" não são salvas em lugar nenhum. O idioma e a cidade escolhidos ficam apenas no próprio celular (localStorage).
 - Nesta versão, todos os dados são fictícios.
 
 ---
@@ -208,7 +266,8 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v2'` → `'v3'`, 
 
 - [x] **Etapa 1 — Base:** layout, 5 idiomas, telas de idioma, cidade e início, banco de dados, API de unidades e PWA.
 - [x] **Etapa 2 — Unidades de saúde:** lista com filtros por idioma e tipo, selo "Fala [idioma]", detalhe com "Quem fala sua língua", reserva `data/unidades.json`.
-- [ ] "Onde devo ir?": orientação por situação
+- [x] **Etapa 3 — "Onde devo ir?" + disponibilidade diária:** triagem 192/UPA/UBS com critérios em `triagem.js`, CVV 188, disponibilidade "hoje" dos profissionais.
+- [ ] **Revisão dos critérios da triagem por profissional de saúde** (`assets/js/triagem.js`)
 - [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
 - [ ] Painel das unidades (login das equipes e cadastro de dados)
 - [ ] Revisão das traduções por pessoas fluentes, principalmente o crioulo haitiano

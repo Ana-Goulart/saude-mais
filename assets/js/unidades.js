@@ -31,7 +31,9 @@ const TELAS_UNIDADES = (function () {
     telefone: 'M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z',
     check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z',
     info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z',
-    seta: 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z'
+    seta: 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z',
+    x: 'M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4Z',
+    duvida: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.1-7.7-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.3Z'
   };
   function icone(nome, tamanho) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -75,8 +77,75 @@ const TELAS_UNIDADES = (function () {
     return t('horario.intervalo', { dias: t('dias.' + h.dias), abre: h.abre, fecha: h.fecha });
   }
 
-  function selo() {
-    return el('span', { class: 'selo-fala' }, [icone('check', 18), el('span', { text: t('unidades.fala') })]);
+  // ---------- Disponibilidade do dia ----------
+  // "2026-12-17 07:05:00" -> Date (hora local)
+  function lerData(txt) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(txt || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+  }
+  function ehHoje(d) {
+    const h = new Date();
+    return !!d && d.getFullYear() === h.getFullYear() && d.getMonth() === h.getMonth() && d.getDate() === h.getDate();
+  }
+  function dois(n) { return String(n).padStart(2, '0'); }
+
+  // Situação de um profissional HOJE:
+  //   'presente'       -> atualizado hoje e presente_hoje = sim
+  //   'ausente'        -> atualizado hoje e presente_hoje = não
+  //   'nao_confirmado' -> sem atualização hoje (presente_hoje é ignorado)
+  function situacaoProfissional(p) {
+    if (!ehHoje(lerData(p.atualizado_em))) return 'nao_confirmado';
+    return p.presente_hoje ? 'presente' : 'ausente';
+  }
+
+  // Situação de um idioma na unidade:
+  //   'confirmado' (alguém que fala está presente hoje), 'ausente' (todos confirmaram ausência),
+  //   'nao_confirmado' (sem confirmação hoje) ou null (ninguém fala esse idioma)
+  function situacaoIdioma(u, cod) {
+    const sit = u.profissionais
+      .filter(function (p) { return p.idiomas.includes(cod); })
+      .map(situacaoProfissional);
+    if (!sit.length) return null;
+    if (sit.includes('presente')) return 'confirmado';
+    if (sit.every(function (x) { return x === 'ausente'; })) return 'ausente';
+    return 'nao_confirmado';
+  }
+
+  function textoAtualizado(p) {
+    const d = lerData(p.atualizado_em);
+    if (!d) return t('unidade.sem_atualizacao');
+    return t('unidade.atualizado', {
+      data: dois(d.getDate()) + '/' + dois(d.getMonth() + 1),
+      hora: dois(d.getHours()) + ':' + dois(d.getMinutes())
+    });
+  }
+
+  // No meio da frase, nome de idioma vai em minúscula (exceto em inglês)
+  function idiomaNaFrase(cod) {
+    const nome = nomeIdioma(cod);
+    return I18N.atual === 'en' ? nome : nome.toLocaleLowerCase(I18N.atual);
+  }
+
+  // Selo "Fala [idioma]" + situação de hoje
+  const ICONE_SITUACAO = { confirmado: 'check', nao_confirmado: 'duvida', ausente: 'x' };
+  function selo(situacao) {
+    return el('span', { class: 'selo-fala selo-' + situacao }, [
+      icone(ICONE_SITUACAO[situacao], 18),
+      el('span', { class: 'selo-idioma', text: t('unidades.fala') }),
+      el('span', { class: 'selo-status', text: t('unidades.selo_' + situacao) })
+    ]);
+  }
+
+  // Ordem: confirmado hoje > fala mas não confirmado > fala mas ausente > não fala
+  const PESO_SITUACAO = { confirmado: 0, nao_confirmado: 1, ausente: 2 };
+  function ordenarParaUsuario(unidades, meu) {
+    return unidades
+      .map(function (u, i) {
+        const sit = situacaoIdioma(u, meu);
+        return { u: u, i: i, peso: sit ? PESO_SITUACAO[sit] : 3 };
+      })
+      .sort(function (a, b) { return a.peso - b.peso || a.i - b.i; })
+      .map(function (x) { return x.u; });
   }
 
   function chipTipo(tipo) {
@@ -95,10 +164,13 @@ const TELAS_UNIDADES = (function () {
   // Tela 5 — Lista de unidades
   // ==================================================================
   function cartaoUnidade(u, meu) {
-    const fala = u.idiomas.includes(meu);
-    const a = el('a', { class: 'cartao-unidade' + (fala ? ' fala' : ''), href: '#/unidade/' + u.id });
+    const situacao = situacaoIdioma(u, meu);
+    const a = el('a', {
+      class: 'cartao-unidade' + (situacao ? ' fala fala-' + situacao : ''),
+      href: '#/unidade/' + u.id
+    });
 
-    const topo = el('span', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), fala ? selo() : null]);
+    const topo = el('span', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]);
     a.append(topo);
     a.append(el('h2', { class: 'unidade-nome', text: u.nome }));
     a.append(el('span', { class: 'unidade-linha' }, [icone('local'), el('span', { text: u.bairro })]));
@@ -175,14 +247,10 @@ const TELAS_UNIDADES = (function () {
 
       limpar.disabled = fi === 'todos' && ft === 'todos';
 
-      // Filtra e ordena: quem fala o idioma do usuário vem primeiro
-      const filtradas = unidades
-        .filter(function (u) {
-          return (fi === 'todos' || u.idiomas.includes(fi)) && (ft === 'todos' || u.tipo === ft);
-        })
-        .map(function (u, i) { return { u: u, i: i, fala: u.idiomas.includes(meu) ? 0 : 1 }; })
-        .sort(function (a, b) { return a.fala - b.fala || a.i - b.i; })
-        .map(function (x) { return x.u; });
+      // Filtra e ordena: quem fala o idioma do usuário (confirmado hoje) vem primeiro
+      const filtradas = ordenarParaUsuario(unidades.filter(function (u) {
+        return (fi === 'todos' || u.idiomas.includes(fi)) && (ft === 'todos' || u.tipo === ft);
+      }), meu);
 
       caixa.innerHTML = '';
       contagem.textContent = filtradas.length === 1
@@ -230,8 +298,7 @@ const TELAS_UNIDADES = (function () {
   function secaoIdiomas(u, meu) {
     const sec = el('section', { class: 'bloco bloco-idiomas' }, [
       el('h2', { text: t('unidade.quem_fala') }),
-      el('p', { class: 'subtitulo', text: t('unidade.quem_fala_desc') }),
-      el('p', { class: 'aviso-saude' }, [icone('info', 22), el('span', { text: t('unidade.aviso_horarios') })])
+      el('p', { class: 'subtitulo', text: t('unidade.quem_fala_desc') })
     ]);
 
     // Garante que o idioma do usuário apareça primeiro, mesmo sem ninguém
@@ -250,18 +317,38 @@ const TELAS_UNIDADES = (function () {
       const grupo = el('div', { class: 'grupo-idioma' + (c === meu ? ' grupo-meu' : '') }, [titulo]);
 
       if (!pessoas.length) {
-        // no meio da frase, nome de idioma vai em minúscula (exceto em inglês)
-        const nomeNaFrase = meu === 'en' ? nome : nome.toLocaleLowerCase(meu);
-        grupo.append(el('p', { class: 'vazio', text: t('unidade.ninguem_fala', { idioma: nomeNaFrase }) }));
+        grupo.append(el('p', { class: 'vazio', text: t('unidade.ninguem_fala', { idioma: idiomaNaFrase(c) }) }));
       } else {
+        const ordem = { presente: 0, nao_confirmado: 1, ausente: 2 };
         const ul = el('ul', { class: 'lista-profissionais' });
-        pessoas.forEach(function (p) {
-          const funcao = t('funcoes.' + p.funcao) + (p.especialidade ? ' · ' + t('servicos.' + p.especialidade) : '');
-          ul.append(el('li', {}, [
-            el('span', { class: 'prof-funcao', text: funcao }),
-            el('span', { class: 'prof-turno' }, [icone('relogio', 18), el('span', { text: t('turnos.' + p.turno) })])
-          ]));
-        });
+        pessoas
+          .map(function (p) { return { p: p, sit: situacaoProfissional(p) }; })
+          .sort(function (a, b) { return ordem[a.sit] - ordem[b.sit]; })
+          .forEach(function (x) {
+            const p = x.p;
+            const funcao = t('funcoes.' + p.funcao) + (p.especialidade ? ' · ' + t('servicos.' + p.especialidade) : '');
+            const turno = t('turnos.' + p.turno);
+            let situacao;
+            if (x.sit === 'presente') {
+              situacao = el('span', { class: 'prof-situacao sit-presente' }, [icone('check', 18),
+                el('span', { text: t('unidade.hoje_atende', { idioma: idiomaNaFrase(c), turno: turno.toLocaleLowerCase(I18N.atual) }) })]);
+            } else if (x.sit === 'ausente') {
+              situacao = el('span', { class: 'prof-situacao sit-ausente' }, [icone('x', 18),
+                el('span', { text: t('unidade.ausente_hoje') })]);
+            } else {
+              situacao = el('span', { class: 'prof-situacao sit-nao-confirmado' }, [icone('duvida', 18),
+                el('span', { text: t('unidade.nao_confirmado') })]);
+            }
+            ul.append(el('li', { class: 'prof-' + x.sit }, [
+              el('span', { class: 'prof-funcao', text: funcao }),
+              situacao,
+              // turno habitual (no "presente" ele já aparece na frase)
+              x.sit !== 'presente'
+                ? el('span', { class: 'prof-turno' }, [icone('relogio', 18), el('span', { text: turno })])
+                : null,
+              el('span', { class: 'prof-atualizado', text: textoAtualizado(p) })
+            ]));
+          });
         grupo.append(ul);
       }
       sec.append(grupo);
@@ -297,10 +384,10 @@ const TELAS_UNIDADES = (function () {
     }
 
     const meu = I18N.atual;
-    const fala = u.idiomas.includes(meu);
+    const situacao = situacaoIdioma(u, meu);
 
     caixa.append(el('div', { class: 'cabecalho-unidade' }, [
-      el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), fala ? selo() : null]),
+      el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]),
       el('h1', { text: u.nome })
     ]));
 
@@ -333,5 +420,12 @@ const TELAS_UNIDADES = (function () {
     caixa.append(secaoIdiomas(u, meu));
   }
 
-  return { lista: lista, detalhe: detalhe };
+  return {
+    lista: lista,
+    detalhe: detalhe,
+    // usados pela tela "Onde devo ir?"
+    cartaoUnidade: cartaoUnidade,
+    ordenarParaUsuario: ordenarParaUsuario,
+    definirRetorno: function (hash) { ultimaLista = hash; }
+  };
 })();

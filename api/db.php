@@ -45,6 +45,9 @@ function conectar(): PDO
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // resultados como arrays com nomes
             PDO::ATTR_EMULATE_PREPARES   => false,                  // prepared statements reais
         ]);
+        // O servidor da HostGator pode estar em outro fuso; usamos o horário de Brasília
+        // para que NOW() e CURDATE() correspondam ao "hoje" do Brasil.
+        $pdo->exec("SET time_zone = '-03:00'");
     }
     return $pdo;
 }

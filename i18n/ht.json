@@ -73,7 +73,10 @@
     "ver_todas": "Wè tout sant yo",
     "carregando": "N ap chaje sant yo…",
     "erro": "Nou pa t ka chaje sant yo. Tcheke entènèt ou epi eseye ankò.",
-    "tentar": "Eseye ankò"
+    "tentar": "Eseye ankò",
+    "selo_confirmado": "konfime jodi a",
+    "selo_nao_confirmado": "poko konfime jodi a",
+    "selo_ausente": "pa disponib jodi a"
   },
   "unidade": {
     "endereco": "Adrès",
@@ -87,9 +90,13 @@
     "quem_fala_desc": "Pwofesyonèl nan sant sa a, gwoupe dapre lang yo pale.",
     "sua_lingua": "Lang ou",
     "ninguem_fala": "Poko gen pwofesyonèl ki pale {idioma} nan sant sa a.",
-    "aviso_horarios": "Orè pwofesyonèl yo ka chanje. Rele anvan ou ale.",
     "voltar_lista": "Retounen nan lis la",
-    "nao_encontrada": "Nou pa jwenn sant sa a."
+    "nao_encontrada": "Nou pa jwenn sant sa a.",
+    "hoje_atende": "Jodi a: sèvis an {idioma} — {turno}",
+    "ausente_hoje": "Li pa la jodi a",
+    "nao_confirmado": "Disponiblite poko konfime jodi a",
+    "atualizado": "mete ajou {data} a {hora}",
+    "sem_atualizacao": "pa gen mizajou anrejistre"
   },
   "tipos": {
     "UBS": "UBS (sant sante)",
@@ -150,5 +157,54 @@
     "es": "Panyòl",
     "fr": "Franse",
     "ht": "Kreyòl ayisyen"
+  },
+  "triagem": {
+    "intro": "Reponn kèk ti kesyon rapid sou moun ki bezwen swen an. Nan fen an, n ap di w ki sèvis ki pi bon: SAMU (192), UPA oswa UBS.",
+    "intro_emergencia": "Si se yon ijans, pa tann: rele 192 kounye a.",
+    "privacidade": "Nou pa sere repons ou yo.",
+    "comecar": "Kòmanse",
+    "etapa_perigo": "Siy danje",
+    "etapa_urgencia": "Siy ijans",
+    "progresso": "Kesyon {n} sou {total}",
+    "contexto": "Èske moun ki bezwen swen an genyen sa a kounye a?",
+    "sim": "Wi",
+    "nao": "Non",
+    "nao_sei": "Mwen pa sèten",
+    "anterior": "Kesyon anvan an",
+    "recomecar": "Rekòmanse",
+    "r192_titulo": "Rele 192 kounye a",
+    "r192_texto": "Rele kounye a. Si ou pa ka pale, mande yon moun ki toupre w ede w.",
+    "r192_botao": "Rele 192 (SAMU)",
+    "r192_extra": "SAMU gratis epi li disponib 24 sou 24, chak jou.",
+    "cvv_titulo": "Ou pa poukont ou",
+    "cvv_texto": "Si w ap panse fè tèt ou mal, pale ak CVV (Centro de Valorização da Vida): apèl la gratis, li sekrè epi li disponib 24 sou 24.",
+    "cvv_idioma": "Yo pale pòtigè.",
+    "cvv_botao": "Rele CVV — 188",
+    "rupa_titulo": "Ale nan yon UPA (ijans)",
+    "rupa_texto": "UPA (sant swen ijans) louvri 24 sou 24 epi li okipe ka ijans, ou pa bezwen randevou.",
+    "rubs_titulo": "Ale nan yon UBS (sant sante)",
+    "rubs_texto": "UBS la okipe konsiltasyon, vaksen, preskripsyon, swivi gwosès, egzamen ak sentòm ki lejè. Pote yon dokiman ki gen foto, si ou genyen.",
+    "incerto": "Kòm ou pa t sèten, nou konseye w UPA, se opsyon ki pi an sekirite a.",
+    "publico_sensivel": "Tibebe, granmoun ak fanm ansent: si ou gen dout, chèche swen pi bonè.",
+    "se_piorar": "Si sa vin pi mal, rele 192.",
+    "lista_upa": "UPA nan {cidade}",
+    "lista_ubs": "UBS nan {cidade}",
+    "lista_dica": "Anvan, sant ki gen pwofesyonèl ki pale lang ou.",
+    "sinais": {
+      "dor_peito": "Gwo doulè oswa sere nan pwatrin?",
+      "falta_ar": "Anpil kout souf oswa difikilte pou respire?",
+      "desmaio": "Endispoze (pèdi konesans) oswa difisil pou reveye?",
+      "convulsao": "Kriz konvilsyon (kò a ap souke san kontwòl)?",
+      "avc": "Siy estwòk (AVC): figi kwochi, feblès oswa kò mouri sou yon bò, oswa pale mal?",
+      "sangramento": "Senyen anpil epi li pa sispann?",
+      "acidente": "Gwo aksidan, tonbe sot wo, oswa gwo boule?",
+      "autolesao": "Lide pou fè tèt ou mal oswa pou touye tèt ou?",
+      "febre": "Gwo lafyèv ki pa desann ak medikaman?",
+      "dor_forte": "Gwo doulè ki pa pase?",
+      "desidratacao": "Vomisman oswa dyare, epi ou pa ka bwè anyen?",
+      "corte": "Yon koupi ki ka bezwen pwen?",
+      "fratura": "Ou panse yon zo kase?",
+      "asma": "Kriz opresyon oswa souf k ap sifle ki pa amelyore ak ponp lan?"
+    }
   }
 }

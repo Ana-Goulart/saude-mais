@@ -6,6 +6,7 @@
     "tipo": null
   },
   "aviso": "Arquivo de reserva gerado a partir de sql/seed.sql. Dados 100% fictícios.",
+  "data_referencia": "2026-12-17",
   "unidades": [
     {
       "id": 4,
@@ -81,7 +82,9 @@
           "turno": "manha",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:15:00"
         },
         {
           "nome": "Marie-Ange Solidor",
@@ -93,7 +96,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:25:00"
         },
         {
           "nome": "Pedro Lírio",
@@ -103,7 +108,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-15 07:00:00"
         }
       ]
     },
@@ -200,7 +207,9 @@
           "turno": "tarde",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-10 13:05:00"
         },
         {
           "nome": "Lúcia Ventura",
@@ -210,7 +219,9 @@
           "idiomas": [
             "fr",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 13:10:00"
         },
         {
           "nome": "Otávio Serra",
@@ -221,7 +232,9 @@
             "en",
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:50:00"
         },
         {
           "nome": "Rosana Pires do Campo",
@@ -232,7 +245,9 @@
             "en",
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:30:00"
         },
         {
           "nome": "Samuel Orvalho",
@@ -242,7 +257,9 @@
           "idiomas": [
             "en",
             "pt"
-          ]
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:00:00"
         }
       ]
     },
@@ -332,7 +349,9 @@
           "idiomas": [
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:10:00"
         },
         {
           "nome": "Marina Vale",
@@ -342,7 +361,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:05:00"
         },
         {
           "nome": "Rafael Montanha",
@@ -353,7 +374,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:40:00"
         },
         {
           "nome": "Tiago Brisa",
@@ -362,7 +385,9 @@
           "turno": "tarde",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-12 13:00:00"
         }
       ]
     },
@@ -434,7 +459,9 @@
           "turno": "manha",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:00:00"
         },
         {
           "nome": "Igor Cascata",
@@ -444,7 +471,9 @@
           "idiomas": [
             "en",
             "pt"
-          ]
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:05:00"
         },
         {
           "nome": "Valéria Horizonte",
@@ -454,7 +483,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-13 07:10:00"
         }
       ]
     },
@@ -533,7 +564,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:35:00"
         },
         {
           "nome": "Helena Prado Sol",
@@ -543,7 +576,9 @@
           "idiomas": [
             "en",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:20:00"
         },
         {
           "nome": "Nadège Florival",
@@ -554,7 +589,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-14 07:00:00"
         }
       ]
     },
@@ -629,7 +666,9 @@
           "idiomas": [
             "en",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:45:00"
         },
         {
           "nome": "Ricardo Penedo",
@@ -639,7 +678,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 19:00:00"
         },
         {
           "nome": "Roseline Dorvil",
@@ -650,7 +691,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-15 19:10:00"
         },
         {
           "nome": "Sofia Campina",
@@ -659,7 +702,9 @@
           "turno": "tarde",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:45:00"
         }
       ]
     },
@@ -732,7 +777,9 @@
           "idiomas": [
             "fr",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:35:00"
         },
         {
           "nome": "Gustavo Relva",
@@ -741,7 +788,9 @@
           "turno": "noite",
           "idiomas": [
             "pt"
-          ]
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 06:30:00"
         },
         {
           "nome": "Lucía Paredes",
@@ -751,7 +800,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 19:05:00"
         }
       ]
     },
@@ -842,7 +893,9 @@
             "en",
             "fr",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:55:00"
         },
         {
           "nome": "Daniel Fontaine",
@@ -855,7 +908,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:00:00"
         },
         {
           "nome": "Eduardo Pinheiral",
@@ -865,7 +920,9 @@
           "idiomas": [
             "es",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:20:00"
         },
         {
           "nome": "Patrícia Neblina",
@@ -875,7 +932,9 @@
           "idiomas": [
             "en",
             "pt"
-          ]
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-11 08:00:00"
         },
         {
           "nome": "Wilfrid Célestin",
@@ -886,7 +945,9 @@
             "fr",
             "ht",
             "pt"
-          ]
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 06:40:00"
         }
       ]
     }

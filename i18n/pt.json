@@ -73,7 +73,10 @@
     "ver_todas": "Ver todas as unidades",
     "carregando": "Carregando unidades…",
     "erro": "Não foi possível carregar as unidades. Verifique sua internet e tente de novo.",
-    "tentar": "Tentar de novo"
+    "tentar": "Tentar de novo",
+    "selo_confirmado": "confirmado hoje",
+    "selo_nao_confirmado": "não confirmado hoje",
+    "selo_ausente": "ausente hoje"
   },
   "unidade": {
     "endereco": "Endereço",
@@ -87,9 +90,13 @@
     "quem_fala_desc": "Profissionais desta unidade, agrupados pelo idioma que falam.",
     "sua_lingua": "Sua língua",
     "ninguem_fala": "Nesta unidade ainda não há profissionais que falem {idioma}.",
-    "aviso_horarios": "Os horários dos profissionais podem mudar. Ligue antes de ir.",
     "voltar_lista": "Voltar para a lista",
-    "nao_encontrada": "Unidade não encontrada."
+    "nao_encontrada": "Unidade não encontrada.",
+    "hoje_atende": "Hoje: atendimento em {idioma} — {turno}",
+    "ausente_hoje": "Não atende hoje",
+    "nao_confirmado": "Disponibilidade não confirmada hoje",
+    "atualizado": "atualizado em {data} às {hora}",
+    "sem_atualizacao": "sem atualização registrada"
   },
   "tipos": {
     "UBS": "UBS (posto de saúde)",
@@ -150,5 +157,54 @@
     "es": "Espanhol",
     "fr": "Francês",
     "ht": "Crioulo haitiano"
+  },
+  "triagem": {
+    "intro": "Responda algumas perguntas rápidas sobre a pessoa que precisa de atendimento. No final, indicamos o serviço mais adequado: SAMU (192), UPA ou UBS.",
+    "intro_emergencia": "Se for uma emergência, não espere: ligue 192 agora.",
+    "privacidade": "Suas respostas não são guardadas.",
+    "comecar": "Começar",
+    "etapa_perigo": "Sinais de perigo",
+    "etapa_urgencia": "Sinais de urgência",
+    "progresso": "Pergunta {n} de {total}",
+    "contexto": "A pessoa que precisa de atendimento tem isto agora?",
+    "sim": "Sim",
+    "nao": "Não",
+    "nao_sei": "Não tenho certeza",
+    "anterior": "Pergunta anterior",
+    "recomecar": "Recomeçar",
+    "r192_titulo": "Ligue 192 agora",
+    "r192_texto": "Ligue agora. Se não conseguir falar, peça ajuda a alguém próximo.",
+    "r192_botao": "Ligar para o 192 (SAMU)",
+    "r192_extra": "O SAMU é gratuito e funciona 24 horas, todos os dias.",
+    "cvv_titulo": "Você não está sozinho(a)",
+    "cvv_texto": "Se você pensa em se machucar, converse com o CVV (Centro de Valorização da Vida): a ligação é gratuita, sigilosa e funciona 24 horas.",
+    "cvv_idioma": "Atendimento em português.",
+    "cvv_botao": "Ligar para o CVV — 188",
+    "rupa_titulo": "Procure uma UPA",
+    "rupa_texto": "A UPA (Unidade de Pronto Atendimento) funciona 24 horas e atende urgências, sem agendamento.",
+    "rubs_titulo": "Procure uma UBS (posto de saúde)",
+    "rubs_texto": "A UBS cuida de consultas, vacinas, receitas, pré-natal, exames e sintomas leves. Leve um documento com foto, se tiver.",
+    "incerto": "Como você não teve certeza, indicamos a UPA, que é a opção mais segura.",
+    "publico_sensivel": "Bebês, idosos e gestantes: em caso de dúvida, procure atendimento mais cedo.",
+    "se_piorar": "Se piorar, ligue 192.",
+    "lista_upa": "UPAs em {cidade}",
+    "lista_ubs": "UBS em {cidade}",
+    "lista_dica": "Primeiro, as unidades com profissionais que falam sua língua.",
+    "sinais": {
+      "dor_peito": "Dor forte ou aperto no peito?",
+      "falta_ar": "Falta de ar forte ou dificuldade para respirar?",
+      "desmaio": "Desmaio ou dificuldade para acordar?",
+      "convulsao": "Convulsão (corpo se debatendo sem controle)?",
+      "avc": "Sinais de AVC: rosto torto, fraqueza ou dormência de um lado do corpo, ou fala enrolada?",
+      "sangramento": "Sangramento forte que não para?",
+      "acidente": "Acidente grave, queda de altura ou queimadura grande?",
+      "autolesao": "Pensamentos de se machucar ou de tirar a própria vida?",
+      "febre": "Febre alta que não baixa com remédio?",
+      "dor_forte": "Dor forte que não passa?",
+      "desidratacao": "Vômito ou diarreia, sem conseguir beber líquidos?",
+      "corte": "Corte que pode precisar de pontos?",
+      "fratura": "Suspeita de osso quebrado?",
+      "asma": "Crise de asma ou chiado no peito que não melhora com a bombinha?"
+    }
   }
 }

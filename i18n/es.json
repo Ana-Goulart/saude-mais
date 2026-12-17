@@ -73,7 +73,10 @@
     "ver_todas": "Ver todos los centros",
     "carregando": "Cargando centros…",
     "erro": "No se pudieron cargar los centros. Revisa tu conexión a internet e inténtalo de nuevo.",
-    "tentar": "Intentar de nuevo"
+    "tentar": "Intentar de nuevo",
+    "selo_confirmado": "confirmado hoy",
+    "selo_nao_confirmado": "no confirmado hoy",
+    "selo_ausente": "no disponible hoy"
   },
   "unidade": {
     "endereco": "Dirección",
@@ -87,9 +90,13 @@
     "quem_fala_desc": "Profesionales de este centro, agrupados por el idioma que hablan.",
     "sua_lingua": "Tu idioma",
     "ninguem_fala": "En este centro todavía no hay profesionales que hablen {idioma}.",
-    "aviso_horarios": "Los horarios de los profesionales pueden cambiar. Llama antes de ir.",
     "voltar_lista": "Volver a la lista",
-    "nao_encontrada": "Centro no encontrado."
+    "nao_encontrada": "Centro no encontrado.",
+    "hoje_atende": "Hoy: atención en {idioma} — {turno}",
+    "ausente_hoje": "No atiende hoy",
+    "nao_confirmado": "Disponibilidad no confirmada hoy",
+    "atualizado": "actualizado el {data} a las {hora}",
+    "sem_atualizacao": "sin actualización registrada"
   },
   "tipos": {
     "UBS": "UBS (centro de salud)",
@@ -150,5 +157,54 @@
     "es": "Español",
     "fr": "Francés",
     "ht": "Criollo haitiano"
+  },
+  "triagem": {
+    "intro": "Responde algunas preguntas rápidas sobre la persona que necesita atención. Al final, te indicamos el servicio más adecuado: SAMU (192), UPA o UBS.",
+    "intro_emergencia": "Si es una emergencia, no esperes: llama al 192 ahora.",
+    "privacidade": "Tus respuestas no se guardan.",
+    "comecar": "Empezar",
+    "etapa_perigo": "Señales de peligro",
+    "etapa_urgencia": "Señales de urgencia",
+    "progresso": "Pregunta {n} de {total}",
+    "contexto": "¿La persona que necesita atención tiene esto ahora?",
+    "sim": "Sí",
+    "nao": "No",
+    "nao_sei": "No estoy seguro(a)",
+    "anterior": "Pregunta anterior",
+    "recomecar": "Empezar de nuevo",
+    "r192_titulo": "Llama al 192 ahora",
+    "r192_texto": "Llama ahora. Si no puedes hablar, pide ayuda a alguien cercano.",
+    "r192_botao": "Llamar al 192 (SAMU)",
+    "r192_extra": "El SAMU es gratuito y funciona las 24 horas, todos los días.",
+    "cvv_titulo": "No estás solo(a)",
+    "cvv_texto": "Si piensas en hacerte daño, habla con el CVV (Centro de Valorização da Vida): la llamada es gratuita, confidencial y funciona las 24 horas.",
+    "cvv_idioma": "Atención en portugués.",
+    "cvv_botao": "Llamar al CVV — 188",
+    "rupa_titulo": "Acude a una UPA (urgencias)",
+    "rupa_texto": "La UPA (Unidad de Atención Inmediata) abre las 24 horas y atiende urgencias, sin cita.",
+    "rubs_titulo": "Acude a una UBS (centro de salud)",
+    "rubs_texto": "La UBS atiende consultas, vacunas, recetas, control prenatal, exámenes y síntomas leves. Lleva un documento con foto, si tienes.",
+    "incerto": "Como no estabas seguro(a), te indicamos la UPA, que es la opción más segura.",
+    "publico_sensivel": "Bebés, personas mayores y embarazadas: en caso de duda, busca atención antes.",
+    "se_piorar": "Si empeora, llama al 192.",
+    "lista_upa": "UPA en {cidade}",
+    "lista_ubs": "UBS en {cidade}",
+    "lista_dica": "Primero, los centros con profesionales que hablan tu idioma.",
+    "sinais": {
+      "dor_peito": "¿Dolor fuerte u opresión en el pecho?",
+      "falta_ar": "¿Mucha falta de aire o dificultad para respirar?",
+      "desmaio": "¿Desmayo o dificultad para despertar?",
+      "convulsao": "¿Convulsión (el cuerpo se sacude sin control)?",
+      "avc": "¿Señales de ACV (derrame): cara torcida, debilidad o adormecimiento de un lado del cuerpo, o habla enredada?",
+      "sangramento": "¿Sangrado abundante que no para?",
+      "acidente": "¿Accidente grave, caída desde altura o quemadura grande?",
+      "autolesao": "¿Pensamientos de hacerse daño o de quitarse la vida?",
+      "febre": "¿Fiebre alta que no baja con medicamento?",
+      "dor_forte": "¿Dolor fuerte que no se quita?",
+      "desidratacao": "¿Vómitos o diarrea, sin poder beber líquidos?",
+      "corte": "¿Una herida que puede necesitar puntos?",
+      "fratura": "¿Posible hueso roto?",
+      "asma": "¿Crisis de asma o silbido en el pecho que no mejora con el inhalador?"
+    }
   }
 }
