@@ -26,6 +26,26 @@
         <select id="seletor-idioma"></select>
       </label>
     </div>
+    <!-- Ferramentas de acessibilidade (todas as telas) -->
+    <div class="barra-ferramentas" role="toolbar" data-i18n-aria="acess.ferramentas">
+      <button type="button" class="ferramenta" id="btn-tamanho">
+        <span class="ferramenta-a" aria-hidden="true">A+</span>
+        <span class="nivel" aria-hidden="true">0/2</span>
+      </button>
+      <button type="button" class="ferramenta" id="btn-ouvir" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+        <span class="rotulo"></span>
+      </button>
+      <button type="button" class="ferramenta ferramenta-ajuda" id="btn-ajuda">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.1-7.7-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.3Z"/></svg>
+        <span data-i18n="ajuda.botao"></span>
+      </button>
+    </div>
+    <p class="aviso-voz" id="aviso-voz" role="status" hidden>
+      <span aria-hidden="true">🔇</span>
+      <span class="texto"></span>
+      <button type="button" class="fechar-aviso" data-i18n-aria="comum.fechar">✕</button>
+    </p>
   </header>
 
   <main id="conteudo" tabindex="-1">
@@ -106,6 +126,15 @@
             <span class="cartao-desc" data-i18n="inicio.noticias_desc"></span>
           </span>
         </a>
+        <a class="cartao" href="#/cartoes">
+          <span class="cartao-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 11H6V9h2v2Zm5 0h-2V9h2v2Zm5 0h-2V9h2v2Z"/></svg>
+          </span>
+          <span class="cartao-textos">
+            <span class="cartao-titulo" data-i18n="cartoes.titulo"></span>
+            <span class="cartao-desc" data-i18n="cartoes.desc"></span>
+          </span>
+        </a>
       </nav>
     </section>
   </template>
@@ -145,6 +174,10 @@
           <span data-i18n="unidades.filtro_tipo"></span>
           <select id="filtro-tipo"></select>
         </label>
+        <label class="campo">
+          <span data-i18n="unidades.filtro_servico"></span>
+          <select id="filtro-servico"></select>
+        </label>
         <button type="button" class="botao-texto" id="limpar-filtros" data-i18n="unidades.limpar"></button>
       </div>
 
@@ -178,6 +211,9 @@
   <script src="assets/js/unidades.js"></script>
   <script src="assets/js/triagem.js"></script>
   <script src="assets/js/onde-ir.js"></script>
+  <script src="assets/js/voz.js"></script>
+  <script src="assets/js/acessibilidade.js"></script>
+  <script src="assets/js/cartoes.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

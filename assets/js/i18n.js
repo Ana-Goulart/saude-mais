@@ -73,6 +73,15 @@ const I18N = (function () {
   function t(chave, vars) {
     let s = procurar(textos, chave);
     if (typeof s !== 'string') s = procurar(reserva, chave);
+    return preencher(s, chave, vars);
+  }
+
+  // Sempre em português (ex.: cartões de comunicação, para o profissional ler)
+  function tPt(chave, vars) {
+    return preencher(procurar(reserva, chave), chave, vars);
+  }
+
+  function preencher(s, chave, vars) {
     if (typeof s !== 'string') return chave;
     if (vars) {
       s = s.replace(/\{(\w+)\}/g, function (m, k) {
@@ -98,6 +107,7 @@ const I18N = (function () {
     definir: definir,
     salvo: salvo,
     t: t,
+    tPt: tPt,
     aplicar: aplicar,
     get atual() { return atual; },
     get lista() { return lista; }

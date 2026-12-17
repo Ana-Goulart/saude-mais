@@ -82,9 +82,9 @@ const TELA_ONDE_IR = (function () {
   function responder(resposta) {
     const q = PERGUNTAS[estado.indice];
     if (resposta === 'sim') {
-      finalizar(q.etapa.seSim, { cvv: !!q.sinal.mostrarCVV });
+      finalizar(q.sinal.seSim || q.etapa.seSim, { cvv: !!q.sinal.mostrarCVV });
     } else if (resposta === 'incerto') {
-      finalizar(TRIAGEM.seNaoTemCerteza, { incerto: true, cvv: !!q.sinal.mostrarCVV });
+      finalizar(q.etapa.seNaoTemCerteza || TRIAGEM.seNaoTemCerteza, { incerto: true, cvv: !!q.sinal.mostrarCVV });
     } else if (estado.indice + 1 >= PERGUNTAS.length) {
       finalizar(TRIAGEM.seNenhumSinal, {});
     } else {
@@ -190,12 +190,27 @@ const TELA_ONDE_IR = (function () {
         r.cvv ? caixaCVV() : null
       );
     } else {
-      const chave = r.tipo === 'upa' ? 'rupa' : 'rubs';
+      const chave = { upa: 'rupa', ubs: 'rubs', upa_odonto: 'rupa_odonto', ubs_bucal: 'rubs_bucal' }[r.tipo];
       const lista = el('div', { class: 'lista-unidades' }, [
         el('p', { class: 'carregando', text: t('unidades.carregando') })
       ]);
-      secao.append(
-        el('div', { class: 'resultado-icone', 'aria-hidden': 'true', text: r.tipo === 'upa' ? '🏥' : '🩺' }),
+      if (r.tipo === 'urgente') {
+        // Dúvida num sinal de PERIGO: ligar 192; se não conseguir, ir à UPA
+        secao.append(
+          el('div', { class: 'resultado-icone', 'aria-hidden': 'true', text: '⚠️' }),
+          el('h1', { text: t('triagem.rurgente_titulo') }),
+          el('p', { class: 'resultado-texto', text: t('triagem.rurgente_texto') }),
+          el('a', { class: 'botao botao-emergencia', href: 'tel:' + config.telefone }, [
+            icone('telefone', 32), el('span', { text: t('triagem.rurgente_botao') })
+          ]),
+          r.cvv ? caixaCVV() : null,
+          el('h2', { class: 'titulo-plano-b', text: t('triagem.rurgente_upa') }),
+          lista
+        );
+      } else {
+        secao.append(
+        el('div', { class: 'resultado-icone', 'aria-hidden': 'true',
+          text: { upa: '🏥', ubs: '🩺', upa_odonto: '🦷', ubs_bucal: '🦷' }[r.tipo] }),
         el('h1', { text: t('triagem.' + chave + '_titulo') }),
         el('p', { class: 'resultado-texto', text: t('triagem.' + chave + '_texto') }),
         r.incerto ? el('p', { class: 'caixa-info' }, [icone('info'), el('span', { text: t('triagem.incerto') })]) : null,
@@ -204,13 +219,14 @@ const TELA_ONDE_IR = (function () {
           ? el('p', { class: 'caixa-info' }, [icone('info'), el('span', { text: t('triagem.publico_sensivel') })])
           : null,
         el('p', { class: 'caixa-alerta' }, [icone('telefone'), el('span', { text: t('triagem.se_piorar') })]),
-        el('h2', { text: t('triagem.lista_' + r.tipo, { cidade: nomeCidade() }) }),
+        el('h2', { text: t('triagem.lista_' + config.tipoUnidade, { cidade: nomeCidade() }) }),
         el('p', { class: 'subtitulo', text: t('triagem.lista_dica') }),
         lista,
         config.botaoVerTodas
           ? el('a', { class: 'botao botao-secundario', href: '#/unidades?idioma=todos', text: t('unidades.ver_todas') })
           : null
-      );
+        );
+      }
 
       carregar = async function (aindaAqui) {
         let unidades;
@@ -225,11 +241,24 @@ const TELA_ONDE_IR = (function () {
         }
         if (!aindaAqui()) return;
         const meu = I18N.atual;
-        const doTipo = unidades.filter(function (u) { return u.tipo === config.tipoUnidade; });
+        let doTipo = unidades.filter(function (u) {
+          return u.tipo === config.tipoUnidade &&
+            (!config.servicoObrigatorio || TELAS_UNIDADES.temServico(u, [config.servicoObrigatorio]));
+        });
+        let ordenadas = TELAS_UNIDADES.ordenarParaUsuario(doTipo, meu, config.funcoes);
+        if (config.servicoPreferido) {
+          // primeiro as que têm o serviço (ex.: urgência odontológica); depois, as outras
+          const com = ordenadas.filter(function (u) { return TELAS_UNIDADES.temServico(u, [config.servicoPreferido]); });
+          ordenadas = com.concat(ordenadas.filter(function (u) { return !com.includes(u); }));
+        }
         lista.innerHTML = '';
         TELAS_UNIDADES.definirRetorno('#/onde-ir'); // "voltar" do detalhe traz de volta ao resultado
-        TELAS_UNIDADES.ordenarParaUsuario(doTipo, meu).forEach(function (u) {
-          const cartao = TELAS_UNIDADES.cartaoUnidade(u, meu);
+        ordenadas.forEach(function (u) {
+          const cartao = TELAS_UNIDADES.cartaoUnidade(u, meu, config.funcoes);
+          if (config.servicoPreferido && TELAS_UNIDADES.temServico(u, [config.servicoPreferido])) {
+            cartao.querySelector('.cartao-unidade-topo').append(
+              el('span', { class: 'selo-servico', text: t('servicos.' + config.servicoPreferido) }));
+          }
           cartao.addEventListener('click', function () { voltandoDeUnidade = true; });
           lista.append(cartao);
         });

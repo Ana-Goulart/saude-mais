@@ -14,9 +14,17 @@
    2. Botões em cada pergunta: "Sim", "Não" e "Não tenho certeza".
    3. "Sim" em QUALQUER sinal encerra a triagem com o resultado da etapa
       (perigo -> 192; urgência -> UPA). Por isso os sinais mais graves vêm antes.
-   4. "Não tenho certeza" em QUALQUER pergunta -> resultado "seNaoTemCerteza"
-      (UPA, a opção mais segura que ainda leva a uma avaliação presencial).
-   5. "Não" em todas as perguntas -> resultado "seNenhumSinal" (UBS).
+      Um sinal pode ter o próprio "seSim" (ex.: urgências de dente -> UPA com
+      urgência odontológica).
+   4. "Não tenho certeza" -> resultado "seNaoTemCerteza" DA ETAPA:
+      - sinais de PERIGO -> "urgente": botão grande para ligar 192
+        ("Na dúvida, ligue: um médico orienta pelo telefone") e, logo abaixo,
+        "Se não conseguir falar ao telefone, vá agora à UPA mais próxima"
+        com a lista das UPAs;
+      - sinais de URGÊNCIA -> UPA.
+   5. Depois das urgências, a etapa "comum" pergunta sobre dor de dente comum
+      (sem inchaço, febre ou pancada): "Sim" -> UBS com saúde bucal.
+   6. "Não" em todas as perguntas -> resultado "seNenhumSinal" (UBS).
 
    Privacidade: as respostas ficam só na memória da página enquanto ela está
    aberta. Nada é salvo (nem no navegador, nem no servidor), e o endereço
@@ -41,6 +49,7 @@ const TRIAGEM = Object.freeze({
       // Qualquer "Sim" -> ligar 192 (SAMU) imediatamente.
       id: 'perigo',
       seSim: '192',
+      seNaoTemCerteza: 'urgente',
       sinais: [
         { id: 'dor_peito',    icone: '💔' }, // dor forte ou aperto no peito
         { id: 'falta_ar',     icone: '🫁' }, // falta de ar forte / dificuldade para respirar
@@ -60,13 +69,28 @@ const TRIAGEM = Object.freeze({
       // Qualquer "Sim" -> procurar uma UPA.
       id: 'urgencia',
       seSim: 'upa',
+      seNaoTemCerteza: 'upa',
       sinais: [
         { id: 'febre',        icone: '🌡️' }, // febre alta que não baixa com remédio
         { id: 'dor_forte',    icone: '😣' }, // dor forte que não passa
         { id: 'desidratacao', icone: '🤢' }, // vômito ou diarreia sem conseguir beber líquidos
         { id: 'corte',        icone: '🩹' }, // corte que pode precisar de pontos
         { id: 'fratura',      icone: '🦴' }, // suspeita de osso quebrado
-        { id: 'asma',         icone: '💨' }  // crise de asma/chiado que não melhora com a bombinha
+        { id: 'asma',         icone: '💨' }, // crise de asma/chiado que não melhora com a bombinha
+        // Urgências odontológicas -> UPA com urgência odontológica
+        // (se não houver, a UPA mais próxima: a equipe avalia e encaminha)
+        { id: 'inchaco_rosto', icone: '🦷', seSim: 'upa_odonto' }, // inchaço no rosto ou na boca, com febre
+        { id: 'dente_trauma',  icone: '🦷', seSim: 'upa_odonto' }  // dente quebrado ou arrancado por pancada
+      ]
+    },
+    {
+      // ---------------- ETAPA 3: QUEIXAS COMUNS ----------------
+      // Só chega aqui quem respondeu "Não" a todos os sinais acima.
+      id: 'comum',
+      seSim: 'ubs_bucal',
+      seNaoTemCerteza: 'ubs',          // sem sinal de urgência: UBS (equipe avalia)
+      sinais: [
+        { id: 'dor_dente', icone: '🦷' } // dor de dente comum (sem inchaço, febre ou pancada)
       ]
     }
   ],
@@ -75,14 +99,19 @@ const TRIAGEM = Object.freeze({
   // (consultas, vacinas, receitas, pré-natal, exames, sintomas leves)
   seNenhumSinal: 'ubs',
 
-  // "Não tenho certeza" em qualquer pergunta -> opção mais segura
+  // Reserva: usado só se uma etapa não definir o próprio "seNaoTemCerteza"
   seNaoTemCerteza: 'upa',
 
   // Resultados possíveis
   resultados: {
-    '192': { telefone: '192' },                         // SAMU
-    upa:   { tipoUnidade: 'UPA', observacaoPublicoSensivel: true },
-    ubs:   { tipoUnidade: 'UBS', observacaoPublicoSensivel: true, botaoVerTodas: true }
+    '192':   { telefone: '192' },                          // SAMU
+    urgente: { telefone: '192', tipoUnidade: 'upa' },      // ligar 192; se não der, UPA
+    upa:     { tipoUnidade: 'upa', observacaoPublicoSensivel: true },
+    // UPA, com as que têm urgência odontológica primeiro
+    upa_odonto: { tipoUnidade: 'upa', servicoPreferido: 'urgencia_odontologica', observacaoPublicoSensivel: true },
+    // UBS com saúde bucal (dentista)
+    ubs_bucal:  { tipoUnidade: 'ubs', servicoObrigatorio: 'saude_bucal', funcoes: ['dentista', 'auxiliar_saude_bucal'], botaoVerTodas: true },
+    ubs:     { tipoUnidade: 'ubs', observacaoPublicoSensivel: true, botaoVerTodas: true }
   },
   // observacaoPublicoSensivel: mostra "Bebês, idosos e gestantes: em caso de
   // dúvida, procure atendimento mais cedo."

@@ -60,6 +60,9 @@ saude-mais/
 │       ├── unidades.js   Telas de lista e detalhe das unidades
 │       ├── triagem.js    CRITÉRIOS do "Onde devo ir?" (para revisão profissional)
 │       ├── onde-ir.js    Tela do "Onde devo ir?" (perguntas e resultados)
+│       ├── voz.js        Leitura em voz alta (speechSynthesis)
+│       ├── acessibilidade.js  A+, "Ouvir esta tela" e "Preciso de ajuda"
+│       ├── cartoes.js    Cartões de comunicação
 │       └── app.js        Navegação entre telas
 ├── i18n/                 Textos em cada idioma (pt, en, es, fr, ht) + idiomas.json
 ├── data/
@@ -83,28 +86,36 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 | `#/boas-vindas` | Escolha do idioma |
 | `#/cidade` | Escolha do estado e da cidade |
 | `#/inicio` | Início da cidade (atalhos) |
-| `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=ht&tipo=UPA`) |
+| `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=es&servico=odontologia`) |
 | `#/unidade/3` | Detalhe da unidade número 3 |
 | `#/onde-ir` | "Onde devo ir?" (perguntas e resultado na mesma tela) |
+| `#/cartoes` | Cartões de comunicação |
 | `#/noticias` | Em construção |
 
 ### "Onde devo ir?"
 
 A ferramenta **orienta para o tipo de serviço** (192, UPA ou UBS). Ela **nunca dá diagnóstico**.
 
-1. Uma pergunta por tela, com os botões **Sim**, **Não** e **Não tenho certeza**.
-2. **Sinais de perigo** (8 perguntas): qualquer "Sim" leva ao resultado **192**. Na pergunta sobre pensamentos de se machucar, o resultado também mostra o **CVV (188)**.
-3. **Sinais de urgência** (6 perguntas): qualquer "Sim" leva ao resultado **UPA**.
-4. "Não" em todas as perguntas leva ao resultado **UBS**.
-5. **"Não tenho certeza"** em qualquer pergunta leva ao resultado **UPA**, a opção mais segura.
+São 17 perguntas, uma por tela, com os botões **Sim**, **Não** e **Não tenho certeza**:
+
+| Etapa | Perguntas | "Sim" leva a | "Não tenho certeza" leva a |
+|---|---|---|---|
+| **Sinais de perigo** | 8 (dor no peito, falta de ar, desmaio, convulsão, AVC, sangramento, acidente, pensamentos de se machucar) | **192** (+ CVV 188 na última) | **Urgente** |
+| **Sinais de urgência** | 6 gerais + 2 de dente (inchaço no rosto/boca com febre; dente quebrado ou arrancado por pancada) | **UPA** (nos de dente: **UPA com urgência odontológica**) | **UPA** |
+| **Queixas comuns** | Dor de dente comum | **UBS com dentista** | **UBS** |
+
+"Não" em todas as perguntas leva ao resultado **UBS**.
 
 O que cada resultado mostra:
 
 | Resultado | Conteúdo |
 |---|---|
 | **192** | Botão grande para ligar 192 |
+| **Urgente** | Botão vermelho grande "Ligar 192" e a frase "Na dúvida, ligue: um médico orienta pelo telefone". Logo abaixo: "Se não conseguir falar ao telefone, vá agora à UPA mais próxima", com a lista das UPAs |
 | **UPA** | Lista das UPAs da cidade, com as que falam a língua da pessoa primeiro |
+| **UPA (dente)** | UPAs com urgência odontológica primeiro, depois as outras |
 | **UBS** | Lista das UBS, também ordenada pela língua, e o botão "Ver todas as unidades" |
+| **UBS (dente)** | Só as UBS com saúde bucal, com as que têm dentista que fala a língua da pessoa primeiro |
 
 Todos os resultados mostram o aviso "Este site orienta, mas não substitui um profissional de saúde." e o botão "Recomeçar". Os resultados UPA e UBS mostram também a observação para bebês, idosos e gestantes.
 
@@ -158,7 +169,7 @@ Especialidades, exames, serviços, tipos de unidade, turnos, funções e dias da
 | No banco | Seção no arquivo de idioma |
 |---|---|
 | `servicos.codigo` (ex.: `raio_x`) | `"servicos"` |
-| `unidades.tipo` (`UBS`, `UPA`, `HOSPITAL`) | `"tipos"` |
+| `unidades.tipo` (`ubs`, `upa`, `hospital`, `ceo`, `consultorio_rua`) | `"tipos"` |
 | `unidades.dias_funcionamento` (`seg_sex`…) | `"dias"` |
 | `profissionais.funcao` (ex.: `agente_saude`) | `"funcoes"` |
 | `profissionais.turno` (`manha`, `tarde`, `noite`, `integral`) | `"turnos"` |
@@ -166,6 +177,49 @@ Especialidades, exames, serviços, tipos de unidade, turnos, funções e dias da
 **Para criar um serviço novo**, cadastre o código no banco e acrescente a tradução nos 5 arquivos de idioma.
 
 ---
+
+### Unidades: tipos e filtros
+
+| Tipo (código) | O que é |
+|---|---|
+| `ubs` | Posto de saúde: consultas, vacinas, exames. 3 delas têm saúde bucal (dentista) |
+| `upa` | Pronto atendimento 24h. A UPA Norte tem urgência odontológica |
+| `hospital` | Casos graves e internação |
+| `ceo` | Centro de Especialidades Odontológicas: canal, gengiva, prótese, cirurgia oral, atendimento a pessoas com deficiência |
+| `consultorio_rua` | Consultório na Rua: equipe para a população em situação de rua, **sem endereço fixo** |
+
+Na lista há três filtros: **idioma**, **tipo** e **serviço**. Por enquanto, o serviço tem só a opção "Odontologia".
+
+Quando o filtro de serviço está ligado, o idioma vale **só para os profissionais desse serviço**. Exemplo: "Odontologia" + "Español" mostra as unidades com **dentista (ou auxiliar de saúde bucal) que fala espanhol**.
+
+### Cartões de comunicação (`#/cartoes`)
+
+Servem para quando ninguém na unidade fala a língua da pessoa: ela mostra a tela do celular ao profissional.
+
+- **Frases fixas:** estão nos arquivos `i18n/`, seção `cartoes.frases`. O site **não usa tradutor automático**.
+- **Como cada cartão aparece:** a frase em **português, em letras grandes**, para o profissional ler, e embaixo, menor, na língua da pessoa. Nas **respostas do profissional** é o contrário: a língua do paciente fica em destaque.
+- **"Mostrar para o profissional":** abre o cartão em tela cheia, com fundo claro. O botão do 192 continua visível.
+- **"Falar em português":** o celular lê a frase em voz alta (voz pt-BR). O botão só aparece se o navegador tiver esse recurso.
+- **Categorias:**
+  - Básico
+  - Como estou (inclui dor de dente, gengiva sangrando e dente quebrado)
+  - Onde dói: desenho do corpo em SVG, com 7 áreas para tocar
+  - Intensidade: escala de 0 a 10 com carinhas
+  - Informações importantes
+  - Meus direitos
+  - Respostas do profissional
+- **Sem internet:** funciona, porque todos os arquivos estão no cache do service worker.
+- **No detalhe da unidade:** o botão "Usar cartões de comunicação" aparece quando ninguém confirmou hoje que fala a língua da pessoa.
+
+### Acessibilidade (cabeçalho de todas as telas)
+
+- **A+:** aumenta letras e botões em 2 níveis. A escolha fica salva no navegador.
+- **Ouvir esta tela:** lê o texto da tela no idioma escolhido.
+  - Se o celular não tiver voz para o idioma (o crioulo haitiano quase nunca tem), o botão some e aparece um aviso discreto.
+- **Preciso de ajuda** (amarelo, diferente do botão vermelho do 192). Abre 3 opções:
+  1. **É uma emergência:** liga para o 192.
+  2. **Falar com a minha unidade de saúde:** mostra cada unidade com horário e "aberta/fechada agora" e, depois, o botão de ligar.
+  3. **Pedir ajuda a um familiar:** abre o WhatsApp (`https://wa.me/?text=…`) com uma mensagem pronta na língua da pessoa: "Preciso de ajuda com a minha saúde. Pode me ligar?"
 
 ## Testar no computador (só as telas)
 
@@ -189,8 +243,18 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 
 1. Responda **Sim** na primeira pergunta: deve aparecer o botão vermelho para ligar 192.
 2. Recomece e responda **Não** às 7 primeiras e **Sim** na 8ª (pensamentos de se machucar): devem aparecer o 192 e o CVV (188).
-3. Recomece e responda **Não tenho certeza** em qualquer pergunta: o resultado deve ser UPA.
-4. Recomece e responda **Não** em todas as 14 perguntas: o resultado deve ser UBS, com a lista das UBS.
+3. Recomece e responda **Não tenho certeza** na 1ª pergunta: o resultado deve ser **Urgente**, com o botão "Ligar 192" e as UPAs logo abaixo.
+4. Recomece, responda **Não** às 8 primeiras e **Não tenho certeza** na 9ª: o resultado deve ser **UPA**.
+5. Recomece e responda **Não** em todas até a última (dor de dente) e **Sim** nela: o resultado deve mostrar só as UBS com dentista.
+6. Recomece e responda **Não** em todas as 17 perguntas: o resultado deve ser UBS, com a lista das UBS.
+
+**O que testar nos cartões e na acessibilidade:**
+
+1. Na tela inicial, toque em **Cartões de comunicação**. Abra um cartão com **"Mostrar para o profissional"**: ele deve ocupar a tela, com letras bem grandes. O botão do 192 continua visível embaixo.
+2. Em **Onde dói**, toque no desenho do corpo. Em **Intensidade da dor**, toque num número.
+3. Toque em **A+** no cabeçalho: as letras aumentam (2 níveis). O terceiro toque volta ao normal.
+4. Toque em **Preciso de ajuda** e teste as 3 opções.
+5. Desligue a internet (F12 → Network → Offline) e abra os cartões de novo: eles continuam funcionando.
 
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
@@ -240,16 +304,16 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 ### Testar depois de publicar
 
 - Site: `https://seudominio.com/` → deve abrir a tela de idiomas.
-- API: `https://seudominio.com/api/unidades.php` → deve mostrar um texto em JSON com 8 unidades.
+- API: `https://seudominio.com/api/unidades.php` → deve mostrar um texto em JSON com 10 unidades.
 - Filtro por idioma: `https://seudominio.com/api/unidades.php?idioma=ht` → só unidades com alguém que fala crioulo haitiano.
-- Filtro por tipo: `.../api/unidades.php?tipo=UPA`
+- Filtro por tipo: `.../api/unidades.php?tipo=upa` (tipos: `ubs`, `upa`, `hospital`, `ceo`, `consultorio_rua`)
 - Segurança: `https://seudominio.com/sql/schema.sql` deve dar **erro 404** (bloqueado pelo `.htaccess`).
 
 Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => true` no `config.php` para ver o detalhe. **Depois volte para `false`.**
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v3'` → `'v4'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v4'` → `'v5'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -267,6 +331,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v3'` → `'v4'`, 
 - [x] **Etapa 1 — Base:** layout, 5 idiomas, telas de idioma, cidade e início, banco de dados, API de unidades e PWA.
 - [x] **Etapa 2 — Unidades de saúde:** lista com filtros por idioma e tipo, selo "Fala [idioma]", detalhe com "Quem fala sua língua", reserva `data/unidades.json`.
 - [x] **Etapa 3 — "Onde devo ir?" + disponibilidade diária:** triagem 192/UPA/UBS com critérios em `triagem.js`, CVV 188, disponibilidade "hoje" dos profissionais.
+- [x] **Etapa 4 — Cartões de comunicação + acessibilidade:** cartões em 7 categorias (corpo e escala de dor), A+, "Ouvir esta tela", "Preciso de ajuda", resultado "Urgente", odontologia (saúde bucal, CEO, urgência odontológica) e Consultório na Rua.
 - [ ] **Revisão dos critérios da triagem por profissional de saúde** (`assets/js/triagem.js`)
 - [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
 - [ ] Painel das unidades (login das equipes e cadastro de dados)

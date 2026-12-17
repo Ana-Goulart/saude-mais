@@ -5,8 +5,9 @@
  * Exemplos:
  *   api/unidades.php                 -> todas as unidades
  *   api/unidades.php?idioma=ht       -> só unidades com alguém que fala crioulo haitiano
- *   api/unidades.php?tipo=UPA        -> só UPAs
- *   api/unidades.php?idioma=es&tipo=UBS
+ *   api/unidades.php?tipo=upa        -> só UPAs
+ *   api/unidades.php?idioma=es&tipo=ubs
+ * Tipos: ubs, upa, hospital, ceo, consultorio_rua (maiúsculas também são aceitas)
  */
 declare(strict_types=1);
 
@@ -23,16 +24,17 @@ if ($idioma !== '' && !preg_match('/^[a-z]{2,3}$/', $idioma)) {
     responder_json(400, ['ok' => false, 'erro' => 'Parâmetro "idioma" inválido. Use um código como pt, en, es, fr ou ht.']);
 }
 
-$tipo = strtoupper(trim((string)($_GET['tipo'] ?? '')));
-if ($tipo !== '' && !in_array($tipo, ['UBS', 'UPA', 'HOSPITAL'], true)) {
-    responder_json(400, ['ok' => false, 'erro' => 'Parâmetro "tipo" inválido. Use UBS, UPA ou HOSPITAL.']);
+const TIPOS = ['ubs', 'upa', 'hospital', 'ceo', 'consultorio_rua'];
+$tipo = strtolower(trim((string)($_GET['tipo'] ?? '')));
+if ($tipo !== '' && !in_array($tipo, TIPOS, true)) {
+    responder_json(400, ['ok' => false, 'erro' => 'Parâmetro "tipo" inválido. Use: ' . implode(', ', TIPOS) . '.']);
 }
 
 try {
     $pdo = conectar();
 
     // ---------- 1) Unidades ----------
-    $sql = 'SELECT u.id, u.nome, u.tipo, u.endereco, u.bairro, u.cidade, u.uf, u.cep, u.telefone,
+    $sql = 'SELECT u.id, u.nome, u.tipo, u.endereco, u.sem_endereco_fixo, u.bairro, u.cidade, u.uf, u.cep, u.telefone,
                    u.dias_funcionamento, u.hora_abertura, u.hora_fechamento, u.funciona_24h,
                    u.latitude, u.longitude
               FROM unidades u
@@ -51,7 +53,7 @@ try {
                      WHERE p.unidade_id = u.id AND p.ativo = 1 AND pi.idioma = :idioma)';
         $params[':idioma'] = $idioma;
     }
-    $sql .= " ORDER BY FIELD(u.tipo, 'UBS', 'UPA', 'HOSPITAL'), u.nome";
+    $sql .= " ORDER BY FIELD(u.tipo, 'ubs', 'upa', 'hospital', 'ceo', 'consultorio_rua'), u.nome";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
@@ -72,6 +74,7 @@ try {
             'nome'     => $l['nome'],
             'tipo'     => $l['tipo'],
             'endereco' => $l['endereco'],
+            'sem_endereco_fixo' => (bool)$l['sem_endereco_fixo'],
             'bairro'   => $l['bairro'],
             'cidade'   => $l['cidade'],
             'uf'       => $l['uf'],

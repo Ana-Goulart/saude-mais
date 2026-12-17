@@ -33,15 +33,20 @@ CREATE TABLE idiomas (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- Unidades de saúde (UBS, UPA, hospital)
+-- Unidades de saúde
+-- tipo: ubs, upa, hospital,
+--       ceo (Centro de Especialidades Odontológicas),
+--       consultorio_rua (equipe que atende a população em situação de rua,
+--       sem endereço fixo)
 -- O horário é guardado em campos separados para que o site
 -- possa mostrá-lo traduzido em qualquer idioma.
 -- ---------------------------------------------------------
 CREATE TABLE unidades (
   id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome               VARCHAR(150) NOT NULL,
-  tipo               ENUM('UBS','UPA','HOSPITAL') NOT NULL,
-  endereco           VARCHAR(200) NOT NULL,
+  tipo               ENUM('ubs','upa','hospital','ceo','consultorio_rua') NOT NULL,
+  endereco           VARCHAR(200) NOT NULL,      -- sem endereço fixo: descreva a região
+  sem_endereco_fixo  TINYINT(1)   NOT NULL DEFAULT 0,
   bairro             VARCHAR(100) NOT NULL,
   cidade             VARCHAR(100) NOT NULL DEFAULT 'Cidade Exemplo',
   uf                 CHAR(2)      NOT NULL DEFAULT 'MG',
@@ -88,7 +93,8 @@ CREATE TABLE unidade_servico (
 -- ---------------------------------------------------------
 -- Profissionais (nomes SEMPRE fictícios nesta versão)
 -- funcao: medico, enfermeiro, tecnico_enfermagem, dentista,
---         psicologo, agente_saude, farmaceutico, recepcao, interprete
+--         psicologo, agente_saude, farmaceutico, recepcao, interprete,
+--         auxiliar_saude_bucal
 -- turno:  manha, tarde, noite, integral (manhã + tarde)
 -- ---------------------------------------------------------
 CREATE TABLE profissionais (

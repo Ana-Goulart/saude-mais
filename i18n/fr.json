@@ -4,7 +4,12 @@
     "slogan": "Le guide santé de votre ville, dans toutes les langues."
   },
   "acess": {
-    "pular": "Aller au contenu"
+    "pular": "Aller au contenu",
+    "ferramentas": "Accessibilité",
+    "tamanho": "Agrandir le texte (actuellement : niveau {n} sur {max})",
+    "ouvir": "Écouter cet écran",
+    "parar": "Arrêter la lecture",
+    "sem_voz": "La lecture à voix haute n'est pas disponible en {idioma} sur cet appareil."
   },
   "header": {
     "idioma": "Langue",
@@ -21,7 +26,8 @@
   "comum": {
     "voltar": "Retour",
     "continuar": "Continuer",
-    "em_breve": "Bientôt"
+    "em_breve": "Bientôt",
+    "fechar": "Fermer"
   },
   "boas_vindas": {
     "escolha": "Choisissez votre langue"
@@ -76,7 +82,10 @@
     "tentar": "Réessayer",
     "selo_confirmado": "confirmé aujourd'hui",
     "selo_nao_confirmado": "non confirmé aujourd'hui",
-    "selo_ausente": "absent aujourd'hui"
+    "selo_ausente": "absent aujourd'hui",
+    "filtro_servico": "Service",
+    "todos_servicos": "Tous les services",
+    "servico_odontologia": "Soins dentaires (dentiste)"
   },
   "unidade": {
     "endereco": "Adresse",
@@ -96,12 +105,16 @@
     "ausente_hoje": "Absent(e) aujourd'hui",
     "nao_confirmado": "Disponibilité non confirmée aujourd'hui",
     "atualizado": "mis à jour le {data} à {hora}",
-    "sem_atualizacao": "aucune mise à jour enregistrée"
+    "sem_atualizacao": "aucune mise à jour enregistrée",
+    "na_rua": "Dans la rue — {bairro}",
+    "sem_endereco_fixo": "Pas d'adresse fixe : l'équipe intervient dans les rues du quartier {bairro}."
   },
   "tipos": {
-    "UBS": "UBS (centre de santé)",
-    "UPA": "UPA (urgences 24 h/24)",
-    "HOSPITAL": "Hôpital"
+    "ubs": "UBS (centre de santé)",
+    "upa": "UPA (urgences 24 h/24)",
+    "hospital": "Hôpital",
+    "ceo": "CEO (centre dentaire spécialisé)",
+    "consultorio_rua": "Consultation de rue"
   },
   "dias": {
     "seg_sex": "Du lundi au vendredi",
@@ -127,13 +140,13 @@
     "agente_saude": "Agent(e) de santé communautaire",
     "farmaceutico": "Pharmacien(ne)",
     "recepcao": "Accueil",
-    "interprete": "Interprète"
+    "interprete": "Interprète",
+    "auxiliar_saude_bucal": "Assistant(e) dentaire"
   },
   "servicos": {
     "clinica_geral": "Médecine générale",
     "pediatria": "Pédiatrie (enfants)",
     "ginecologia": "Gynécologie et obstétrique",
-    "odontologia": "Soins dentaires (dentiste)",
     "saude_mental": "Santé mentale (psychologie)",
     "cardiologia": "Cardiologie (cœur)",
     "ortopedia": "Orthopédie (os)",
@@ -149,7 +162,14 @@
     "raio_x": "Radiographie",
     "eletrocardiograma": "Électrocardiogramme (ECG)",
     "ultrassom": "Échographie",
-    "tomografia": "Scanner (tomodensitométrie)"
+    "tomografia": "Scanner (tomodensitométrie)",
+    "saude_bucal": "Santé bucco-dentaire (dentiste)",
+    "urgencia_odontologica": "Urgences dentaires",
+    "endodontia": "Endodontie (traitement de canal)",
+    "periodontia": "Parodontologie (gencives)",
+    "protese_dentaria": "Prothèse dentaire",
+    "cirurgia_oral": "Chirurgie buccale",
+    "odonto_pcd": "Soins dentaires pour les personnes handicapées"
   },
   "idiomas": {
     "pt": "Portugais",
@@ -204,7 +224,97 @@
       "desidratacao": "Vomissements ou diarrhée, sans pouvoir boire ?",
       "corte": "Une coupure qui pourrait nécessiter des points de suture ?",
       "fratura": "Os peut-être cassé ?",
-      "asma": "Crise d'asthme ou sifflement qui ne s'améliore pas avec l'inhalateur ?"
+      "asma": "Crise d'asthme ou sifflement qui ne s'améliore pas avec l'inhalateur ?",
+      "inchaco_rosto": "Gonflement du visage ou de la bouche, avec fièvre ?",
+      "dente_trauma": "Dent cassée ou arrachée par un choc ?",
+      "dor_dente": "Mal de dents (sans gonflement, fièvre ni choc) ?"
+    },
+    "etapa_comum": "Autres problèmes",
+    "rurgente_titulo": "Urgent : appelez le 192",
+    "rurgente_texto": "En cas de doute, appelez : un médecin vous conseille par téléphone.",
+    "rurgente_botao": "Appeler le 192",
+    "rurgente_upa": "Si vous ne pouvez pas parler au téléphone, allez maintenant à l'UPA la plus proche :",
+    "rupa_odonto_titulo": "Allez dans une UPA avec urgences dentaires",
+    "rupa_odonto_texto": "Certaines UPA ont un dentiste de garde. Si la plus proche n'en a pas, allez-y quand même : l'équipe vous examine et vous oriente.",
+    "rubs_bucal_titulo": "Allez dans une UBS avec un dentiste",
+    "rubs_bucal_texto": "Un mal de dents sans gonflement, fièvre ni choc peut être pris en charge dans une UBS avec soins dentaires. Si le visage gonfle ou si la fièvre apparaît, allez à l'UPA."
+  },
+  "ajuda": {
+    "botao": "J'ai besoin d'aide",
+    "titulo": "J'ai besoin d'aide",
+    "emergencia": "C'est une urgence",
+    "emergencia_desc": "Appeler le 192 (SAMU)",
+    "unidade": "Parler à mon centre de santé",
+    "unidade_desc": "Voir les horaires et appeler",
+    "familiar": "Demander de l'aide à un proche",
+    "familiar_desc": "Envoyer un message WhatsApp",
+    "mensagem_whatsapp": "J'ai besoin d'aide pour ma santé. Peux-tu m'appeler ?",
+    "escolha_unidade": "Choisissez le centre",
+    "escolha_unidade_desc": "Vérifiez les horaires avant d'appeler.",
+    "aberta_agora": "Ouvert maintenant",
+    "fechada_agora": "Fermé maintenant : personne ne répondra peut-être."
+  },
+  "cartoes": {
+    "titulo": "Cartes de communication",
+    "desc": "Phrases prêtes à montrer pendant la consultation",
+    "intro": "Montrez l'écran au professionnel de santé. Chaque phrase apparaît en portugais, en grandes lettres, et dans votre langue. Fonctionne sans internet.",
+    "mostrar": "Montrer au professionnel",
+    "mostrar_paciente": "Montrer au patient",
+    "falar_pt": "Dire en portugais",
+    "falar_idioma": "Écouter en {idioma}",
+    "sugestao": "Personne ici n'a confirmé aujourd'hui parler votre langue. Les cartes vous aident à communiquer.",
+    "usar": "Utiliser les cartes de communication",
+    "profissional_desc": "Pour le professionnel de santé : touchez une phrase pour la montrer au patient dans sa langue.",
+    "onde_doi_desc": "Touchez la partie du corps qui fait mal.",
+    "intensidade_desc": "Touchez le chiffre qui montre votre douleur.",
+    "sem_dor": "0 = pas de douleur",
+    "pior_dor": "10 = la pire douleur",
+    "categorias": {
+      "basico": "L'essentiel",
+      "como_estou": "Comment je me sens",
+      "onde_doi": "Où j'ai mal",
+      "intensidade": "Intensité de la douleur",
+      "info": "Informations importantes",
+      "direitos": "Mes droits",
+      "profissional": "Réponses du professionnel"
+    },
+    "partes": {
+      "cabeca": "tête",
+      "garganta": "gorge",
+      "peito": "poitrine",
+      "barriga": "ventre",
+      "costas": "dos",
+      "bracos": "bras",
+      "pernas": "jambes"
+    },
+    "frases": {
+      "preciso_atendimento": "J'ai besoin de soins.",
+      "nao_falo_pt": "Je ne parle pas portugais.",
+      "eu_falo": "Je parle {idioma}.",
+      "pode_escrever": "Pouvez-vous l'écrire, s'il vous plaît ?",
+      "alguem_fala": "Y a-t-il quelqu'un ici qui parle {idioma} ?",
+      "dor": "J'ai mal.",
+      "febre": "J'ai de la fièvre.",
+      "falta_ar": "J'ai du mal à respirer.",
+      "vomito": "Je vomis.",
+      "tonto": "J'ai des vertiges.",
+      "gravida": "Je suis enceinte.",
+      "dor_dente": "J'ai mal aux dents.",
+      "gengiva": "Mes gencives saignent.",
+      "dente_quebrado": "Je me suis cassé une dent.",
+      "doi_aqui": "J'ai mal ici : {parte}.",
+      "dor_nivel": "Ma douleur est de {n} sur 10.",
+      "alergia": "Je suis allergique à un médicament.",
+      "diabetes": "J'ai du diabète.",
+      "pressao": "J'ai de l'hypertension.",
+      "remedio_diario": "Je prends un médicament tous les jours.",
+      "filho": "C'est pour mon fils / ma fille.",
+      "direito_sus": "J'ai droit aux soins du SUS (système de santé public), même sans papiers ni adresse.",
+      "aguarde": "Veuillez patienter, on va vous appeler.",
+      "exame": "Vous devez faire un examen.",
+      "va_upa": "Allez à l'UPA (urgences).",
+      "volte_amanha": "Revenez demain.",
+      "tome_remedio": "Prenez ce médicament selon l'ordonnance."
     }
   }
 }

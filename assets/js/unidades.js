@@ -7,7 +7,22 @@ const TELAS_UNIDADES = (function () {
   'use strict';
 
   const t = I18N.t;
-  const TIPOS = ['UBS', 'UPA', 'HOSPITAL'];
+  const TIPOS = ['ubs', 'upa', 'hospital', 'ceo', 'consultorio_rua'];
+
+  // Filtro "Serviço": cada opção diz quais serviços contam e quais
+  // profissionais contam para o filtro de idioma ("dentista que fala espanhol").
+  const FILTROS_SERVICO = {
+    odontologia: {
+      servicos: ['saude_bucal', 'urgencia_odontologica', 'endodontia', 'periodontia',
+                 'protese_dentaria', 'cirurgia_oral', 'odonto_pcd'],
+      funcoes: ['dentista', 'auxiliar_saude_bucal']
+    }
+  };
+  function temServico(u, codigos) {
+    return ['especialidades', 'servicos', 'exames'].some(function (g) {
+      return u[g].some(function (s) { return codigos.includes(s.codigo); });
+    });
+  }
   let ultimaLista = null; // endereço da lista com os filtros usados (para o botão "voltar")
 
   // ---------- Pequenos ajudantes ----------
@@ -101,9 +116,10 @@ const TELAS_UNIDADES = (function () {
   // Situação de um idioma na unidade:
   //   'confirmado' (alguém que fala está presente hoje), 'ausente' (todos confirmaram ausência),
   //   'nao_confirmado' (sem confirmação hoje) ou null (ninguém fala esse idioma)
-  function situacaoIdioma(u, cod) {
+  // "funcoes" (opcional): considera só profissionais dessas funções (ex.: dentistas)
+  function situacaoIdioma(u, cod, funcoes) {
     const sit = u.profissionais
-      .filter(function (p) { return p.idiomas.includes(cod); })
+      .filter(function (p) { return p.idiomas.includes(cod) && (!funcoes || funcoes.includes(p.funcao)); })
       .map(situacaoProfissional);
     if (!sit.length) return null;
     if (sit.includes('presente')) return 'confirmado';
@@ -138,10 +154,10 @@ const TELAS_UNIDADES = (function () {
 
   // Ordem: confirmado hoje > fala mas não confirmado > fala mas ausente > não fala
   const PESO_SITUACAO = { confirmado: 0, nao_confirmado: 1, ausente: 2 };
-  function ordenarParaUsuario(unidades, meu) {
+  function ordenarParaUsuario(unidades, meu, funcoes) {
     return unidades
       .map(function (u, i) {
-        const sit = situacaoIdioma(u, meu);
+        const sit = situacaoIdioma(u, meu, funcoes);
         return { u: u, i: i, peso: sit ? PESO_SITUACAO[sit] : 3 };
       })
       .sort(function (a, b) { return a.peso - b.peso || a.i - b.i; })
@@ -163,8 +179,25 @@ const TELAS_UNIDADES = (function () {
   // ==================================================================
   // Tela 5 — Lista de unidades
   // ==================================================================
-  function cartaoUnidade(u, meu) {
-    const situacao = situacaoIdioma(u, meu);
+  // Linha de "onde fica": endereço/bairro, ou "atende nas ruas" (sem endereço fixo)
+  function textoLocal(u) {
+    return u.sem_endereco_fixo ? t('unidade.na_rua', { bairro: u.bairro }) : u.bairro;
+  }
+
+  // Unidade aberta agora? (pelo horário de funcionamento)
+  const DIAS_SEMANA = { seg_sex: [1, 2, 3, 4, 5], seg_sab: [1, 2, 3, 4, 5, 6], todos: [0, 1, 2, 3, 4, 5, 6] };
+  function estaAberta(u, agora) {
+    agora = agora || new Date();
+    const h = u.horario;
+    if (h['24h']) return true;
+    if (!(DIAS_SEMANA[h.dias] || []).includes(agora.getDay()) || !h.abre || !h.fecha) return false;
+    const hhmm = dois(agora.getHours()) + ':' + dois(agora.getMinutes());
+    return hhmm >= h.abre && hhmm < h.fecha;
+  }
+
+  // "funcoes" (opcional): selo considera só esses profissionais (ex.: filtro Odontologia)
+  function cartaoUnidade(u, meu, funcoes) {
+    const situacao = situacaoIdioma(u, meu, funcoes);
     const a = el('a', {
       class: 'cartao-unidade' + (situacao ? ' fala fala-' + situacao : ''),
       href: '#/unidade/' + u.id
@@ -173,7 +206,7 @@ const TELAS_UNIDADES = (function () {
     const topo = el('span', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]);
     a.append(topo);
     a.append(el('h2', { class: 'unidade-nome', text: u.nome }));
-    a.append(el('span', { class: 'unidade-linha' }, [icone('local'), el('span', { text: u.bairro })]));
+    a.append(el('span', { class: 'unidade-linha' }, [icone('local'), el('span', { text: textoLocal(u) })]));
     a.append(el('span', { class: 'unidade-linha' }, [icone('relogio'), el('span', { text: textoHorario(u) })]));
 
     // Idiomas da equipe: siglas na tela, nomes completos para leitores de tela
@@ -201,6 +234,7 @@ const TELAS_UNIDADES = (function () {
     const contagem = main.querySelector('#contagem');
     const selIdioma = main.querySelector('#filtro-idioma');
     const selTipo = main.querySelector('#filtro-tipo');
+    const selServico = main.querySelector('#filtro-servico');
     const limpar = main.querySelector('#limpar-filtros');
     caixa.append(el('p', { class: 'carregando', text: t('unidades.carregando') }));
 
@@ -226,31 +260,48 @@ const TELAS_UNIDADES = (function () {
     });
     selTipo.append(el('option', { value: 'todos', text: t('unidades.todos_tipos') }));
     TIPOS.forEach(function (tp) { selTipo.append(el('option', { value: tp, text: t('tipos.' + tp) })); });
+    selServico.append(el('option', { value: 'todos', text: t('unidades.todos_servicos') }));
+    Object.keys(FILTROS_SERVICO).forEach(function (sv) {
+      selServico.append(el('option', { value: sv, text: t('unidades.servico_' + sv) }));
+    });
 
     // Filtros vindos do endereço (padrão: idioma atual do site, todos os tipos)
     const pIdioma = rota.params.get('idioma');
-    const pTipo = (rota.params.get('tipo') || '').toUpperCase();
+    const pTipo = (rota.params.get('tipo') || '').toLowerCase();
+    const pServico = rota.params.get('servico');
     selIdioma.value = pIdioma === 'todos' || codigosIdioma().includes(pIdioma) ? pIdioma : meu;
     selTipo.value = TIPOS.includes(pTipo) ? pTipo : 'todos';
+    selServico.value = FILTROS_SERVICO[pServico] ? pServico : 'todos';
 
     function desenhar() {
       const fi = selIdioma.value;
       const ft = selTipo.value;
+      const fs = selServico.value;
+      const filtroServico = FILTROS_SERVICO[fs] || null;
+      const funcoes = filtroServico ? filtroServico.funcoes : null;
 
       // Guarda os filtros no endereço (sem recarregar a tela), para o "voltar" funcionar
       const q = new URLSearchParams();
       if (fi !== meu) q.set('idioma', fi);
       if (ft !== 'todos') q.set('tipo', ft);
+      if (fs !== 'todos') q.set('servico', fs);
       const consulta = q.toString();
       ultimaLista = '#/unidades' + (consulta ? '?' + consulta : '');
       if (location.hash !== ultimaLista) history.replaceState(null, '', ultimaLista);
 
-      limpar.disabled = fi === 'todos' && ft === 'todos';
+      limpar.disabled = fi === 'todos' && ft === 'todos' && fs === 'todos';
 
       // Filtra e ordena: quem fala o idioma do usuário (confirmado hoje) vem primeiro
+      // Com filtro de serviço, o idioma vale para os profissionais DESSE serviço
+      // (ex.: Odontologia + Español = unidade com dentista que fala espanhol).
       const filtradas = ordenarParaUsuario(unidades.filter(function (u) {
-        return (fi === 'todos' || u.idiomas.includes(fi)) && (ft === 'todos' || u.tipo === ft);
-      }), meu);
+        if (ft !== 'todos' && u.tipo !== ft) return false;
+        if (filtroServico && !temServico(u, filtroServico.servicos)) return false;
+        if (fi === 'todos') return true;
+        return u.profissionais.some(function (p) {
+          return p.idiomas.includes(fi) && (!funcoes || funcoes.includes(p.funcao));
+        });
+      }), meu, funcoes);
 
       caixa.innerHTML = '';
       contagem.textContent = filtradas.length === 1
@@ -267,18 +318,20 @@ const TELAS_UNIDADES = (function () {
         ]));
         return;
       }
-      filtradas.forEach(function (u) { caixa.append(cartaoUnidade(u, meu)); });
+      filtradas.forEach(function (u) { caixa.append(cartaoUnidade(u, meu, funcoes)); });
     }
 
     function limparFiltros() {
       selIdioma.value = 'todos';
       selTipo.value = 'todos';
+      selServico.value = 'todos';
       desenhar();
       selIdioma.focus();
     }
 
     selIdioma.addEventListener('change', desenhar);
     selTipo.addEventListener('change', desenhar);
+    selServico.addEventListener('change', desenhar);
     limpar.addEventListener('click', limparFiltros);
     desenhar();
   }
@@ -391,8 +444,18 @@ const TELAS_UNIDADES = (function () {
       el('h1', { text: u.nome })
     ]));
 
+    // Ninguém fala a língua da pessoa (ou não está confirmado hoje): oferecer os cartões
+    if (meu !== 'pt' && situacao !== 'confirmado') {
+      caixa.append(el('div', { class: 'caixa-cartoes' }, [
+        el('p', { text: t('cartoes.sugestao') }),
+        el('a', { class: 'botao', href: '#/cartoes' }, [el('span', { 'aria-hidden': 'true', text: '💬' }), el('span', { text: t('cartoes.usar') })])
+      ]));
+    }
+
     // Endereço, telefone e horário
-    const endereco = u.endereco + ' — ' + u.bairro;
+    const endereco = u.sem_endereco_fixo
+      ? t('unidade.sem_endereco_fixo', { bairro: u.bairro })
+      : u.endereco + ' — ' + u.bairro;
     const cidade = u.cidade + ' – ' + u.uf + (u.cep ? ' · CEP ' + u.cep : '');
     const info = el('dl', { class: 'info-unidade' }, [
       el('div', {}, [
@@ -426,6 +489,11 @@ const TELAS_UNIDADES = (function () {
     // usados pela tela "Onde devo ir?"
     cartaoUnidade: cartaoUnidade,
     ordenarParaUsuario: ordenarParaUsuario,
+    temServico: temServico,
+    estaAberta: estaAberta,
+    textoHorario: textoHorario,
+    textoLocal: textoLocal,
+    FILTROS_SERVICO: FILTROS_SERVICO,
     definirRetorno: function (hash) { ultimaLista = hash; }
   };
 })();

@@ -36,7 +36,8 @@
     'onde-ir': TELA_ONDE_IR.mostrar,        // triagem (critérios em triagem.js)
     'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=UPA
     'unidade': TELAS_UNIDADES.detalhe,      // #/unidade/3
-    'noticias': function () { telaConstrucao('inicio.noticias', false); }
+    'noticias': function () { telaConstrucao('inicio.noticias', false); },
+    'cartoes': TELA_CARTOES.mostrar         // cartões de comunicação (funcionam sem cidade)
   };
   const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'unidade', 'noticias'];
 
@@ -82,6 +83,7 @@
     const minhaTela = ++numeroTela;
     function ativo() { return minhaTela === numeroTela; }
 
+    ACESSIBILIDADE.aoTrocarTela(); // para a leitura em voz alta e fecha janelas abertas
     main.innerHTML = '';
     main.setAttribute('aria-busy', 'true');
     const tela = rotas.hasOwnProperty(nome) ? rotas[nome] : tela404;
@@ -238,6 +240,7 @@
     I18N.aplicar(document.querySelector('.samu'));
     document.getElementById('pular').textContent = I18N.t('acess.pular');
     document.getElementById('seletor-idioma').value = I18N.atual;
+    ACESSIBILIDADE.atualizar(); // botões A+, Ouvir (há voz neste idioma?) e Ajuda
   }
 
   // ---------- Início ----------
@@ -252,6 +255,7 @@
       return;
     }
     montarSeletorIdioma();
+    ACESSIBILIDADE.iniciar();
     atualizarMoldura();
 
     document.getElementById('pular').addEventListener('click', function () { main.focus(); });

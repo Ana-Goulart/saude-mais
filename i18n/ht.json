@@ -4,7 +4,12 @@
     "slogan": "Gid sante vil ou a, nan nenpòt lang."
   },
   "acess": {
-    "pular": "Ale nan kontni an"
+    "pular": "Ale nan kontni an",
+    "ferramentas": "Aksè",
+    "tamanho": "Grosi lèt yo (kounye a: nivo {n} sou {max})",
+    "ouvir": "Koute ekran sa a",
+    "parar": "Sispann li",
+    "sem_voz": "Lekti awotvwa pa disponib an {idioma} sou aparèy sa a."
   },
   "header": {
     "idioma": "Lang",
@@ -21,7 +26,8 @@
   "comum": {
     "voltar": "Retounen",
     "continuar": "Kontinye",
-    "em_breve": "Talè konsa"
+    "em_breve": "Talè konsa",
+    "fechar": "Fèmen"
   },
   "boas_vindas": {
     "escolha": "Chwazi lang ou"
@@ -76,7 +82,10 @@
     "tentar": "Eseye ankò",
     "selo_confirmado": "konfime jodi a",
     "selo_nao_confirmado": "poko konfime jodi a",
-    "selo_ausente": "pa disponib jodi a"
+    "selo_ausente": "pa disponib jodi a",
+    "filtro_servico": "Sèvis",
+    "todos_servicos": "Tout sèvis",
+    "servico_odontologia": "Swen dan (dantis)"
   },
   "unidade": {
     "endereco": "Adrès",
@@ -96,12 +105,16 @@
     "ausente_hoje": "Li pa la jodi a",
     "nao_confirmado": "Disponiblite poko konfime jodi a",
     "atualizado": "mete ajou {data} a {hora}",
-    "sem_atualizacao": "pa gen mizajou anrejistre"
+    "sem_atualizacao": "pa gen mizajou anrejistre",
+    "na_rua": "Travay nan lari — {bairro}",
+    "sem_endereco_fixo": "Pa gen adrès fiks: ekip la travay nan lari yo nan zòn {bairro}."
   },
   "tipos": {
-    "UBS": "UBS (sant sante)",
-    "UPA": "UPA (ijans 24 sou 24)",
-    "HOSPITAL": "Lopital"
+    "ubs": "UBS (sant sante)",
+    "upa": "UPA (ijans 24 sou 24)",
+    "hospital": "Lopital",
+    "ceo": "CEO (sant espesyalite dan)",
+    "consultorio_rua": "Klinik nan lari"
   },
   "dias": {
     "seg_sex": "Lendi rive vandredi",
@@ -127,13 +140,13 @@
     "agente_saude": "Ajan sante kominotè",
     "farmaceutico": "Famasyen",
     "recepcao": "Resepsyon",
-    "interprete": "Entèprèt"
+    "interprete": "Entèprèt",
+    "auxiliar_saude_bucal": "Asistan dantis"
   },
   "servicos": {
     "clinica_geral": "Medsin jeneral",
     "pediatria": "Pedyatri (timoun)",
     "ginecologia": "Jinekoloji ak obstetrik",
-    "odontologia": "Swen dan (dantis)",
     "saude_mental": "Sante mantal (sikoloji)",
     "cardiologia": "Kadyoloji (kè)",
     "ortopedia": "Òtopedi (zo)",
@@ -149,7 +162,14 @@
     "raio_x": "Radyografi",
     "eletrocardiograma": "Elektwokadyogram (ECG)",
     "ultrassom": "Ekografi",
-    "tomografia": "Tomografi (eskanè)"
+    "tomografia": "Tomografi (eskanè)",
+    "saude_bucal": "Sante bouch ak dan (dantis)",
+    "urgencia_odontologica": "Ijans dan",
+    "endodontia": "Andodonti (tretman kanal dan)",
+    "periodontia": "Peryodonti (jansiv)",
+    "protese_dentaria": "Pwotèz dan",
+    "cirurgia_oral": "Chiriji bouch",
+    "odonto_pcd": "Swen dan pou moun ki gen andikap"
   },
   "idiomas": {
     "pt": "Pòtigè",
@@ -204,7 +224,97 @@
       "desidratacao": "Vomisman oswa dyare, epi ou pa ka bwè anyen?",
       "corte": "Yon koupi ki ka bezwen pwen?",
       "fratura": "Ou panse yon zo kase?",
-      "asma": "Kriz opresyon oswa souf k ap sifle ki pa amelyore ak ponp lan?"
+      "asma": "Kriz opresyon oswa souf k ap sifle ki pa amelyore ak ponp lan?",
+      "inchaco_rosto": "Figi oswa bouch anfle, ak lafyèv?",
+      "dente_trauma": "Yon dan ki kase oswa ki rache akoz yon kou?",
+      "dor_dente": "Maldan (san anflamasyon, lafyèv oswa kou)?"
+    },
+    "etapa_comum": "Lòt pwoblèm",
+    "rurgente_titulo": "Ijan: rele 192",
+    "rurgente_texto": "Si ou gen dout, rele: yon doktè ap gide w nan telefòn.",
+    "rurgente_botao": "Rele 192",
+    "rurgente_upa": "Si ou pa ka pale nan telefòn, ale kounye a nan UPA ki pi pre a:",
+    "rupa_odonto_titulo": "Ale nan yon UPA ki gen ijans dan",
+    "rupa_odonto_texto": "Gen kèk UPA ki gen dantis de gad. Si sa ki pi pre a pa genyen, ale kanmenm: ekip la ap egzamine w epi voye w kote ki bon.",
+    "rubs_bucal_titulo": "Ale nan yon UBS ki gen dantis",
+    "rubs_bucal_texto": "Maldan san anflamasyon, san lafyèv epi san kou ka trete nan yon UBS ki gen sante bouch. Si figi w anfle oswa ou gen lafyèv, ale nan UPA."
+  },
+  "ajuda": {
+    "botao": "Mwen bezwen èd",
+    "titulo": "Mwen bezwen èd",
+    "emergencia": "Se yon ijans",
+    "emergencia_desc": "Rele 192 (SAMU)",
+    "unidade": "Pale ak sant sante mwen",
+    "unidade_desc": "Gade lè li louvri epi rele",
+    "familiar": "Mande yon fanmi èd",
+    "familiar_desc": "Voye yon mesaj sou WhatsApp",
+    "mensagem_whatsapp": "Mwen bezwen èd pou sante mwen. Èske ou ka rele m?",
+    "escolha_unidade": "Chwazi sant lan",
+    "escolha_unidade_desc": "Tcheke lè li louvri anvan ou rele.",
+    "aberta_agora": "Louvri kounye a",
+    "fechada_agora": "Fèmen kounye a: petèt pèsonn p ap reponn."
+  },
+  "cartoes": {
+    "titulo": "Kat kominikasyon",
+    "desc": "Fraz tou pare pou montre lè w al pran swen",
+    "intro": "Montre pwofesyonèl sante a ekran an. Chak fraz parèt an pòtigè, ak gwo lèt, epi nan lang ou. Li mache san entènèt.",
+    "mostrar": "Montre pwofesyonèl la",
+    "mostrar_paciente": "Montre pasyan an",
+    "falar_pt": "Di l an pòtigè",
+    "falar_idioma": "Koute an {idioma}",
+    "sugestao": "Pèsonn isit la poko konfime jodi a li pale lang ou. Kat yo ka ede w kominike.",
+    "usar": "Sèvi ak kat kominikasyon yo",
+    "profissional_desc": "Pou pwofesyonèl sante a: touche yon fraz pou montre pasyan an nan lang li.",
+    "onde_doi_desc": "Touche pati nan kò a ki fè mal la.",
+    "intensidade_desc": "Touche nimewo ki montre doulè ou.",
+    "sem_dor": "0 = pa gen doulè",
+    "pior_dor": "10 = pi gwo doulè",
+    "categorias": {
+      "basico": "Baz",
+      "como_estou": "Kijan m santi m",
+      "onde_doi": "Ki kote ki fè mal",
+      "intensidade": "Fòs doulè a",
+      "info": "Enfòmasyon enpòtan",
+      "direitos": "Dwa mwen",
+      "profissional": "Repons pwofesyonèl la"
+    },
+    "partes": {
+      "cabeca": "tèt",
+      "garganta": "gòj",
+      "peito": "pwatrin",
+      "barriga": "vant",
+      "costas": "do",
+      "bracos": "bra",
+      "pernas": "janm"
+    },
+    "frases": {
+      "preciso_atendimento": "Mwen bezwen swen.",
+      "nao_falo_pt": "Mwen pa pale pòtigè.",
+      "eu_falo": "Mwen pale {idioma}.",
+      "pode_escrever": "Èske ou ka ekri l, souple?",
+      "alguem_fala": "Èske gen yon moun isit la ki pale {idioma}?",
+      "dor": "Mwen gen doulè.",
+      "febre": "Mwen gen lafyèv.",
+      "falta_ar": "Mwen kout souf.",
+      "vomito": "Mwen ap vomi.",
+      "tonto": "Tèt mwen ap vire.",
+      "gravida": "Mwen ansent.",
+      "dor_dente": "Mwen gen maldan.",
+      "gengiva": "Jansiv mwen ap senyen.",
+      "dente_quebrado": "Mwen kase yon dan.",
+      "doi_aqui": "Li fè m mal isit la: {parte}.",
+      "dor_nivel": "Doulè mwen se {n} sou 10.",
+      "alergia": "Mwen fè alèji ak yon medikaman.",
+      "diabetes": "Mwen gen dyabèt.",
+      "pressao": "Mwen fè tansyon.",
+      "remedio_diario": "Mwen pran medikaman chak jou.",
+      "filho": "Se pou pitit gason m / pitit fi m.",
+      "direito_sus": "Mwen gen dwa resevwa swen nan SUS (sistèm sante piblik la), menm si m pa gen dokiman ni adrès.",
+      "aguarde": "Tanpri tann, y ap rele w.",
+      "exame": "Ou bezwen fè yon egzamen.",
+      "va_upa": "Ale nan UPA a (ijans).",
+      "volte_amanha": "Tounen demen.",
+      "tome_remedio": "Pran medikaman sa a jan preskripsyon an di."
     }
   }
 }

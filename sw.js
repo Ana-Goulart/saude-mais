@@ -11,7 +11,7 @@
    - API (pasta /api/): nunca vai para o cache, sempre dados atuais.
      Sem internet, o site usa a cópia salva de data/unidades.json.
    ========================================================= */
-const CACHE_VERSION = 'v3'; // v3: "Onde devo ir?" + disponibilidade diária
+const CACHE_VERSION = 'v4'; // v4: cartões de comunicação, acessibilidade, odontologia, Consultório na Rua
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -25,6 +25,9 @@ const ARQUIVOS_BASE = [
   'assets/js/unidades.js',
   'assets/js/triagem.js',
   'assets/js/onde-ir.js',
+  'assets/js/voz.js',
+  'assets/js/acessibilidade.js',
+  'assets/js/cartoes.js',
   'assets/js/app.js',
   'data/unidades.json',
   'i18n/idiomas.json',

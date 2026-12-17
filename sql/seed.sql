@@ -17,26 +17,30 @@ INSERT INTO idiomas (codigo, nome_nativo) VALUES
   ('fr', 'Français'),
   ('ht', 'Kreyòl ayisyen');
 
--- ---------- Unidades (5 UBS, 2 UPAs, 1 hospital) ----------
+-- ---------- Unidades (5 UBS, 2 UPAs, 1 hospital, 1 CEO, 1 Consultório na Rua) ----------
 -- Telefones começam com 0 de propósito: são números que não existem.
 INSERT INTO unidades
-  (id, nome, tipo, endereco, bairro, cep, telefone, dias_funcionamento, hora_abertura, hora_fechamento, funciona_24h, latitude, longitude)
+  (id, nome, tipo, endereco, sem_endereco_fixo, bairro, cep, telefone, dias_funcionamento, hora_abertura, hora_fechamento, funciona_24h, latitude, longitude)
 VALUES
-  (1, 'UBS Jardim das Flores', 'UBS', 'Rua das Acácias, 120',      'Jardim das Flores', '30000-001', '(31) 0000-0101', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
-  (2, 'UBS Vila Esperança',    'UBS', 'Rua do Sol, 45',            'Vila Esperança',    '30000-002', '(31) 0000-0102', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
-  (3, 'UBS Centro',            'UBS', 'Praça Central, 10',         'Centro',            '30000-003', '(31) 0000-0103', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
-  (4, 'UBS Bela Vista',        'UBS', 'Rua dos Ipês, 300',         'Bela Vista',        '30000-004', '(31) 0000-0104', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
-  (5, 'UBS Recanto Verde',     'UBS', 'Rua das Palmeiras, 88',     'Recanto Verde',     '30000-005', '(31) 0000-0105', 'seg_sab', '07:00', '13:00', 0, NULL, NULL),
-  (6, 'UPA Norte',             'UPA', 'Avenida das Nações, 1500',  'Parque Norte',      '30000-006', '(31) 0000-0106', 'todos',   NULL,    NULL,    1, NULL, NULL),
-  (7, 'UPA Sul',               'UPA', 'Avenida Primavera, 900',    'Vale do Sul',       '30000-007', '(31) 0000-0107', 'todos',   NULL,    NULL,    1, NULL, NULL),
-  (8, 'Hospital Municipal de Cidade Exemplo', 'HOSPITAL', 'Avenida da Saúde, 2000', 'Centro', '30000-008', '(31) 0000-0108', 'todos', NULL, NULL, 1, NULL, NULL);
+  (1, 'UBS Jardim das Flores', 'ubs', 'Rua das Acácias, 120', 0, 'Jardim das Flores', '30000-001', '(31) 0000-0101', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
+  (2, 'UBS Vila Esperança',    'ubs', 'Rua do Sol, 45', 0, 'Vila Esperança',    '30000-002', '(31) 0000-0102', 'seg_sex', '07:00', '17:00', 0, NULL, NULL),
+  (3, 'UBS Centro',            'ubs', 'Praça Central, 10', 0, 'Centro',            '30000-003', '(31) 0000-0103', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
+  (4, 'UBS Bela Vista',        'ubs', 'Rua dos Ipês, 300', 0, 'Bela Vista',        '30000-004', '(31) 0000-0104', 'seg_sex', '07:00', '19:00', 0, NULL, NULL),
+  (5, 'UBS Recanto Verde',     'ubs', 'Rua das Palmeiras, 88', 0, 'Recanto Verde',     '30000-005', '(31) 0000-0105', 'seg_sab', '07:00', '13:00', 0, NULL, NULL),
+  (6, 'UPA Norte',             'upa', 'Avenida das Nações, 1500', 0, 'Parque Norte',      '30000-006', '(31) 0000-0106', 'todos',   NULL,    NULL,    1, NULL, NULL),
+  (7, 'UPA Sul',               'upa', 'Avenida Primavera, 900', 0, 'Vale do Sul',       '30000-007', '(31) 0000-0107', 'todos',   NULL,    NULL,    1, NULL, NULL),
+  (8, 'Hospital Municipal de Cidade Exemplo', 'hospital', 'Avenida da Saúde, 2000', 0, 'Centro', '30000-008', '(31) 0000-0108', 'todos', NULL, NULL, 1, NULL, NULL),
+  -- Consultório na Rua: sem endereço fixo, a equipe vai até as pessoas
+  (9, 'Consultório na Rua — Equipe Centro', 'consultorio_rua', 'Atende nas ruas da região central', 1, 'Centro', NULL, '(31) 0000-0109', 'seg_sex', '08:00', '16:00', 0, NULL, NULL),
+  -- CEO: atendimento odontológico especializado (encaminhado pela UBS)
+  (10, 'CEO — Centro de Especialidades Odontológicas', 'ceo', 'Rua dos Girassóis, 250', 0, 'Vila Nova', '30000-010', '(31) 0000-0110', 'seg_sex', '07:00', '17:00', 0, NULL, NULL);
 
 -- ---------- Especialidades, serviços e exames ----------
 INSERT INTO servicos (id, codigo, tipo, nome) VALUES
   ( 1, 'clinica_geral',     'especialidade', 'Clínica geral'),
   ( 2, 'pediatria',         'especialidade', 'Pediatria'),
   ( 3, 'ginecologia',       'especialidade', 'Ginecologia e obstetrícia'),
-  ( 4, 'odontologia',       'especialidade', 'Odontologia (dentista)'),
+  ( 4, 'saude_bucal',       'especialidade', 'Saúde bucal (dentista)'),
   ( 5, 'saude_mental',      'especialidade', 'Saúde mental (psicologia)'),
   ( 6, 'cardiologia',       'especialidade', 'Cardiologia'),
   ( 7, 'ortopedia',         'especialidade', 'Ortopedia'),
@@ -52,7 +56,14 @@ INSERT INTO servicos (id, codigo, tipo, nome) VALUES
   (17, 'raio_x',            'exame',         'Raio-X'),
   (18, 'eletrocardiograma', 'exame',         'Eletrocardiograma'),
   (19, 'ultrassom',         'exame',         'Ultrassonografia'),
-  (20, 'tomografia',        'exame',         'Tomografia');
+  (20, 'tomografia',        'exame',         'Tomografia'),
+  -- Odontologia
+  (21, 'urgencia_odontologica', 'especialidade', 'Urgência odontológica'),
+  (22, 'endodontia',        'especialidade', 'Endodontia (tratamento de canal)'),
+  (23, 'periodontia',       'especialidade', 'Periodontia (gengiva)'),
+  (24, 'protese_dentaria',  'especialidade', 'Prótese dentária'),
+  (25, 'cirurgia_oral',     'especialidade', 'Cirurgia oral'),
+  (26, 'odonto_pcd',        'especialidade', 'Atendimento odontológico a pessoas com deficiência');
 
 -- ---------- O que cada unidade oferece ----------
 INSERT INTO unidade_servico (unidade_id, servico_id) VALUES
@@ -70,6 +81,12 @@ INSERT INTO unidade_servico (unidade_id, servico_id) VALUES
   (6,1),(6,2),(6,8),(6,11),(6,13),(6,14),(6,17),(6,18),
   -- UPA Sul
   (7,1),(7,2),(7,8),(7,11),(7,13),(7,14),(7,17),(7,18),
+  -- Consultório na Rua
+  (9,1),(9,5),(9,9),(9,11),(9,12),(9,15),
+  -- CEO
+  (10,22),(10,23),(10,24),(10,25),(10,26),
+  -- Urgência odontológica na UPA Norte
+  (6,21),
   -- Hospital Municipal
   (8,1),(8,2),(8,3),(8,6),(8,7),(8,8),(8,13),(8,14),(8,17),(8,18),(8,19),(8,20);
 
@@ -116,7 +133,22 @@ INSERT INTO profissionais (id, unidade_id, nome, funcao, servico_id, turno, pres
   (27, 8, 'Eduardo Pinheiral',    'medico',             7,    'tarde', 1, TIMESTAMP(CURDATE(), '07:20:00')),
   (28, 8, 'Wilfrid Célestin',     'enfermeiro',         NULL, 'noite', 0, TIMESTAMP(CURDATE(), '06:40:00')),
   (29, 8, 'Patrícia Neblina',     'medico',             3,    'integral', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 6 DAY), '08:00:00')),
-  (30, 8, 'Daniel Fontaine',      'interprete',         NULL, 'integral', 1, TIMESTAMP(CURDATE(), '07:00:00'));
+  (30, 8, 'Daniel Fontaine',      'interprete',         NULL, 'integral', 1, TIMESTAMP(CURDATE(), '07:00:00')),
+  -- Consultório na Rua
+  (31, 9, 'Teresa Andorinha',     'medico',             1,    'manha', 1, TIMESTAMP(CURDATE(), '07:30:00')),
+  (32, 9, 'Frantz Bellerive',     'enfermeiro',         NULL, 'manha', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '16:10:00')),
+  (33, 9, 'Caio Marquesini',      'agente_saude',       NULL, 'tarde', 1, TIMESTAMP(CURDATE(), '07:50:00')),
+  -- CEO
+  (34,10, 'Sabrina Canela',       'dentista',           22,   'manha', 1, TIMESTAMP(CURDATE(), '07:00:00')),
+  (35,10, 'Henrique Lavanda',     'dentista',           23,   'tarde', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '13:00:00')),
+  (36,10, 'Josette Lamarre',      'dentista',           25,   'manha', 1, TIMESTAMP(CURDATE(), '07:15:00')),
+  (37,10, 'Luana Pitanga',        'auxiliar_saude_bucal', NULL, 'integral', 0, TIMESTAMP(CURDATE(), '07:05:00')),
+  (38,10, 'Marcos Seriema',       'dentista',           26,   'tarde', 1, TIMESTAMP(CURDATE(), '07:20:00')),
+  -- Saúde bucal nas UBS (UBS Jardim das Flores, UBS Centro)
+  (39, 3, 'Renata Alvorada',      'dentista',           4,    'tarde', 1, TIMESTAMP(CURDATE(), '07:25:00')),
+  (40, 1, 'Gisèle Montrose',      'auxiliar_saude_bucal', NULL, 'tarde', 1, TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '13:30:00')),
+  -- Urgência odontológica na UPA Norte
+  (41, 6, 'Diego Caramelo',       'dentista',           21,   'noite', 1, TIMESTAMP(CURDATE(), '06:55:00'));
 
 -- ---------- Idiomas de cada profissional ----------
 INSERT INTO profissional_idioma (profissional_id, idioma) VALUES
@@ -149,7 +181,18 @@ INSERT INTO profissional_idioma (profissional_id, idioma) VALUES
   (27,'pt'),(27,'es'),
   (28,'pt'),(28,'ht'),(28,'fr'),
   (29,'pt'),(29,'en'),
-  (30,'pt'),(30,'ht'),(30,'fr'),(30,'en'),(30,'es');
+  (30,'pt'),(30,'ht'),(30,'fr'),(30,'en'),(30,'es'),
+  (31,'pt'),(31,'es'),
+  (32,'pt'),(32,'ht'),(32,'fr'),
+  (33,'pt'),(33,'en'),(33,'es'),
+  (34,'pt'),(34,'es'),
+  (35,'pt'),(35,'en'),
+  (36,'pt'),(36,'fr'),(36,'ht'),
+  (37,'pt'),(37,'es'),
+  (38,'pt'),
+  (39,'pt'),(39,'es'),(39,'ht'),
+  (40,'pt'),(40,'ht'),(40,'fr'),
+  (41,'pt'),(41,'es'),(41,'en');
 
 -- ---------- Usuários do painel ----------
 -- Nenhum usuário é criado aqui de propósito (não deixamos senha padrão no Git).

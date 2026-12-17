@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "total": 8,
+  "total": 10,
   "filtros": {
     "idioma": null,
     "tipo": null
@@ -11,8 +11,9 @@
     {
       "id": 4,
       "nome": "UBS Bela Vista",
-      "tipo": "UBS",
+      "tipo": "ubs",
       "endereco": "Rua dos Ipês, 300",
+      "sem_endereco_fixo": false,
       "bairro": "Bela Vista",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -117,8 +118,9 @@
     {
       "id": 3,
       "nome": "UBS Centro",
-      "tipo": "UBS",
+      "tipo": "ubs",
       "endereco": "Praça Central, 10",
+      "sem_endereco_fixo": false,
       "bairro": "Centro",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -135,6 +137,7 @@
         "en",
         "es",
         "fr",
+        "ht",
         "pt"
       ],
       "especialidades": [
@@ -147,12 +150,12 @@
           "nome": "Ginecologia e obstetrícia"
         },
         {
-          "codigo": "odontologia",
-          "nome": "Odontologia (dentista)"
-        },
-        {
           "codigo": "pediatria",
           "nome": "Pediatria"
+        },
+        {
+          "codigo": "saude_bucal",
+          "nome": "Saúde bucal (dentista)"
         },
         {
           "codigo": "saude_mental",
@@ -237,6 +240,19 @@
           "atualizado_em": "2026-12-17 06:50:00"
         },
         {
+          "nome": "Renata Alvorada",
+          "funcao": "dentista",
+          "especialidade": "saude_bucal",
+          "turno": "tarde",
+          "idiomas": [
+            "es",
+            "ht",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:25:00"
+        },
+        {
           "nome": "Rosana Pires do Campo",
           "funcao": "recepcao",
           "especialidade": null,
@@ -266,8 +282,9 @@
     {
       "id": 1,
       "nome": "UBS Jardim das Flores",
-      "tipo": "UBS",
+      "tipo": "ubs",
       "endereco": "Rua das Acácias, 120",
+      "sem_endereco_fixo": false,
       "bairro": "Jardim das Flores",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -296,12 +313,12 @@
           "nome": "Ginecologia e obstetrícia"
         },
         {
-          "codigo": "odontologia",
-          "nome": "Odontologia (dentista)"
-        },
-        {
           "codigo": "pediatria",
           "nome": "Pediatria"
+        },
+        {
+          "codigo": "saude_bucal",
+          "nome": "Saúde bucal (dentista)"
         }
       ],
       "servicos": [
@@ -354,6 +371,19 @@
           "atualizado_em": "2026-12-17 07:10:00"
         },
         {
+          "nome": "Gisèle Montrose",
+          "funcao": "auxiliar_saude_bucal",
+          "especialidade": null,
+          "turno": "tarde",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 13:30:00"
+        },
+        {
           "nome": "Marina Vale",
           "funcao": "medico",
           "especialidade": "clinica_geral",
@@ -381,7 +411,7 @@
         {
           "nome": "Tiago Brisa",
           "funcao": "dentista",
-          "especialidade": "odontologia",
+          "especialidade": "saude_bucal",
           "turno": "tarde",
           "idiomas": [
             "pt"
@@ -394,8 +424,9 @@
     {
       "id": 5,
       "nome": "UBS Recanto Verde",
-      "tipo": "UBS",
+      "tipo": "ubs",
       "endereco": "Rua das Palmeiras, 88",
+      "sem_endereco_fixo": false,
       "bairro": "Recanto Verde",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -419,12 +450,12 @@
           "nome": "Clínica geral"
         },
         {
-          "codigo": "odontologia",
-          "nome": "Odontologia (dentista)"
-        },
-        {
           "codigo": "pediatria",
           "nome": "Pediatria"
+        },
+        {
+          "codigo": "saude_bucal",
+          "nome": "Saúde bucal (dentista)"
         }
       ],
       "servicos": [
@@ -466,7 +497,7 @@
         {
           "nome": "Igor Cascata",
           "funcao": "dentista",
-          "especialidade": "odontologia",
+          "especialidade": "saude_bucal",
           "turno": "manha",
           "idiomas": [
             "en",
@@ -492,8 +523,9 @@
     {
       "id": 2,
       "nome": "UBS Vila Esperança",
-      "tipo": "UBS",
+      "tipo": "ubs",
       "endereco": "Rua do Sol, 45",
+      "sem_endereco_fixo": false,
       "bairro": "Vila Esperança",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -598,8 +630,9 @@
     {
       "id": 6,
       "nome": "UPA Norte",
-      "tipo": "UPA",
+      "tipo": "upa",
       "endereco": "Avenida das Nações, 1500",
+      "sem_endereco_fixo": false,
       "bairro": "Parque Norte",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -631,6 +664,10 @@
         {
           "codigo": "urgencia",
           "nome": "Urgência e emergência"
+        },
+        {
+          "codigo": "urgencia_odontologica",
+          "nome": "Urgência odontológica"
         }
       ],
       "servicos": [
@@ -658,6 +695,19 @@
         }
       ],
       "profissionais": [
+        {
+          "nome": "Diego Caramelo",
+          "funcao": "dentista",
+          "especialidade": "urgencia_odontologica",
+          "turno": "noite",
+          "idiomas": [
+            "en",
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 06:55:00"
+        },
         {
           "nome": "Mateus Aragem",
           "funcao": "medico",
@@ -711,8 +761,9 @@
     {
       "id": 7,
       "nome": "UPA Sul",
-      "tipo": "UPA",
+      "tipo": "upa",
       "endereco": "Avenida Primavera, 900",
+      "sem_endereco_fixo": false,
       "bairro": "Vale do Sul",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -809,8 +860,9 @@
     {
       "id": 8,
       "nome": "Hospital Municipal de Cidade Exemplo",
-      "tipo": "HOSPITAL",
+      "tipo": "hospital",
       "endereco": "Avenida da Saúde, 2000",
+      "sem_endereco_fixo": false,
       "bairro": "Centro",
       "cidade": "Cidade Exemplo",
       "uf": "MG",
@@ -948,6 +1000,214 @@
           ],
           "presente_hoje": false,
           "atualizado_em": "2026-12-17 06:40:00"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "CEO — Centro de Especialidades Odontológicas",
+      "tipo": "ceo",
+      "endereco": "Rua dos Girassóis, 250",
+      "sem_endereco_fixo": false,
+      "bairro": "Vila Nova",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": "30000-010",
+      "telefone": "(31) 0000-0110",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "07:00",
+        "fecha": "17:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "odonto_pcd",
+          "nome": "Atendimento odontológico a pessoas com deficiência"
+        },
+        {
+          "codigo": "cirurgia_oral",
+          "nome": "Cirurgia oral"
+        },
+        {
+          "codigo": "endodontia",
+          "nome": "Endodontia (tratamento de canal)"
+        },
+        {
+          "codigo": "periodontia",
+          "nome": "Periodontia (gengiva)"
+        },
+        {
+          "codigo": "protese_dentaria",
+          "nome": "Prótese dentária"
+        }
+      ],
+      "servicos": [],
+      "exames": [],
+      "profissionais": [
+        {
+          "nome": "Henrique Lavanda",
+          "funcao": "dentista",
+          "especialidade": "periodontia",
+          "turno": "tarde",
+          "idiomas": [
+            "en",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-15 13:00:00"
+        },
+        {
+          "nome": "Josette Lamarre",
+          "funcao": "dentista",
+          "especialidade": "cirurgia_oral",
+          "turno": "manha",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:15:00"
+        },
+        {
+          "nome": "Luana Pitanga",
+          "funcao": "auxiliar_saude_bucal",
+          "especialidade": null,
+          "turno": "integral",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": false,
+          "atualizado_em": "2026-12-17 07:05:00"
+        },
+        {
+          "nome": "Marcos Seriema",
+          "funcao": "dentista",
+          "especialidade": "odonto_pcd",
+          "turno": "tarde",
+          "idiomas": [
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:20:00"
+        },
+        {
+          "nome": "Sabrina Canela",
+          "funcao": "dentista",
+          "especialidade": "endodontia",
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:00:00"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Consultório na Rua — Equipe Centro",
+      "tipo": "consultorio_rua",
+      "endereco": "Atende nas ruas da região central",
+      "sem_endereco_fixo": true,
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "uf": "MG",
+      "cep": null,
+      "telefone": "(31) 0000-0109",
+      "horario": {
+        "dias": "seg_sex",
+        "abre": "08:00",
+        "fecha": "16:00",
+        "24h": false
+      },
+      "localizacao": null,
+      "idiomas": [
+        "en",
+        "es",
+        "fr",
+        "ht",
+        "pt"
+      ],
+      "especialidades": [
+        {
+          "codigo": "clinica_geral",
+          "nome": "Clínica geral"
+        },
+        {
+          "codigo": "saude_mental",
+          "nome": "Saúde mental (psicologia)"
+        }
+      ],
+      "servicos": [
+        {
+          "codigo": "curativos",
+          "nome": "Curativos"
+        },
+        {
+          "codigo": "farmacia",
+          "nome": "Farmácia (remédios gratuitos)"
+        },
+        {
+          "codigo": "vacinacao",
+          "nome": "Vacinação"
+        }
+      ],
+      "exames": [
+        {
+          "codigo": "teste_rapido",
+          "nome": "Testes rápidos (HIV, sífilis, hepatites)"
+        }
+      ],
+      "profissionais": [
+        {
+          "nome": "Caio Marquesini",
+          "funcao": "agente_saude",
+          "especialidade": null,
+          "turno": "tarde",
+          "idiomas": [
+            "en",
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:50:00"
+        },
+        {
+          "nome": "Frantz Bellerive",
+          "funcao": "enfermeiro",
+          "especialidade": null,
+          "turno": "manha",
+          "idiomas": [
+            "fr",
+            "ht",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-16 16:10:00"
+        },
+        {
+          "nome": "Teresa Andorinha",
+          "funcao": "medico",
+          "especialidade": "clinica_geral",
+          "turno": "manha",
+          "idiomas": [
+            "es",
+            "pt"
+          ],
+          "presente_hoje": true,
+          "atualizado_em": "2026-12-17 07:30:00"
         }
       ]
     }

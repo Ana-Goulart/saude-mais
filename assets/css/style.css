@@ -613,12 +613,239 @@ main:focus { outline: none; }
 .caixa-cvv h2 { margin-top: 0; }
 .caixa-cvv .menor { font-size: .95rem; color: var(--texto-suave); }
 
+/* =========================================================
+   Etapa 4 — Acessibilidade
+   ========================================================= */
+/* A+ : 2 níveis de letras e botões maiores (salvo no navegador) */
+html[data-tamanho="1"] { font-size: 115%; --altura-samu: 80px; }
+html[data-tamanho="2"] { font-size: 132%; --altura-samu: 88px; }
+html[data-tamanho] .botao, html[data-tamanho] .botao-opcao { min-height: 76px; }
+html[data-tamanho] .cartao { min-height: 112px; }
+html[data-tamanho] .resposta { min-height: 112px; }
+html[data-tamanho="2"] .seletor-idioma select { max-width: 8rem; }
+
+.barra-ferramentas {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 12px 10px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.ferramenta {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  font: inherit; font-size: .95rem; font-weight: 700;
+  color: var(--branco);
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(255,255,255,.6);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ferramenta:hover { background: rgba(255,255,255,.24); }
+.ferramenta[hidden] { display: none; }
+.ferramenta[aria-pressed="true"] { color: var(--roxo-escuro); background: var(--branco); }
+.ferramenta-a { font-size: 1.2rem; font-weight: 900; }
+.ferramenta .nivel { font-size: .8rem; opacity: .85; }
+/* "Preciso de ajuda": amarelo, bem diferente do vermelho do 192 */
+.ferramenta-ajuda { color: #3A2A00; background: var(--amarelo-foco); border-color: var(--amarelo-foco); margin-left: auto; }
+.ferramenta-ajuda:hover { background: #FFD466; }
+
+.aviso-voz {
+  display: flex; align-items: center; gap: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6px 12px 8px;
+  font-size: .9rem;
+  color: var(--lilas);
+}
+.aviso-voz[hidden] { display: none; }
+.aviso-voz .texto { flex: 1; }
+.fechar-aviso {
+  min-width: 44px; min-height: 44px;
+  font: inherit; color: var(--branco);
+  background: none; border: 0; cursor: pointer;
+}
+
+/* ---------- Sobreposição (janela por cima; o 192 continua visível) ---------- */
+body.com-sobreposicao { overflow: hidden; }
+.sobreposicao {
+  position: fixed; left: 0; right: 0; top: 0;
+  bottom: var(--espaco-samu);
+  z-index: 15;
+  display: flex; justify-content: center;
+  padding: 12px;
+  background: rgba(34, 26, 46, .55);
+  overflow-y: auto;
+}
+.sobreposicao-caixa {
+  position: relative;
+  width: 100%; max-width: 640px;
+  align-self: flex-start;
+  padding: 16px 18px 24px;
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+.botao-fechar {
+  display: inline-flex; align-items: center; gap: 6px;
+  float: right;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit; font-weight: 700;
+  color: var(--roxo-escuro);
+  background: var(--lilas);
+  border: 0; border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Preciso de ajuda */
+.ajuda-area h2 { margin: 8px 0 16px; padding-right: 120px; color: var(--roxo-escuro); }
+.opcao-ajuda {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  min-height: 96px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  font: inherit; text-align: left; text-decoration: none;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 3px solid var(--lilas-medio);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+.opcao-ajuda:hover { border-color: var(--roxo); }
+.opcao-emoji { font-size: 2.4rem; line-height: 1; }
+.opcao-textos { display: flex; flex-direction: column; }
+.opcao-titulo { font-size: 1.25rem; font-weight: 800; color: var(--roxo-escuro); }
+.opcao-desc { color: var(--texto-suave); }
+.opcao-emergencia { background: #FDECEC; border-color: var(--vermelho); }
+.opcao-emergencia .opcao-titulo { color: var(--vermelho-escuro); }
+.opcao-familiar { background: #E7F7EE; border-color: #1E8E4E; }
+.ajuda-unidade {
+  padding: 14px 0;
+  border-top: 1px solid var(--lilas);
+}
+.ajuda-unidade h3 { margin: 0 0 4px; color: var(--roxo-escuro); }
+.ajuda-horario { display: flex; gap: 6px; align-items: center; margin: 0 0 4px; }
+.estado-abertura { margin: 0 0 8px; font-weight: 700; }
+.estado-abertura.aberta { color: var(--verde); }
+.estado-abertura.fechada { color: var(--vermelho-escuro); }
+
+/* =========================================================
+   Etapa 4 — Cartões de comunicação
+   ========================================================= */
+.categoria {
+  margin-top: 14px;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: var(--raio);
+}
+.categoria summary {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  font-size: 1.2rem; font-weight: 800;
+  color: var(--roxo-escuro);
+  cursor: pointer;
+}
+.categoria-icone { font-size: 1.8rem; }
+.categoria-conteudo { padding: 0 14px 14px; }
+
+.com-cartao {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--fundo);
+  border: 2px solid var(--lilas-medio);
+  border-radius: var(--raio);
+}
+.com-pt { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; line-height: 1.25; color: var(--texto); }
+.com-trad { margin: 0 0 10px; font-size: 1.05rem; color: var(--texto-suave); }
+.para-paciente .com-pt, .para-paciente > p:first-child { font-size: 1.5rem; font-weight: 800; color: var(--texto); }
+.com-acoes { display: grid; gap: 8px; }
+.com-acoes .botao { min-height: 56px; font-size: 1.05rem; }
+.com-falas { display: grid; gap: 8px; }
+.com-resultado:empty { display: none; }
+.caixa-profissional { display: block; margin-top: 4px; }
+.caixa-profissional p { margin: 0; }
+
+/* Tela cheia: letras bem grandes, fundo claro */
+.tela-cheia { padding: 0; background: #FFFDF5; }
+.tela-cheia .sobreposicao-caixa {
+  max-width: none; min-height: 100%;
+  border-radius: 0; box-shadow: none;
+  background: #FFFDF5;
+  display: flex; flex-direction: column;
+}
+.tc-principal {
+  margin: 48px 0 16px;
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-weight: 900; line-height: 1.15;
+  color: #111;
+}
+.tc-secundario { font-size: clamp(1.3rem, 5vw, 2rem); color: #333; }
+.tela-cheia .com-falas { margin-top: auto; }
+
+/* Corpo (onde dói) */
+.figura-corpo { max-width: 360px; margin: 8px auto; }
+.corpo { width: 100%; height: auto; }
+.corpo .parte { fill: var(--lilas-medio); stroke: var(--roxo); stroke-width: 2; cursor: pointer; }
+.corpo .parte:hover, .corpo .parte:focus { fill: var(--lilas); outline: none; stroke-width: 4; }
+.corpo .parte.selecionada { fill: var(--vermelho); stroke: var(--vermelho-escuro); }
+.corpo .decorativo { fill: #E4DAF0; }
+.corpo .coluna { stroke: var(--roxo); stroke-width: 3; stroke-dasharray: 6 5; }
+.corpo .rotulo-costas { font: 700 18px var(--fonte); fill: var(--roxo-escuro); }
+
+/* Escala de dor 0–10 */
+.escala-dor { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.nivel-dor {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 72px;
+  padding: 4px;
+  font: inherit; font-weight: 900;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nivel-dor .carinha { font-size: 1.7rem; line-height: 1.1; }
+.nivel-dor .numero { font-size: 1.2rem; }
+.nivel-dor[aria-pressed="true"] { border-color: var(--texto); box-shadow: 0 0 0 3px var(--branco) inset; }
+.nivel-0, .nivel-1 { background: #D7F2E0; }
+.nivel-2, .nivel-3 { background: #EAF5CF; }
+.nivel-4, .nivel-5 { background: #FFF1C2; }
+.nivel-6, .nivel-7 { background: #FFDDB8; }
+.nivel-8, .nivel-9 { background: #FFC8C0; }
+.nivel-10 { background: #F7A9A0; }
+.escala-legenda { display: flex; justify-content: space-between; margin-top: 6px; font-size: .9rem; color: var(--texto-suave); }
+
+/* Detalhe da unidade: sugestão de usar os cartões */
+.caixa-cartoes {
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: var(--lilas);
+  border-radius: var(--raio);
+}
+.caixa-cartoes p { margin-bottom: 10px; font-weight: 600; }
+
+/* Novos tipos de unidade e selo de serviço */
+.tipo-ceo             { color: #0E5A4E; background: #D5F3EC; }
+.tipo-consultorio_rua { color: #5B3A00; background: #FCE8C3; }
+.selo-servico {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: .9rem; font-weight: 800;
+  color: #0E5A4E; background: #D5F3EC;
+  border-radius: 999px;
+}
+.titulo-plano-b { font-size: 1.15rem; }
+
 /* ---------- Telas maiores (tablet / computador) ---------- */
 @media (min-width: 600px) {
   h1 { font-size: 2rem; }
   .lista-idiomas { grid-template-columns: 1fr 1fr; }
   .filtros { grid-template-columns: 1fr 1fr; }
   .filtros .botao-texto { grid-column: 1 / -1; }
+  .com-acoes { grid-template-columns: 1fr 1fr; align-items: start; }
+  .escala-dor { grid-template-columns: repeat(11, 1fr); }
   :root { --espaco-samu: calc(var(--altura-samu) + 40px); } /* barra flutua 16px acima do fim */
   .samu { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%);
           min-height: var(--altura-samu); padding: 8px 32px; border-radius: 999px; }

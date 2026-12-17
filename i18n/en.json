@@ -4,7 +4,12 @@
     "slogan": "Your city's health guide, in any language."
   },
   "acess": {
-    "pular": "Skip to content"
+    "pular": "Skip to content",
+    "ferramentas": "Accessibility",
+    "tamanho": "Larger text (now: level {n} of {max})",
+    "ouvir": "Listen to this screen",
+    "parar": "Stop reading",
+    "sem_voz": "Read-aloud is not available in {idioma} on this device."
   },
   "header": {
     "idioma": "Language",
@@ -21,7 +26,8 @@
   "comum": {
     "voltar": "Back",
     "continuar": "Continue",
-    "em_breve": "Coming soon"
+    "em_breve": "Coming soon",
+    "fechar": "Close"
   },
   "boas_vindas": {
     "escolha": "Choose your language"
@@ -76,7 +82,10 @@
     "tentar": "Try again",
     "selo_confirmado": "confirmed today",
     "selo_nao_confirmado": "not confirmed today",
-    "selo_ausente": "not available today"
+    "selo_ausente": "not available today",
+    "filtro_servico": "Service",
+    "todos_servicos": "All services",
+    "servico_odontologia": "Dentistry (dentist)"
   },
   "unidade": {
     "endereco": "Address",
@@ -96,12 +105,16 @@
     "ausente_hoje": "Not working today",
     "nao_confirmado": "Availability not confirmed today",
     "atualizado": "updated on {data} at {hora}",
-    "sem_atualizacao": "no update recorded"
+    "sem_atualizacao": "no update recorded",
+    "na_rua": "Works on the streets — {bairro}",
+    "sem_endereco_fixo": "No fixed address: the team works on the streets around {bairro}."
   },
   "tipos": {
-    "UBS": "UBS (health center)",
-    "UPA": "UPA (24-hour urgent care)",
-    "HOSPITAL": "Hospital"
+    "ubs": "UBS (health center)",
+    "upa": "UPA (24-hour urgent care)",
+    "hospital": "Hospital",
+    "ceo": "CEO (dental specialty center)",
+    "consultorio_rua": "Street clinic (Consultório na Rua)"
   },
   "dias": {
     "seg_sex": "Monday to Friday",
@@ -127,13 +140,13 @@
     "agente_saude": "Community health worker",
     "farmaceutico": "Pharmacist",
     "recepcao": "Reception",
-    "interprete": "Interpreter"
+    "interprete": "Interpreter",
+    "auxiliar_saude_bucal": "Dental assistant"
   },
   "servicos": {
     "clinica_geral": "General practice",
     "pediatria": "Pediatrics (children)",
     "ginecologia": "Gynecology and obstetrics",
-    "odontologia": "Dentistry",
     "saude_mental": "Mental health (psychology)",
     "cardiologia": "Cardiology (heart)",
     "ortopedia": "Orthopedics (bones)",
@@ -149,7 +162,14 @@
     "raio_x": "X-ray",
     "eletrocardiograma": "Electrocardiogram (ECG)",
     "ultrassom": "Ultrasound",
-    "tomografia": "CT scan"
+    "tomografia": "CT scan",
+    "saude_bucal": "Oral health (dentist)",
+    "urgencia_odontologica": "Dental emergency care",
+    "endodontia": "Endodontics (root canal)",
+    "periodontia": "Periodontics (gums)",
+    "protese_dentaria": "Dentures and dental prosthetics",
+    "cirurgia_oral": "Oral surgery",
+    "odonto_pcd": "Dental care for people with disabilities"
   },
   "idiomas": {
     "pt": "Portuguese",
@@ -204,7 +224,97 @@
       "desidratacao": "Vomiting or diarrhea, and unable to keep fluids down?",
       "corte": "A cut that may need stitches?",
       "fratura": "Possible broken bone?",
-      "asma": "Asthma attack or wheezing that doesn't get better with the inhaler?"
+      "asma": "Asthma attack or wheezing that doesn't get better with the inhaler?",
+      "inchaco_rosto": "Swelling in the face or mouth, with fever?",
+      "dente_trauma": "A tooth broken or knocked out by a blow?",
+      "dor_dente": "Toothache (without swelling, fever or injury)?"
+    },
+    "etapa_comum": "Other complaints",
+    "rurgente_titulo": "Urgent: call 192",
+    "rurgente_texto": "When in doubt, call: a doctor will advise you over the phone.",
+    "rurgente_botao": "Call 192",
+    "rurgente_upa": "If you can't talk on the phone, go now to the nearest UPA:",
+    "rupa_odonto_titulo": "Go to an UPA with emergency dental care",
+    "rupa_odonto_texto": "Some UPAs have a dentist on duty. If the nearest one doesn't, go anyway: the team will assess you and refer you.",
+    "rubs_bucal_titulo": "Go to a UBS with a dentist",
+    "rubs_bucal_texto": "A toothache without swelling, fever or injury can be treated at a UBS with oral health care. If your face swells or you get a fever, go to the UPA."
+  },
+  "ajuda": {
+    "botao": "I need help",
+    "titulo": "I need help",
+    "emergencia": "It's an emergency",
+    "emergencia_desc": "Call 192 (SAMU ambulance)",
+    "unidade": "Talk to my health center",
+    "unidade_desc": "See opening hours and call",
+    "familiar": "Ask a family member for help",
+    "familiar_desc": "Send a WhatsApp message",
+    "mensagem_whatsapp": "I need help with my health. Can you call me?",
+    "escolha_unidade": "Choose the health center",
+    "escolha_unidade_desc": "Check the opening hours before calling.",
+    "aberta_agora": "Open now",
+    "fechada_agora": "Closed now: nobody may answer."
+  },
+  "cartoes": {
+    "titulo": "Communication cards",
+    "desc": "Ready-made phrases to show at the health center",
+    "intro": "Show the screen to the health worker. Each phrase appears in Portuguese, in large letters, and in your language. Works without internet.",
+    "mostrar": "Show to the health worker",
+    "mostrar_paciente": "Show to the patient",
+    "falar_pt": "Say it in Portuguese",
+    "falar_idioma": "Listen in {idioma}",
+    "sugestao": "Nobody here has confirmed today that they speak your language. The cards can help you communicate.",
+    "usar": "Use communication cards",
+    "profissional_desc": "For the health worker: tap a phrase to show it to the patient in their language.",
+    "onde_doi_desc": "Tap the part of the body that hurts.",
+    "intensidade_desc": "Tap the number that shows your pain.",
+    "sem_dor": "0 = no pain",
+    "pior_dor": "10 = worst pain",
+    "categorias": {
+      "basico": "Basics",
+      "como_estou": "How I feel",
+      "onde_doi": "Where it hurts",
+      "intensidade": "Pain level",
+      "info": "Important information",
+      "direitos": "My rights",
+      "profissional": "Answers from the health worker"
+    },
+    "partes": {
+      "cabeca": "head",
+      "garganta": "throat",
+      "peito": "chest",
+      "barriga": "belly",
+      "costas": "back",
+      "bracos": "arms",
+      "pernas": "legs"
+    },
+    "frases": {
+      "preciso_atendimento": "I need medical care.",
+      "nao_falo_pt": "I don't speak Portuguese.",
+      "eu_falo": "I speak {idioma}.",
+      "pode_escrever": "Can you write it down, please?",
+      "alguem_fala": "Is there anyone here who speaks {idioma}?",
+      "dor": "I am in pain.",
+      "febre": "I have a fever.",
+      "falta_ar": "I am short of breath.",
+      "vomito": "I am vomiting.",
+      "tonto": "I feel dizzy.",
+      "gravida": "I am pregnant.",
+      "dor_dente": "I have a toothache.",
+      "gengiva": "My gums are bleeding.",
+      "dente_quebrado": "I broke a tooth.",
+      "doi_aqui": "It hurts here: {parte}.",
+      "dor_nivel": "My pain is {n} out of 10.",
+      "alergia": "I am allergic to a medicine.",
+      "diabetes": "I have diabetes.",
+      "pressao": "I have high blood pressure.",
+      "remedio_diario": "I take medicine every day.",
+      "filho": "It's for my son / my daughter.",
+      "direito_sus": "I have the right to care in the SUS (public health system), even without documents or an address.",
+      "aguarde": "Please wait, you will be called.",
+      "exame": "You need to have a test.",
+      "va_upa": "Go to the UPA (urgent care center).",
+      "volte_amanha": "Come back tomorrow.",
+      "tome_remedio": "Take this medicine as prescribed."
     }
   }
 }

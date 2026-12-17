@@ -4,7 +4,12 @@
     "slogan": "O guia de saúde da sua cidade, em qualquer língua."
   },
   "acess": {
-    "pular": "Ir para o conteúdo"
+    "pular": "Ir para o conteúdo",
+    "ferramentas": "Acessibilidade",
+    "tamanho": "Aumentar letras (agora: nível {n} de {max})",
+    "ouvir": "Ouvir esta tela",
+    "parar": "Parar leitura",
+    "sem_voz": "Leitura em voz alta indisponível em {idioma} neste aparelho."
   },
   "header": {
     "idioma": "Idioma",
@@ -21,7 +26,8 @@
   "comum": {
     "voltar": "Voltar",
     "continuar": "Continuar",
-    "em_breve": "Em breve"
+    "em_breve": "Em breve",
+    "fechar": "Fechar"
   },
   "boas_vindas": {
     "escolha": "Escolha seu idioma"
@@ -76,7 +82,10 @@
     "tentar": "Tentar de novo",
     "selo_confirmado": "confirmado hoje",
     "selo_nao_confirmado": "não confirmado hoje",
-    "selo_ausente": "ausente hoje"
+    "selo_ausente": "ausente hoje",
+    "filtro_servico": "Serviço",
+    "todos_servicos": "Todos os serviços",
+    "servico_odontologia": "Odontologia (dentista)"
   },
   "unidade": {
     "endereco": "Endereço",
@@ -96,12 +105,16 @@
     "ausente_hoje": "Não atende hoje",
     "nao_confirmado": "Disponibilidade não confirmada hoje",
     "atualizado": "atualizado em {data} às {hora}",
-    "sem_atualizacao": "sem atualização registrada"
+    "sem_atualizacao": "sem atualização registrada",
+    "na_rua": "Atende nas ruas — {bairro}",
+    "sem_endereco_fixo": "Sem endereço fixo: a equipe atende nas ruas da região do {bairro}."
   },
   "tipos": {
-    "UBS": "UBS (posto de saúde)",
-    "UPA": "UPA (pronto atendimento 24h)",
-    "HOSPITAL": "Hospital"
+    "ubs": "UBS (posto de saúde)",
+    "upa": "UPA (pronto atendimento 24h)",
+    "hospital": "Hospital",
+    "ceo": "CEO (especialidades odontológicas)",
+    "consultorio_rua": "Consultório na Rua"
   },
   "dias": {
     "seg_sex": "Segunda a sexta",
@@ -127,13 +140,13 @@
     "agente_saude": "Agente comunitário(a) de saúde",
     "farmaceutico": "Farmacêutico(a)",
     "recepcao": "Recepção",
-    "interprete": "Intérprete"
+    "interprete": "Intérprete",
+    "auxiliar_saude_bucal": "Auxiliar de saúde bucal"
   },
   "servicos": {
     "clinica_geral": "Clínica geral",
     "pediatria": "Pediatria (crianças)",
     "ginecologia": "Ginecologia e obstetrícia",
-    "odontologia": "Odontologia (dentista)",
     "saude_mental": "Saúde mental (psicologia)",
     "cardiologia": "Cardiologia (coração)",
     "ortopedia": "Ortopedia (ossos)",
@@ -149,7 +162,14 @@
     "raio_x": "Raio-X",
     "eletrocardiograma": "Eletrocardiograma",
     "ultrassom": "Ultrassonografia",
-    "tomografia": "Tomografia"
+    "tomografia": "Tomografia",
+    "saude_bucal": "Saúde bucal (dentista)",
+    "urgencia_odontologica": "Urgência odontológica",
+    "endodontia": "Endodontia (tratamento de canal)",
+    "periodontia": "Periodontia (gengiva)",
+    "protese_dentaria": "Prótese dentária",
+    "cirurgia_oral": "Cirurgia oral",
+    "odonto_pcd": "Atendimento odontológico a pessoas com deficiência"
   },
   "idiomas": {
     "pt": "Português",
@@ -204,7 +224,97 @@
       "desidratacao": "Vômito ou diarreia, sem conseguir beber líquidos?",
       "corte": "Corte que pode precisar de pontos?",
       "fratura": "Suspeita de osso quebrado?",
-      "asma": "Crise de asma ou chiado no peito que não melhora com a bombinha?"
+      "asma": "Crise de asma ou chiado no peito que não melhora com a bombinha?",
+      "inchaco_rosto": "Inchaço no rosto ou na boca, com febre?",
+      "dente_trauma": "Dente quebrado ou arrancado por pancada?",
+      "dor_dente": "Dor de dente (sem inchaço, febre ou pancada)?"
+    },
+    "etapa_comum": "Outras queixas",
+    "rurgente_titulo": "Urgente: ligue 192",
+    "rurgente_texto": "Na dúvida, ligue: um médico orienta pelo telefone.",
+    "rurgente_botao": "Ligar 192",
+    "rurgente_upa": "Se não conseguir falar ao telefone, vá agora à UPA mais próxima:",
+    "rupa_odonto_titulo": "Procure uma UPA com urgência odontológica",
+    "rupa_odonto_texto": "Algumas UPAs têm dentista de plantão. Se a mais próxima não tiver, vá mesmo assim: a equipe avalia e encaminha.",
+    "rubs_bucal_titulo": "Procure uma UBS com dentista",
+    "rubs_bucal_texto": "Dor de dente sem inchaço, febre ou pancada pode ser atendida na UBS com saúde bucal. Se aparecer inchaço no rosto ou febre, procure a UPA."
+  },
+  "ajuda": {
+    "botao": "Preciso de ajuda",
+    "titulo": "Preciso de ajuda",
+    "emergencia": "É uma emergência",
+    "emergencia_desc": "Ligar 192 (SAMU)",
+    "unidade": "Falar com a minha unidade de saúde",
+    "unidade_desc": "Ver o horário e ligar",
+    "familiar": "Pedir ajuda a um familiar",
+    "familiar_desc": "Enviar mensagem pelo WhatsApp",
+    "mensagem_whatsapp": "Preciso de ajuda com a minha saúde. Pode me ligar?",
+    "escolha_unidade": "Escolha a unidade",
+    "escolha_unidade_desc": "Confira o horário antes de ligar.",
+    "aberta_agora": "Aberta agora",
+    "fechada_agora": "Fechada agora: talvez ninguém atenda."
+  },
+  "cartoes": {
+    "titulo": "Cartões de comunicação",
+    "desc": "Frases prontas para mostrar no atendimento",
+    "intro": "Mostre a tela ao profissional de saúde. Cada frase aparece em português, em letras grandes, e na sua língua. Funciona sem internet.",
+    "mostrar": "Mostrar para o profissional",
+    "mostrar_paciente": "Mostrar para o paciente",
+    "falar_pt": "Falar em português",
+    "falar_idioma": "Ouvir em {idioma}",
+    "sugestao": "Ninguém aqui confirmou hoje que fala a sua língua. Os cartões ajudam você a se comunicar.",
+    "usar": "Usar cartões de comunicação",
+    "profissional_desc": "Para o profissional de saúde: toque numa frase para mostrar ao paciente na língua dele.",
+    "onde_doi_desc": "Toque na parte do corpo que dói.",
+    "intensidade_desc": "Toque no número que mostra a sua dor.",
+    "sem_dor": "0 = sem dor",
+    "pior_dor": "10 = a pior dor",
+    "categorias": {
+      "basico": "Básico",
+      "como_estou": "Como estou",
+      "onde_doi": "Onde dói",
+      "intensidade": "Intensidade da dor",
+      "info": "Informações importantes",
+      "direitos": "Meus direitos",
+      "profissional": "Respostas do profissional"
+    },
+    "partes": {
+      "cabeca": "cabeça",
+      "garganta": "garganta",
+      "peito": "peito",
+      "barriga": "barriga",
+      "costas": "costas",
+      "bracos": "braços",
+      "pernas": "pernas"
+    },
+    "frases": {
+      "preciso_atendimento": "Preciso de atendimento.",
+      "nao_falo_pt": "Não falo português.",
+      "eu_falo": "Eu falo {idioma}.",
+      "pode_escrever": "Pode escrever, por favor?",
+      "alguem_fala": "Tem alguém aqui que fale {idioma}?",
+      "dor": "Estou com dor.",
+      "febre": "Estou com febre.",
+      "falta_ar": "Estou com falta de ar.",
+      "vomito": "Estou com vômito.",
+      "tonto": "Estou tonto(a).",
+      "gravida": "Estou grávida.",
+      "dor_dente": "Estou com dor de dente.",
+      "gengiva": "Minha gengiva está sangrando.",
+      "dente_quebrado": "Quebrei um dente.",
+      "doi_aqui": "Dói aqui: {parte}.",
+      "dor_nivel": "Minha dor é {n} de 10.",
+      "alergia": "Tenho alergia a remédio.",
+      "diabetes": "Tenho diabetes.",
+      "pressao": "Tenho pressão alta.",
+      "remedio_diario": "Uso remédio todos os dias.",
+      "filho": "É para o meu filho / minha filha.",
+      "direito_sus": "Tenho direito ao atendimento no SUS, mesmo sem documento ou endereço.",
+      "aguarde": "Aguarde, você será chamado(a).",
+      "exame": "Precisa fazer um exame.",
+      "va_upa": "Vá à UPA.",
+      "volte_amanha": "Volte amanhã.",
+      "tome_remedio": "Tome este remédio conforme a receita."
     }
   }
 }
