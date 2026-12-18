@@ -86,7 +86,9 @@
     "selo_ausente": "not available today",
     "filtro_servico": "Service",
     "todos_servicos": "All services",
-    "servico_odontologia": "Dentistry (dentist)"
+    "servico_odontologia": "Dentistry (dentist)",
+    "pilula_tipo": "Type",
+    "pilula_servico": "Service"
   },
   "unidade": {
     "endereco": "Address",

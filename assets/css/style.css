@@ -116,7 +116,8 @@ a  { color: var(--roxo); }
   text-decoration: none;
   font-size: 22px; font-weight: 800; letter-spacing: -.01em;
 }
-.logo img { border-radius: 9px; background: var(--branco); }
+.logo img { display: block; } /* o ícone já é o quadrado branco arredondado: sem moldura */
+.logo-mais { color: var(--amarelo-foco); } /* o "+" na mesma cor amarela do botão Ajuda */
 
 /* Idioma compacto: globo + sigla. O <select> fica invisível por cima de tudo:
    ao tocar, abre a lista nativa com os nomes completos dos idiomas. */
@@ -873,8 +874,6 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 @media (min-width: 600px) {
   h1 { font-size: 2rem; }
   .lista-idiomas { grid-template-columns: 1fr 1fr; }
-  .filtros { grid-template-columns: 1fr 1fr; }
-  .filtros .botao-texto { grid-column: 1 / -1; }
   .com-acoes { grid-template-columns: 1fr 1fr; align-items: start; }
   .escala-dor { grid-template-columns: repeat(11, 1fr); }
   :root { --espaco-samu: calc(var(--altura-samu) + 40px); } /* barra flutua 16px acima do fim */
@@ -1125,3 +1124,235 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 .situacao-noticia { font-weight: 700; font-size: .95rem; }
 .situacao-noticia.sit-ok { color: #0F4A2B; }
 .situacao-noticia.sit-pendente { color: #6B4A00; }
+
+/* =========================================================
+   VISUAL COMPACTO (v10)
+   Telas mais enxutas: menos espaço vazio, fontes um pouco menores,
+   cards em estilo de lista. Fica no FIM do arquivo de propósito:
+   estas medidas substituem as de cima. Regras mantidas:
+   - área de toque de no mínimo 44px em tudo que se toca;
+   - tamanhos em rem: o A+ (html[data-tamanho]) continua aumentando tudo;
+   - cores e funcionalidades iguais.
+   ========================================================= */
+:root {
+  --sombra: 0 1px 4px rgba(63, 29, 105, .10);
+  --sombra-leve: 0 1px 2px rgba(63, 29, 105, .08);
+  --altura-samu: 56px;                     /* barra do 192 mais fina */
+  --espaco-samu: calc(var(--altura-samu) + 16px + env(safe-area-inset-bottom, 0px));
+}
+html[data-tamanho="1"] { --altura-samu: 64px; }
+html[data-tamanho="2"] { --altura-samu: 72px; }
+
+body { font-size: 1rem; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; }
+main { padding: 14px 16px 24px; padding-bottom: calc(24px + var(--espaco-samu)); }
+.subtitulo, .slogan { font-size: 1rem; }
+.carregando { padding: 32px 0; }
+.vazio { padding: 12px; }
+
+/* ---------- Cabeçalho das telas internas: "← Título" ---------- */
+.cabecalho-tela { display: flex; align-items: center; gap: 2px; margin: 0 0 10px; }
+.cabecalho-tela h1 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+.seta-voltar {
+  flex: none; justify-content: center;
+  min-width: 44px; min-height: 44px;
+  margin: 0 0 0 -10px;               /* a seta alinha com o texto da tela */
+  border-radius: 999px;
+}
+.seta-voltar:hover { background: var(--lilas); }
+.link-voltar { min-height: 44px; margin: -6px 0 4px; }
+
+/* ---------- Botões ---------- */
+.botao, .botao-opcao { min-height: 52px; padding: 10px 16px; font-size: 1.1rem; border-radius: 12px; gap: 10px; }
+.botao-opcao { min-height: 56px; }
+.botao-pequeno { min-height: 44px; font-size: .95rem; padding: 6px 12px; }
+html[data-tamanho] .botao, html[data-tamanho] .botao-opcao { min-height: 60px; }
+.campo { margin: 12px 0 16px; }
+.campo select { min-height: 48px; }
+
+/* ---------- Barra do 192 ---------- */
+.samu { gap: 10px; padding: 4px 16px calc(4px + env(safe-area-inset-bottom, 0px)); }
+.samu svg { width: 24px; height: 24px; }
+.samu-num { font-size: 1.35rem; }
+.samu-rotulo { font-size: .85rem; }
+@media (min-width: 600px) {
+  :root { --espaco-samu: calc(var(--altura-samu) + 32px); }
+  .samu { padding: 4px 28px; }
+}
+
+/* ---------- Início ---------- */
+.local { margin-bottom: 4px; }
+.atalhos { gap: 10px; margin-top: 10px; }
+.cartao { min-height: 72px; padding: 10px 14px; gap: 12px; box-shadow: var(--sombra-leve); }
+.cartao-icone { width: 48px; height: 48px; }
+.cartao-icone svg { width: 26px; height: 26px; }
+.cartao-titulo { font-size: 1.1rem; }
+.cartao-desc { font-size: .95rem; }
+html[data-tamanho] .cartao { min-height: 88px; }
+.cartao-clima { margin: 0 0 12px; padding: 10px 12px 8px; }
+.clima-icone { font-size: 2.1rem; }
+.clima-agora { font-size: 1.6rem; }
+.clima-orientacoes { margin: 8px 0 2px; gap: 6px; }
+.rodape { padding: 14px 16px 20px; }
+
+/* ---------- Unidades: filtros em pílulas (rolam para o lado) ---------- */
+.filtros-pilulas {
+  display: flex; gap: 8px;
+  margin: 0 -16px 2px; padding: 2px 16px 6px;   /* encosta nas bordas da tela para rolar */
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filtros-pilulas::-webkit-scrollbar { display: none; }
+.pilula {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 0 14px;
+  font: inherit; font-size: .95rem; font-weight: 700; white-space: nowrap;
+  color: var(--roxo-escuro); background: var(--branco);
+  border: 2px solid var(--lilas-medio); border-radius: 999px;
+  cursor: pointer;
+}
+.pilula[hidden] { display: none; }
+.pilula:hover { border-color: var(--roxo); }
+.pilula-seta { font-size: .8em; }
+/* o <select> nativo cobre a pílula inteira, invisível: ao tocar, abre as opções */
+.pilula select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; font-size: 16px; cursor: pointer;
+}
+.pilula select option { color: var(--texto); background: var(--branco); }
+.pilula.ativa { color: var(--branco); background: var(--roxo); border-color: var(--roxo); }
+.pilula:focus-within, .pilula-limpar:focus-visible { outline: 3px solid var(--roxo-escuro); outline-offset: 2px; }
+.pilula-limpar { color: var(--roxo); background: transparent; border-style: dashed; text-decoration: underline; }
+.contagem { margin: 6px 0; font-size: .95rem; }
+
+/* ---------- Cards de unidade: estilo lista ---------- */
+.lista-unidades { gap: 10px; }
+.cartao-unidade { gap: 4px; padding: 10px 14px; box-shadow: var(--sombra-leve); }
+.cartao-unidade-linha1 { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.unidade-nome { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.tipo-unidade { flex: none; padding: 2px 8px; font-size: .8rem; }
+.unidade-linha2 { flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: .95rem; }
+.unidade-linha2 svg { margin-top: 0; }
+.unidade-linha-horario { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+.cartao-unidade-selos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.cartao-unidade-selos:empty { display: none; }
+.selo-fala { padding: 2px 10px 2px 6px; font-size: .85rem; }
+.selo-fala svg { width: 16px; height: 16px; }
+.idiomas-equipe { margin-top: 0; }
+.chips { gap: 4px; }
+.chip-idioma { min-width: 32px; height: 24px; padding: 0 6px; font-size: .75rem; border-width: 1px; border-radius: 6px; }
+/* Movimento dentro do card: vira um selo; "Alto" ocupa a linha (tem o aviso) */
+.cartao-unidade .movimento {
+  margin: 0; padding: 2px 10px; gap: 2px;
+  font-size: .85rem; border-width: 1px; border-radius: 999px;
+}
+.cartao-unidade .mov-alto { flex-basis: 100%; border-radius: 10px; padding: 4px 10px; }
+.movimento-aviso { font-size: .85rem; }
+.resultado .lista-unidades { margin-bottom: 12px; }
+
+/* ---------- Detalhe da unidade ---------- */
+.cabecalho-unidade .cartao-unidade-topo { margin: 0 0 6px; }
+.bloco-movimento { margin: 8px 0 4px; }
+.bloco-movimento .movimento { font-size: 1rem; margin-top: 0; padding: 8px 12px; }
+.info-unidade { margin: 10px 0 6px; padding: 2px 14px; }
+.info-unidade > div { padding: 10px 0; }
+.info-unidade dd { font-size: 1rem; }
+.bloco { margin-top: 20px; }
+.lista-servicos { gap: 6px; }
+.lista-servicos li { padding: 8px 12px; }
+.grupo-idioma { margin-top: 10px; padding: 10px 12px; }
+.grupo-idioma-titulo { font-size: 1.05rem; margin-bottom: 6px; }
+.lista-profissionais li { padding: 8px 0; }
+.caixa-cartoes { margin: 10px 0; padding: 10px 12px; }
+.tela-unidade > .botao { margin-top: 20px; }
+
+/* ---------- Avisos e caixas ---------- */
+.aviso-saude { padding: 10px 12px; font-size: .95rem; border-left-width: 5px; }
+.caixa-alerta, .caixa-info { padding: 10px 12px; font-size: .95rem; border-left-width: 5px; }
+.aviso-reserva { margin: 2px 0 8px; padding: 4px 10px; font-size: .85rem; }
+
+/* ---------- Onde devo ir? ---------- */
+.tela-triagem .aviso-saude { margin-top: 8px; }
+.progresso { margin-bottom: 10px; font-size: .95rem; }
+.barra-progresso { height: 8px; }
+.pergunta-icone { font-size: 2.5rem; margin: 0; }
+.pergunta-texto { font-size: 1.3rem; margin-bottom: 14px; }
+.respostas { gap: 10px; }
+.resposta { min-height: 72px; padding: 10px; font-size: 1.15rem; }
+.resposta-incerto { min-height: 52px; font-size: 1rem; }
+html[data-tamanho] .resposta { min-height: 88px; }
+.link-anterior { margin-top: 10px; min-height: 44px; }
+.resultado-icone { font-size: 3rem; margin-bottom: 4px; }
+.resultado-texto { font-size: 1.05rem; }
+.resultado-192 h1 { font-size: 1.6rem; }
+.resultado h2 { margin-top: 18px; }
+.botao-emergencia { min-height: 64px; margin: 6px 0 12px; font-size: 1.25rem; }
+.caixa-cvv { margin: 12px 0; padding: 12px 14px; border-width: 2px; }
+
+/* ---------- Preciso de ajuda (janela) ---------- */
+.sobreposicao-caixa { padding: 12px 14px 18px; }
+.botao-fechar { min-height: 44px; }
+.ajuda-area h2 { margin: 6px 0 12px; }
+.opcao-ajuda { min-height: 72px; margin-bottom: 10px; padding: 10px 12px; gap: 12px; border-width: 2px; }
+.opcao-emoji { font-size: 2rem; }
+.opcao-titulo { font-size: 1.1rem; }
+.opcao-desc { font-size: .95rem; }
+
+/* ---------- Cartões de comunicação ---------- */
+.categoria { margin-top: 8px; }
+.categoria summary { min-height: 52px; padding: 6px 12px; gap: 10px; font-size: 1.05rem; }
+.categoria-icone { font-size: 1.4rem; }
+.categoria-conteudo { padding: 0 10px 10px; }
+.com-cartao { margin-top: 8px; padding: 10px 12px; }
+.com-pt, .para-paciente .com-pt, .para-paciente > p:first-child { font-size: 1.25rem; }
+.com-trad { font-size: .95rem; margin-bottom: 8px; }
+.com-acoes { gap: 6px; }
+.com-acoes .botao { min-height: 44px; font-size: .95rem; }
+.nivel-dor { min-height: 60px; }
+.nivel-dor .carinha { font-size: 1.5rem; }
+
+/* ---------- Notícias ---------- */
+.lista-noticias { margin: 10px 0; gap: 10px; }
+.cartao-noticia { gap: 12px; padding: 10px 12px; box-shadow: var(--sombra-leve); }
+.noticia-icone { width: 44px; height: 44px; font-size: 1.4rem; border-radius: 12px; }
+.noticia-titulo { font-size: 1.05rem; }
+.noticia-resumo { font-size: .95rem; }
+.chip-categoria { font-size: .8rem; padding: 1px 8px; }
+.noticia-data { font-size: .85rem; }
+.noticia h1 { margin: 8px 0 6px; font-size: 1.4rem; }
+.noticia-lide { font-size: 1.05rem; }
+.noticia-texto p { margin-bottom: 12px; }
+.caixa-outros-idiomas { margin: 16px 0; padding: 10px 12px; }
+.botao-idioma { min-height: 44px; padding: 4px 14px; }
+.noticia-recente { margin-bottom: 14px; }
+.noticia-recente-titulo { font-size: .85rem; margin-bottom: 6px; }
+
+/* ---------- Painel ---------- */
+.painel-conta { margin: 2px 0 8px; }
+.lembrete-turno { margin-bottom: 10px; padding: 10px 12px; font-size: 1rem; }
+.lembrete-movimento { padding: 10px 12px; }
+.abas-painel { gap: 6px; margin-bottom: 12px; }
+.abas-painel .aba { min-height: 44px; padding: 6px 12px; font-size: .95rem; }
+.painel-msg { padding: 8px 12px; }
+.lista-equipe, .lista-prof-painel { gap: 8px; }
+.membro-equipe, .prof-painel { padding: 10px 12px; box-shadow: var(--sombra-leve); border-left-width: 5px; }
+.membro-funcao { font-size: 1.05rem; }
+.membro-situacao { margin: 6px 0; }
+.botoes-presenca { gap: 8px; }
+.botao-presenca { min-height: 52px; font-size: 1rem; border-width: 2px; }
+.botoes-movimento { gap: 8px; margin: 12px 0; }
+.botao-movimento { min-height: 60px; font-size: 1.25rem; }
+.movimento-atual { font-size: 1rem; }
+.form-painel { gap: 6px; margin: 12px 0; }
+.form-painel label { margin-top: 6px; }
+.form-painel input[type="text"], .form-painel input[type="password"], .form-painel input[type="tel"],
+.form-painel input[type="time"], .form-painel input[type="date"], .form-painel select, .form-painel textarea {
+  min-height: 48px; font-size: 1rem; padding: 6px 12px;
+}
+.form-profissional, .form-noticia { padding: 12px; }
+.botoes-form { gap: 8px; margin-top: 8px; }
+.lista-noticias-painel { gap: 10px; }
+.grupo-noticia { padding: 10px 12px; box-shadow: var(--sombra-leve); }
+.versao-noticia { padding: 8px 0; }

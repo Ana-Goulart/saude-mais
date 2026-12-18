@@ -107,7 +107,7 @@ const TELA_ONDE_IR = (function () {
     comecar.addEventListener('click', function () { irPara({ fase: 'pergunta', indice: 0, resultado: null }); });
 
     return el('section', { class: 'tela tela-triagem' }, [
-      el('h1', { text: t('inicio.onde_ir') }),
+      COMUM.cabecalhoTela('#/inicio', t('inicio.onde_ir')),
       avisoSaude(),
       el('p', { class: 'subtitulo', text: t('triagem.intro') }),
       el('p', { class: 'caixa-alerta' }, [icone('telefone'), el('span', { text: t('triagem.intro_emergencia') })]),
@@ -263,7 +263,7 @@ const TELA_ONDE_IR = (function () {
         ordenadas.forEach(function (u) {
           const cartao = TELAS_UNIDADES.cartaoUnidade(u, meu, config.funcoes);
           if (config.servicoPreferido && TELAS_UNIDADES.temServico(u, [config.servicoPreferido])) {
-            cartao.querySelector('.cartao-unidade-topo').append(
+            cartao.querySelector('.cartao-unidade-selos').prepend(
               el('span', { class: 'selo-servico', text: t('servicos.' + config.servicoPreferido) }));
           }
           cartao.addEventListener('click', function () { voltandoDeUnidade = true; });

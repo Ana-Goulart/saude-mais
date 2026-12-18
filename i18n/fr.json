@@ -86,7 +86,9 @@
     "selo_ausente": "absent aujourd'hui",
     "filtro_servico": "Service",
     "todos_servicos": "Tous les services",
-    "servico_odontologia": "Soins dentaires (dentiste)"
+    "servico_odontologia": "Soins dentaires (dentiste)",
+    "pilula_tipo": "Type",
+    "pilula_servico": "Service"
   },
   "unidade": {
     "endereco": "Adresse",

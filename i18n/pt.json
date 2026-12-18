@@ -86,7 +86,9 @@
     "selo_ausente": "ausente hoje",
     "filtro_servico": "Serviço",
     "todos_servicos": "Todos os serviços",
-    "servico_odontologia": "Odontologia (dentista)"
+    "servico_odontologia": "Odontologia (dentista)",
+    "pilula_tipo": "Tipo",
+    "pilula_servico": "Serviço"
   },
   "unidade": {
     "endereco": "Endereço",

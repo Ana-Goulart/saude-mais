@@ -18,8 +18,9 @@
     <!-- Linha 1: logo + idioma (sempre visível) -->
     <div class="topo-interno">
       <a class="logo" id="logo" href="#/" data-i18n-aria="header.ir_inicio">
-        <img src="icons/icon.svg" alt="" width="32" height="32">
-        <span data-i18n="app.nome">Saúde+</span>
+        <img class="logo-icone" src="icons/icon.svg" alt="" width="32" height="32">
+        <!-- O nome é a marca (igual em todos os idiomas): "Saúde" em branco e o "+" em amarelo -->
+        <span class="logo-texto">Saúde<span class="logo-mais">+</span></span>
       </a>
       <!-- Mostra só globo + sigla ("PT"). O <select> invisível fica por cima:
            ao tocar, o celular abre a lista com os nomes completos dos idiomas. -->
@@ -154,27 +155,30 @@
   <!-- Tela 5: lista de unidades -->
   <template id="tela-unidades">
     <section class="tela">
-      <a class="link-voltar" href="#/inicio">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
-        <span data-i18n="comum.voltar"></span>
-      </a>
-      <h1 data-i18n="inicio.unidades"></h1>
-      <p class="subtitulo" data-i18n="inicio.unidades_desc"></p>
+      <div class="cabecalho-tela">
+        <a class="link-voltar seta-voltar" href="#/inicio">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
+          <span class="sr" data-i18n="comum.voltar"></span>
+        </a>
+        <h1 data-i18n="inicio.unidades"></h1>
+      </div>
 
-      <div class="filtros" role="group" data-i18n-aria="unidades.filtros">
-        <label class="campo">
-          <span data-i18n="unidades.filtro_idioma"></span>
-          <select id="filtro-idioma"></select>
+      <!-- Filtros em "pílulas": o <select> nativo fica invisível por cima da pílula.
+           Ao tocar, o celular abre a lista de opções (folha inferior no celular, lista no computador). -->
+      <div class="filtros-pilulas" role="group" data-i18n-aria="unidades.filtros">
+        <label class="pilula" id="pilula-idioma">
+          <span class="pilula-texto" aria-hidden="true"></span><span class="pilula-seta" aria-hidden="true">▾</span>
+          <select id="filtro-idioma" data-i18n-aria="unidades.filtro_idioma"></select>
         </label>
-        <label class="campo">
-          <span data-i18n="unidades.filtro_tipo"></span>
-          <select id="filtro-tipo"></select>
+        <label class="pilula" id="pilula-tipo">
+          <span class="pilula-texto" aria-hidden="true"></span><span class="pilula-seta" aria-hidden="true">▾</span>
+          <select id="filtro-tipo" data-i18n-aria="unidades.filtro_tipo"></select>
         </label>
-        <label class="campo">
-          <span data-i18n="unidades.filtro_servico"></span>
-          <select id="filtro-servico"></select>
+        <label class="pilula" id="pilula-servico">
+          <span class="pilula-texto" aria-hidden="true"></span><span class="pilula-seta" aria-hidden="true">▾</span>
+          <select id="filtro-servico" data-i18n-aria="unidades.filtro_servico"></select>
         </label>
-        <button type="button" class="botao-texto" id="limpar-filtros" data-i18n="unidades.limpar"></button>
+        <button type="button" class="pilula pilula-limpar" id="limpar-filtros" data-i18n="unidades.limpar"></button>
       </div>
 
       <p class="contagem" id="contagem" role="status" aria-live="polite"></p>
@@ -185,10 +189,6 @@
   <!-- Tela 6: detalhe da unidade -->
   <template id="tela-unidade">
     <section class="tela tela-unidade">
-      <a class="link-voltar voltar-lista" href="#/unidades">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
-        <span data-i18n="unidade.voltar_lista"></span>
-      </a>
       <div id="detalhe"></div>
       <a class="botao botao-secundario voltar-lista" href="#/unidades" data-i18n="unidade.voltar_lista"></a>
     </section>
@@ -202,6 +202,7 @@
   </template>
 
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/comum.js"></script>
   <script src="assets/js/cidades.js"></script>
   <script src="assets/js/dados.js"></script>
   <script src="assets/js/movimento.js"></script>

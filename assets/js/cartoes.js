@@ -215,7 +215,7 @@ const TELA_CARTOES = (function () {
   // ---------- Tela ----------
   function mostrar(main) {
     const secao = el('section', { class: 'tela tela-cartoes' }, [
-      el('h1', { text: t('cartoes.titulo') }),
+      COMUM.cabecalhoTela('#/inicio', t('cartoes.titulo')),
       el('p', { class: 'subtitulo', text: t('cartoes.intro') })
     ]);
 

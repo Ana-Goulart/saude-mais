@@ -86,7 +86,9 @@
     "selo_ausente": "pa disponib jodi a",
     "filtro_servico": "Sèvis",
     "todos_servicos": "Tout sèvis",
-    "servico_odontologia": "Swen dan (dantis)"
+    "servico_odontologia": "Swen dan (dantis)",
+    "pilula_tipo": "Kalite",
+    "pilula_servico": "Sèvis"
   },
   "unidade": {
     "endereco": "Adrès",

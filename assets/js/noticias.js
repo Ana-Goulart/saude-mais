@@ -179,7 +179,7 @@ const NOTICIAS = (function () {
   async function lista(main, rota, ativo) {
     const c = cidadeSalva();
     const sec = el('section', { class: 'tela tela-noticias' }, [
-      el('h1', { text: t('noticias.titulo') }),
+      COMUM.cabecalhoTela('#/inicio', t('noticias.titulo')),
       el('p', { class: 'subtitulo', text: t('noticias.subtitulo', { cidade: c.nome }) })
     ]);
     const caixa = el('div', { class: 'lista-noticias-caixa' }, [el('p', { class: 'carregando', text: t('noticias.carregando') })]);

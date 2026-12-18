@@ -86,7 +86,9 @@
     "selo_ausente": "no disponible hoy",
     "filtro_servico": "Servicio",
     "todos_servicos": "Todos los servicios",
-    "servico_odontologia": "Odontología (dentista)"
+    "servico_odontologia": "Odontología (dentista)",
+    "pilula_tipo": "Tipo",
+    "pilula_servico": "Servicio"
   },
   "unidade": {
     "endereco": "Dirección",

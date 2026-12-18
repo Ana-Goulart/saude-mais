@@ -168,8 +168,12 @@ const TELAS_UNIDADES = (function () {
       .map(function (x) { return x.u; });
   }
 
-  function chipTipo(tipo) {
-    return el('span', { class: 'tipo-unidade tipo-' + tipo.toLowerCase(), text: t('tipos.' + tipo) });
+  // curto = só o nome, sem a explicação entre parênteses ("UPA (pronto atendimento 24h)" -> "UPA")
+  function semParenteses(texto) { return String(texto).replace(/\s*\(.*\)\s*$/, ''); }
+  function chipTipo(tipo, curto) {
+    const nome = t('tipos.' + tipo);
+    return el('span', { class: 'tipo-unidade tipo-' + tipo.toLowerCase(), text: curto ? semParenteses(nome) : nome,
+      title: curto ? nome : null });
   }
 
   function mensagemErro() {
@@ -207,15 +211,18 @@ const TELAS_UNIDADES = (function () {
       href: '#/unidade/' + u.id
     });
 
-    const topo = el('span', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]);
-    a.append(topo);
-    a.append(el('h2', { class: 'unidade-nome', text: u.nome }));
-    a.append(el('span', { class: 'unidade-linha' }, [icone('local'), el('span', { text: textoLocal(u) })]));
-    a.append(el('span', { class: 'unidade-linha' }, [icone('relogio'), el('span', { text: textoHorario(u) })]));
-    const mov = MOVIMENTO.indicador(u); // só UPAs
-    if (mov) a.append(mov);
+    // Linha 1: nome e tipo
+    a.append(el('span', { class: 'cartao-unidade-linha1' }, [
+      el('h2', { class: 'unidade-nome', text: u.nome }),
+      chipTipo(u.tipo, true)
+    ]));
+    // Linha 2: bairro e horário
+    a.append(el('span', { class: 'unidade-linha unidade-linha2' }, [
+      icone('local', 18), el('span', { text: textoLocal(u) }),
+      el('span', { class: 'unidade-linha-horario' }, [icone('relogio', 18), el('span', { text: textoHorario(u) })])
+    ]));
 
-    // Idiomas da equipe: siglas na tela, nomes completos para leitores de tela
+    // Linha 3: selos — idioma (fala sua língua), movimento (só UPAs) e siglas dos idiomas da equipe
     const idiomas = ordenarIdiomas(u.idiomas, meu);
     const chips = el('span', { class: 'chips', 'aria-hidden': 'true' });
     idiomas.forEach(function (c) {
@@ -225,10 +232,13 @@ const TELAS_UNIDADES = (function () {
         text: c.toUpperCase()
       }));
     });
-    a.append(el('span', { class: 'idiomas-equipe' }, [
-      el('span', { class: 'idiomas-rotulo', 'aria-hidden': 'true', text: t('unidades.idiomas_equipe') + ':' }),
-      chips,
-      el('span', { class: 'sr', text: t('unidades.idiomas_equipe') + ': ' + idiomas.map(nomeIdioma).join(', ') + '.' })
+    a.append(el('span', { class: 'cartao-unidade-selos' }, [
+      situacao ? selo(situacao) : null,
+      MOVIMENTO.indicador(u), // só UPAs (null nas outras)
+      el('span', { class: 'idiomas-equipe' }, [
+        chips,
+        el('span', { class: 'sr', text: t('unidades.idiomas_equipe') + ': ' + idiomas.map(nomeIdioma).join(', ') + '.' })
+      ])
     ]));
     return a;
   }
@@ -297,7 +307,7 @@ const TELAS_UNIDADES = (function () {
       ultimaLista = '#/unidades' + (consulta ? '?' + consulta : '');
       if (location.hash !== ultimaLista) history.replaceState(null, '', ultimaLista);
 
-      limpar.disabled = fi === 'todos' && ft === 'todos' && fs === 'todos';
+      atualizarPilulas(fi, ft, fs);
 
       // Filtra e ordena: quem fala o idioma do usuário (confirmado hoje) vem primeiro
       // Com filtro de serviço, o idioma vale para os profissionais DESSE serviço
@@ -327,6 +337,21 @@ const TELAS_UNIDADES = (function () {
         return;
       }
       filtradas.forEach(function (u) { caixa.append(cartaoUnidade(u, meu, funcoes)); });
+    }
+
+    // Pílulas: mostram o valor escolhido e ficam destacadas quando o filtro está ativo
+    function pilula(id, ativa, texto) {
+      const p = main.querySelector('#' + id);
+      p.classList.toggle('ativa', ativa);
+      p.querySelector('.pilula-texto').textContent = texto;
+    }
+    function atualizarPilulas(fi, ft, fs) {
+      const idioma = I18N.lista.find(function (i) { return i.codigo === fi; });
+      pilula('pilula-idioma', fi !== 'todos', '🌐 ' + (idioma ? idioma.nome : t('unidades.todos_idiomas')));
+      pilula('pilula-tipo', ft !== 'todos', ft !== 'todos' ? semParenteses(t('tipos.' + ft)) : t('unidades.pilula_tipo'));
+      pilula('pilula-servico', fs !== 'todos', fs !== 'todos' ? semParenteses(t('unidades.servico_' + fs)) : t('unidades.pilula_servico'));
+      // "Limpar" só aparece quando há algum filtro ativo
+      limpar.hidden = fi === 'todos' && ft === 'todos' && fs === 'todos';
     }
 
     function limparFiltros() {
@@ -440,7 +465,7 @@ const TELAS_UNIDADES = (function () {
     caixa.innerHTML = '';
 
     if (!u) {
-      caixa.append(el('h1', { text: t('unidade.nao_encontrada') }));
+      caixa.append(COMUM.cabecalhoTela(voltar, t('unidade.nao_encontrada'), 'voltar-lista'));
       return;
     }
 
@@ -448,8 +473,8 @@ const TELAS_UNIDADES = (function () {
     const situacao = situacaoIdioma(u, meu);
 
     caixa.append(el('div', { class: 'cabecalho-unidade' }, [
-      el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]),
-      el('h1', { text: u.nome })
+      COMUM.cabecalhoTela(voltar, u.nome, 'voltar-lista'),
+      el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null])
     ]));
 
     const avisoReserva = DADOS.aviso();

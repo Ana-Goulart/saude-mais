@@ -55,6 +55,7 @@ saude-mais/
 │   ├── css/style.css     Visual (mobile-first, roxo/lilás)
 │   └── js/
 │       ├── i18n.js       Sistema de tradução
+│       ├── comum.js      Cabeçalho "← Título" das telas internas
 │       ├── cidades.js    Lista de estados e cidades (com as coordenadas usadas na previsão do tempo)
 │       ├── dados.js      Busca as unidades (API ou reserva) e o aviso "Dados de demonstração"
 │       ├── movimento.js  Indicador "Movimento agora" das UPAs (validade e textos)
@@ -168,7 +169,7 @@ As unidades confirmadas hoje aparecem primeiro.
 ### Unidades de saúde
 
 - **Lista:** cada card mostra nome, tipo, bairro, horário e as siglas dos idiomas falados pela equipe. Quando alguém na unidade fala o idioma escolhido no site, aparece um selo verde, por exemplo **"Pale kreyòl"**, e essas unidades vêm primeiro.
-- **Filtros:** idioma falado pela equipe (começa no idioma do site) e tipo de unidade (UBS, UPA, hospital). Os filtros ficam guardados no endereço. Assim, ao voltar do detalhe, a lista continua filtrada.
+- **Filtros:** uma linha de "pílulas" que rola para o lado: **🌐 idioma** (começa no idioma do site), **Tipo**, **Serviço** e **Limpar** (só aparece com algum filtro ativo). Ao tocar, abre a lista de opções do próprio celular. A pílula mostra o valor escolhido (ex.: "🌐 English") e fica roxa quando o filtro está ativo. Os filtros ficam guardados no endereço. Assim, ao voltar do detalhe, a lista continua filtrada.
 - **Detalhe:** endereço, telefone (toque para ligar), horário, especialidades, exames, outros serviços e a seção **"Quem fala sua língua"**, com os profissionais (função e turno) agrupados por idioma. O idioma da pessoa aparece primeiro. Os nomes dos profissionais não são mostrados.
 
 ### De onde vêm os dados
@@ -540,7 +541,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v9'` → `'v10'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v11'` → `'v12'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 

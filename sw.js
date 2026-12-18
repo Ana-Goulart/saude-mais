@@ -13,7 +13,7 @@
      Sem internet, o site usa as cópias salvas de data/unidades.json e
      data/noticias.json e avisa "Dados de demonstração".
    ========================================================= */
-const CACHE_VERSION = 'v9'; // v9: notícias de saúde, dados sempre frescos e aviso de reserva
+const CACHE_VERSION = 'v11'; // v11: nova logo (ícone em quadrado branco) e visual mais compacto
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -22,6 +22,7 @@ const ARQUIVOS_BASE = [
   'manifest.json',
   'assets/css/style.css',
   'assets/js/i18n.js',
+  'assets/js/comum.js',
   'assets/js/cidades.js',
   'assets/js/dados.js',
   'assets/js/movimento.js',
