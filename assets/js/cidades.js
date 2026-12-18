@@ -34,9 +34,11 @@ const LOCAIS = {
     { uf: 'TO', nome: 'Tocantins' }
   ],
   // cidades por estado (ativo: true = já tem dados no Saúde+)
+  // lat/lon: usadas na previsão do tempo (alerta de saúde do clima, assets/js/clima.js).
+  // A Cidade Exemplo é fictícia: usa como referência a região de Belo Horizonte.
   cidades: {
     MG: [
-      { id: 'cidade-exemplo', nome: 'Cidade Exemplo', ativo: true }
+      { id: 'cidade-exemplo', nome: 'Cidade Exemplo', ativo: true, lat: -19.92, lon: -43.94 }
     ]
   },
   estadoPadrao: 'MG'

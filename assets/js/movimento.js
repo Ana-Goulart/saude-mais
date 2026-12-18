@@ -3,9 +3,10 @@
 
    A UPA informa no painel: Baixo, Médio ou Alto. Aqui decidimos
    se a informação ainda vale e como mostrar:
-   - Baixo e Médio valem 2 horas; Alto vale 1 hora.
+   - A UPA atualiza de hora em hora (o painel lembra). Para cobrir esse ciclo
+     com folga, Baixo e Médio valem 1h30; Alto vale no máximo 1 hora.
    - Vencido (ou nunca informado): "⚪ Sem informação recente sobre o movimento".
-   - O texto fica sempre no passado ("Movimento alto às 14h20").
+   - Sempre com o horário ao lado: "Movimento alto · atualizado às 14:20".
    - Sempre cor + ícone + palavra (quem não distingue cores lê a palavra).
    - Alto: aviso fixo para a pessoa vir mesmo assim.
    Aparece SÓ para UPAs: na lista, no detalhe e nos resultados UPA e
@@ -14,7 +15,7 @@
 const MOVIMENTO = (function () {
   'use strict';
 
-  const VALIDADE_MINUTOS = { baixo: 120, medio: 120, alto: 60 };
+  const VALIDADE_MINUTOS = { baixo: 90, medio: 90, alto: 60 };
   const ICONE = { baixo: '🟢', medio: '🟡', alto: '🔴', sem_info: '⚪' };
 
   // Para ordenar UPAs empatadas no idioma: movimento mais baixo primeiro.
@@ -36,11 +37,10 @@ const MOVIMENTO = (function () {
     return n ? PESO[n] : 0;
   }
 
-  // "2026-12-17 14:20:00" -> "14h20" (pt, fr, ht) ou "14:20" (en, es)
+  // "2026-12-17 14:20:00" -> "14:20" (HH:MM em todos os idiomas)
   function hora(em) {
     const m = /[ T](\d{2}):(\d{2})/.exec(em || '');
-    if (!m) return '';
-    return ['en', 'es'].includes(I18N.atual) ? m[1] + ':' + m[2] : m[1] + 'h' + m[2];
+    return m ? m[1] + ':' + m[2] : '';
   }
 
   // Elemento do indicador (ou null se não for UPA).
@@ -48,9 +48,7 @@ const MOVIMENTO = (function () {
   function indicador(u, agora) {
     const nivel = nivelAtual(u, agora);
     if (!nivel) return null;
-    const texto = nivel === 'sem_info'
-      ? I18N.t('movimento.sem_info')
-      : I18N.t('movimento.' + nivel, { hora: hora(u.movimento.em) });
+    const texto = I18N.t('movimento.' + nivel);
     const caixa = document.createElement('span');
     caixa.className = 'movimento mov-' + nivel;
 
@@ -64,6 +62,13 @@ const MOVIMENTO = (function () {
     tx.className = 'movimento-texto';
     tx.textContent = texto;
     linha.append(ic, tx);
+    // "atualizado às HH:MM" ao lado do status (só quando a informação vale)
+    if (nivel !== 'sem_info') {
+      const h = document.createElement('span');
+      h.className = 'movimento-hora';
+      h.textContent = '· ' + I18N.t('movimento.atualizado', { hora: hora(u.movimento.em) });
+      linha.append(h);
+    }
     caixa.append(linha);
 
     if (nivel === 'alto') {

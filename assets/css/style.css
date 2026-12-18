@@ -1013,3 +1013,47 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 .painel [hidden] { display: none !important; }
 /* Na tela cheia (coluna flex), o "Fechar" fica no canto direito, sem esticar */
 .tela-cheia .botao-fechar { align-self: flex-end; float: none; }
+
+/* =========================================================
+   Alerta de saúde do clima (cartão no topo de #/inicio)
+   Cor + texto do nível ("Alerta forte…", "Atenção…"): nunca só a cor.
+   ========================================================= */
+.caixa-clima:empty { display: none; }
+.cartao-clima {
+  margin: 4px 0 20px; padding: 14px 16px 10px;
+  border-radius: var(--raio); border: 2px solid var(--lilas-medio);
+  background: var(--branco); box-shadow: var(--sombra);
+}
+.cartao-clima [hidden] { display: none !important; }
+.clima-forte   { background: #FDE7E7; border-color: var(--vermelho); }
+.clima-atencao { background: var(--aviso-fundo); border-color: var(--aviso-borda); }
+.clima-topo { display: flex; align-items: center; gap: 12px; }
+.clima-icone { font-size: 2.6rem; line-height: 1; }
+.clima-resumo p { margin: 0; }
+.clima-titulo { font-weight: 800; font-size: 1.05rem; }
+.clima-forte .clima-titulo { color: var(--vermelho-escuro); }
+.clima-atencao .clima-titulo { color: #6B4A00; }
+.clima-temp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.clima-agora { font-size: 2rem; font-weight: 900; color: var(--texto); }
+.clima-maxmin { color: var(--texto-suave); font-weight: 600; }
+.clima-orientacoes { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 8px; }
+.clima-item { display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+.clima-item-icone { font-size: 1.3rem; line-height: 1.1; }
+.clima-item-forte { font-weight: 700; }
+.clima-ver-todas { padding-left: 0; }
+.clima-fonte { margin: 6px 0 0; font-size: .85rem; color: var(--texto-suave); }
+.clima-fonte a { color: inherit; }
+
+/* Movimento: "atualizado às HH:MM" ao lado do status */
+.movimento-linha { flex-wrap: wrap; }
+.movimento-hora { font-weight: 500; color: var(--texto-suave); }
+
+/* Painel: lembrete de hora em hora (UPAs) */
+.lembrete-movimento {
+  margin: 0 0 16px; padding: 14px 16px; border-radius: 12px;
+  background: #FFF1F0; border: 2px solid var(--vermelho);
+}
+.lembrete-movimento p { margin: 0 0 8px; font-size: 1.1rem; }
+.lembrete-mov-ultima { font-size: .95rem; color: var(--texto-suave); }
+.botoes-movimento-compactos { grid-template-columns: repeat(3, 1fr); margin: 8px 0 0; gap: 8px; }
+.botoes-movimento-compactos .botao-movimento { min-height: 60px; font-size: 1.1rem; flex-direction: column; gap: 2px; }

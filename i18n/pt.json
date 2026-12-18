@@ -324,11 +324,12 @@
     }
   },
   "movimento": {
-    "baixo": "Movimento baixo às {hora}",
-    "medio": "Movimento médio às {hora}",
-    "alto": "Movimento alto às {hora}",
+    "baixo": "Movimento baixo",
+    "medio": "Movimento médio",
+    "alto": "Movimento alto",
     "sem_info": "Sem informação recente sobre o movimento",
-    "aviso_alto": "Se você precisa de atendimento, venha mesmo assim. Casos graves são atendidos primeiro. Em emergência, ligue 192."
+    "aviso_alto": "Se você precisa de atendimento, venha mesmo assim. Casos graves são atendidos primeiro. Em emergência, ligue 192.",
+    "atualizado": "atualizado às {hora}"
   },
   "painel": {
     "titulo": "Painel da unidade",
@@ -369,7 +370,7 @@
     "falta_marcar": "Marque \"Presente hoje\" ou \"Não atende hoje\" para: {pessoas}.",
     "equipe_confirmada": "Equipe de hoje confirmada às {hora}.",
     "movimento_titulo": "Movimento agora",
-    "movimento_desc": "Como está a espera agora? O site mostra Baixo e Médio por 2 horas e Alto por 1 hora. Depois disso, aparece \"Sem informação recente\".",
+    "movimento_desc": "Como está a espera agora? Atualize de hora em hora. O site mostra Baixo e Médio por até 1h30 e Alto por até 1 hora. Depois disso, aparece \"Sem informação recente\".",
     "nivel_baixo": "Baixo",
     "nivel_medio": "Médio",
     "nivel_alto": "Alto",
@@ -408,6 +409,38 @@
     "grupo_servico": "Serviços",
     "grupo_exame": "Exames",
     "horario_invalido": "Confira o horário: o de fechar precisa ser depois do de abrir.",
-    "unidade_salva": "Dados da unidade salvos."
+    "unidade_salva": "Dados da unidade salvos.",
+    "lembrete_movimento": "Atualize o movimento da unidade",
+    "lembrete_movimento_ultima": "Última atualização às {hora}, há {tempo}.",
+    "lembrete_movimento_nunca": "Ainda não há registro de movimento.",
+    "movimento_atualizado": "Movimento atualizado: {nivel}, às {hora}.",
+    "movimento_atrasado": "Já passou 1 hora desde a última atualização: toque no movimento de agora.",
+    "tempo_min": "{n} min",
+    "tempo_h": "{h} h {n} min"
+  },
+  "clima": {
+    "rotulo": "Alerta de saúde do clima",
+    "titulo_forte": "Alerta forte de saúde hoje",
+    "titulo_atencao": "Atenção à saúde hoje",
+    "titulo_ok": "Clima de hoje",
+    "agora": "agora",
+    "maxima": "Máx. {t}°C",
+    "minima": "Mín. {t}°C",
+    "nenhum": "Nenhum alerta de saúde do clima para hoje.",
+    "ver_todas": "Ver todas ({n})",
+    "ver_menos": "Ver menos",
+    "fonte": "Previsão:",
+    "demo": "Demonstração (dados simulados)",
+    "orientacoes": {
+      "calor": "Calor de até {max}°C: beba água várias vezes ao dia, use roupas leves e evite o sol das 10h às 16h.",
+      "calor_forte": "Calor muito forte: atenção redobrada com idosos, bebês e quem trabalha na rua.",
+      "insolacao": "Tontura, dor de cabeça e pele quente e seca podem ser insolação: procure atendimento.",
+      "uv": "Sol muito forte (índice UV {uv}): use protetor solar, chapéu e roupas que protejam a pele.",
+      "seco": "Ar muito seco (umidade de {umidade}%): beba bastante água e evite exercícios nas horas mais secas da tarde.",
+      "dengue": "Depois da chuva, confira se ficou água parada em vasos, pneus, calhas e quintal: é onde nasce o mosquito da dengue.",
+      "chuva_forte": "Chuva forte prevista ({mm} mm): evite áreas alagadas. Em situação de risco, ligue para a Defesa Civil: 199.",
+      "frio": "Frio (mínima de {min}°C): agasalhe-se e dê atenção especial a idosos e crianças.",
+      "rua": "Conhece alguém em situação de rua? Informe a assistência social da cidade."
+    }
   }
 }

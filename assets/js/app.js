@@ -198,10 +198,12 @@
   }
 
   // ---------- Tela 3: início da cidade ----------
-  function telaInicio() {
+  function telaInicio(main, rota, ativo) {
     main.appendChild(copiarModelo('tela-inicio'));
     const c = cidadeSalva();
     main.querySelector('#nome-cidade').textContent = I18N.t('inicio.local', { cidade: c.nome + ' – ' + c.uf });
+    // Alerta de saúde do clima: chega depois (sem atrasar a tela); sem previsão, não aparece
+    CLIMA.mostrar(main.querySelector('#cartao-clima'), c, ativo);
   }
 
   // ---------- Telas ainda em construção ----------

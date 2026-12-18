@@ -58,7 +58,7 @@ CREATE TABLE unidades (
   hora_fechamento    TIME         NULL,
   funciona_24h       TINYINT(1)   NOT NULL DEFAULT 0,
   -- Movimento agora (só UPAs), informado no painel.
-  -- O site mostra Baixo/Médio por 2 horas e Alto por 1 hora; depois, "sem informação recente".
+  -- O painel lembra a UPA de atualizar de hora em hora. O site mostra Baixo/Médio por 1h30 e Alto por 1 hora; depois, "sem informação recente".
   movimento          ENUM('baixo','medio','alto') NULL,
   movimento_em       DATETIME     NULL,          -- horário de Brasília
   latitude           DECIMAL(9,6) NULL,

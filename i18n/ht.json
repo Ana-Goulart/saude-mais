@@ -324,10 +324,36 @@
     }
   },
   "movimento": {
-    "baixo": "Te gen ti kras moun a {hora}",
-    "medio": "Te gen yon kantite moun mwayen a {hora}",
-    "alto": "Te gen anpil moun a {hora}",
+    "baixo": "Ti kras moun",
+    "medio": "Yon kantite moun mwayen",
+    "alto": "Anpil moun",
     "sem_info": "Pa gen enfòmasyon resan sou kantite moun",
-    "aviso_alto": "Si ou bezwen swen, vini kanmenm. Ka ki grav yo pase anvan. Si se yon ijans, rele 192."
+    "aviso_alto": "Si ou bezwen swen, vini kanmenm. Ka ki grav yo pase anvan. Si se yon ijans, rele 192.",
+    "atualizado": "mete ajou a {hora}"
+  },
+  "clima": {
+    "rotulo": "Alèt sante pou tan an",
+    "titulo_forte": "Gwo alèt sante jodi a",
+    "titulo_atencao": "Atansyon ak sante jodi a",
+    "titulo_ok": "Tan an jodi a",
+    "agora": "kounye a",
+    "maxima": "Maks. {t}°C",
+    "minima": "Min. {t}°C",
+    "nenhum": "Pa gen alèt sante pou tan an jodi a.",
+    "ver_todas": "Wè tout ({n})",
+    "ver_menos": "Wè mwens",
+    "fonte": "Previzyon:",
+    "demo": "Demonstrasyon (done similye)",
+    "orientacoes": {
+      "calor": "Chalè rive {max}°C: bwè dlo souvan, mete rad ki lejè epi evite solèy ant 10è dimaten ak 4è apremidi.",
+      "calor_forte": "Gwo chalè: fè plis atansyon ak granmoun, tibebe ak moun ki travay nan lari.",
+      "insolacao": "Tèt vire, tèt fè mal ak po ki cho epi sèk ka se yon kou chalè: al chèche swen.",
+      "uv": "Solèy la fò anpil (endis UV {uv}): mete krèm solèy, chapo ak rad ki pwoteje po ou.",
+      "seco": "Lè a sèk anpil (imidite {umidade}%): bwè anpil dlo epi evite fè egzèsis nan lè ki pi sèk apremidi a.",
+      "dengue": "Apre lapli, gade si gen dlo ki rete kanpe nan po flè, kawoutchou, goutyè ak lakou: se la moustik deng lan fèt.",
+      "chuva_forte": "Gen gwo lapli ki prevwa ({mm} mm): evite zòn ki inonde. Si ou an danje, rele Defans Sivil: 199.",
+      "frio": "Fredi (minimòm {min}°C): abiye cho epi fè atansyon espesyal ak granmoun ak timoun.",
+      "rua": "Ou konnen yon moun k ap viv nan lari? Avèti sèvis asistans sosyal vil la."
+    }
   }
 }

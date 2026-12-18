@@ -11,7 +11,7 @@
    - API (pasta /api/): nunca vai para o cache, sempre dados atuais.
      Sem internet, o site usa a cópia salva de data/unidades.json.
    ========================================================= */
-const CACHE_VERSION = 'v7'; // v7: cartões em tela cheia (sem "null", cobre a tela toda, frase maior)
+const CACHE_VERSION = 'v8'; // v8: alerta de saúde do clima e movimento de hora em hora
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -29,6 +29,7 @@ const ARQUIVOS_BASE = [
   'assets/js/voz.js',
   'assets/js/acessibilidade.js',
   'assets/js/cartoes.js',
+  'assets/js/clima.js',
   'assets/js/painel.js',
   'assets/js/app.js',
   'data/unidades.json',

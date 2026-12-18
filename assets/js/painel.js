@@ -79,7 +79,8 @@ const TELA_PAINEL = (function () {
   }
   function mensagem(alvo, texto, tipo) {
     alvo.textContent = texto || '';
-    alvo.className = 'painel-msg' + (tipo ? ' msg-' + tipo : '');
+    alvo.classList.remove('msg-ok', 'msg-erro', 'msg-aviso');
+    if (tipo) alvo.classList.add('msg-' + tipo);
   }
 
   // ---------- Conversa com a API ----------
@@ -121,7 +122,52 @@ const TELA_PAINEL = (function () {
 
   async function carregarSessao() {
     sessao = await api(API.sessao);
+    if (sessao.unidade) prepararMovimento(sessao.unidade.movimento);
     return sessao;
+  }
+
+  // ---------- Movimento (só UPAs) ----------
+  // O servidor manda há quantos minutos foi o último registro; guardamos o instante
+  // para saber, minuto a minuto, quando passa de 1 hora (lembrete) ou vence no site.
+  const LEMBRETE_MOVIMENTO_MIN = 60; // atualizar de hora em hora
+  function prepararMovimento(m) {
+    if (m && typeof m.minutos_atras === 'number') m.registrado_ms = Date.now() - m.minutos_atras * 60000;
+  }
+  function idadeMovimento() { // minutos desde o último registro (Infinity se nunca)
+    const m = sessao && sessao.unidade && sessao.unidade.movimento;
+    return m && typeof m.registrado_ms === 'number' ? (Date.now() - m.registrado_ms) / 60000 : Infinity;
+  }
+  function textoTempo(min) {
+    const n = Math.max(0, Math.floor(min));
+    return n < 60 ? tp('painel.tempo_min', { n: n }) : tp('painel.tempo_h', { h: Math.floor(n / 60), n: n % 60 });
+  }
+  async function salvarMovimento(nivel) {
+    const r = await api(API.movimento, { nivel: nivel });
+    sessao.unidade.movimento = r.movimento;
+    prepararMovimento(r.movimento);
+    return r.movimento;
+  }
+  // Os três botões grandes (usados na aba Movimento e no lembrete do topo)
+  function botoesMovimento(depois, classe) {
+    const grupo = el('div', { class: 'botoes-movimento' + (classe ? ' ' + classe : ''), role: 'group', 'aria-label': tp('painel.movimento_titulo') });
+    ['baixo', 'medio', 'alto'].forEach(function (nivel) {
+      const b = el('button', { type: 'button', class: 'botao-movimento mov-' + nivel, 'data-nivel': nivel, 'aria-pressed': 'false' }, [
+        el('span', { class: 'movimento-icone', 'aria-hidden': 'true', text: MOVIMENTO.ICONE[nivel] }),
+        el('span', { text: tp('painel.nivel_' + nivel) })
+      ]);
+      b.addEventListener('click', async function () {
+        grupo.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        try {
+          depois(null, await salvarMovimento(nivel));
+        } catch (e) {
+          depois(e);
+        } finally {
+          grupo.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
+        }
+      });
+      grupo.append(b);
+    });
+    return grupo;
   }
 
   // ---------- Lembrete na troca de turno (7h, 13h, 19h) ----------
@@ -207,9 +253,37 @@ const TELA_PAINEL = (function () {
     ]);
     lembrete.hidden = !emTrocaDeTurno(new Date());
     raiz.append(lembrete);
+
+    // UPAs: lembrete DE HORA EM HORA (fora da aba Movimento, que já tem os botões)
+    let lembreteMov = null;
+    if (ehUpa && abaAtual.id !== 'movimento') {
+      const ultima = el('span', { class: 'lembrete-mov-ultima' });
+      const msgMov = el('p', { class: 'painel-msg', role: 'status', 'aria-live': 'polite' });
+      lembreteMov = el('div', { class: 'lembrete-movimento', role: 'region', 'aria-label': tp('painel.lembrete_movimento') }, [
+        el('p', {}, [el('span', { 'aria-hidden': 'true', text: '⏱️ ' }), el('strong', { text: tp('painel.lembrete_movimento') }), el('br'), ultima]),
+        botoesMovimento(function (erro, m) {
+          if (erro) { mensagem(msgMov, erro.message, 'erro'); return; }
+          atualizarLembretes();
+          mensagem(raiz.querySelector('.painel-msg-topo'), tp('painel.movimento_atualizado', { nivel: tp('painel.nivel_' + m.nivel), hora: horaDe(m.em) }), 'ok');
+        }, 'botoes-movimento-compactos'),
+        msgMov
+      ]);
+      raiz.append(lembreteMov, el('p', { class: 'painel-msg painel-msg-topo', role: 'status', 'aria-live': 'polite' }));
+      lembreteMov._ultima = ultima;
+    }
+    function atualizarLembretes() {
+      lembrete.hidden = !emTrocaDeTurno(new Date());
+      if (!lembreteMov) return;
+      const idade = idadeMovimento();
+      lembreteMov.hidden = idade <= LEMBRETE_MOVIMENTO_MIN;
+      const m = sessao.unidade.movimento;
+      lembreteMov._ultima.textContent = m ? tp('painel.lembrete_movimento_ultima', { hora: horaDe(m.em), tempo: textoTempo(idade) })
+        : tp('painel.lembrete_movimento_nunca');
+    }
+    atualizarLembretes();
     const timer = setInterval(function () {
       if (!ativo()) { clearInterval(timer); return; }
-      lembrete.hidden = !emTrocaDeTurno(new Date());
+      atualizarLembretes();
     }, 60000);
 
     const nav = el('nav', { class: 'abas-painel', 'aria-label': tp('painel.secoes') });
@@ -389,8 +463,12 @@ const TELA_PAINEL = (function () {
     caixa.append(el('h2', { id: 'painel-titulo-secao', text: tp('painel.movimento_titulo') }),
       el('p', { class: 'subtitulo', text: tp('painel.movimento_desc') }));
     const atual = el('p', { class: 'movimento-atual', role: 'status', 'aria-live': 'polite' });
-    const grupo = el('div', { class: 'botoes-movimento', role: 'group', 'aria-label': tp('painel.movimento_titulo') });
     const msg = el('p', { class: 'painel-msg', role: 'alert' });
+    const grupo = botoesMovimento(function (erro) {
+      if (erro) { mensagem(msg, erro.message, 'erro'); return; }
+      mensagem(msg, '');
+      desenharAtual();
+    });
 
     // "14:20" + 60 min -> "15:20"
     function somarMinutos(hhmm, min) {
@@ -404,34 +482,15 @@ const TELA_PAINEL = (function () {
       grupo.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
       if (!m) { atual.textContent = tp('painel.movimento_nenhum'); return; }
       const validade = MOVIMENTO.VALIDADE_MINUTOS[m.nivel];
-      const vale = m.minutos_atras <= validade;
+      const idade = idadeMovimento();
+      const vale = idade <= validade;
       const texto = MOVIMENTO.ICONE[m.nivel] + ' ' + tp('painel.nivel_' + m.nivel) + ' — ' +
         tp('painel.registrado_as', { hora: horaDe(m.em), data: dataDe(m.em) });
       atual.textContent = tp('painel.ultimo_registro') + ': ' + texto + '. ' +
-        (vale ? tp('painel.aparece_ate', { hora: somarMinutos(horaDe(m.em), validade) }) : tp('painel.movimento_vencido'));
+        (vale ? tp('painel.aparece_ate', { hora: somarMinutos(horaDe(m.em), validade) }) : tp('painel.movimento_vencido')) +
+        (idade > LEMBRETE_MOVIMENTO_MIN ? ' ' + tp('painel.movimento_atrasado') : '');
       if (vale) grupo.querySelector('[data-nivel="' + m.nivel + '"]').setAttribute('aria-pressed', 'true');
     }
-
-    ['baixo', 'medio', 'alto'].forEach(function (nivel) {
-      const b = el('button', { type: 'button', class: 'botao-movimento mov-' + nivel, 'data-nivel': nivel, 'aria-pressed': 'false' }, [
-        el('span', { class: 'movimento-icone', 'aria-hidden': 'true', text: MOVIMENTO.ICONE[nivel] }),
-        el('span', { text: tp('painel.nivel_' + nivel) })
-      ]);
-      b.addEventListener('click', async function () {
-        grupo.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
-        mensagem(msg, '');
-        try {
-          const r = await api(API.movimento, { nivel: nivel });
-          sessao.unidade.movimento = r.movimento;
-          desenharAtual();
-        } catch (e) {
-          mensagem(msg, e.message, 'erro');
-        } finally {
-          grupo.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
-        }
-      });
-      grupo.append(b);
-    });
 
     caixa.append(grupo, atual, msg, el('p', { class: 'nota', text: tp('painel.movimento_nota') }));
     desenharAtual();

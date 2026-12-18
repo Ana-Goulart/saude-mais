@@ -55,9 +55,10 @@ saude-mais/
 │   ├── css/style.css     Visual (mobile-first, roxo/lilás)
 │   └── js/
 │       ├── i18n.js       Sistema de tradução
-│       ├── cidades.js    Lista de estados e cidades
+│       ├── cidades.js    Lista de estados e cidades (com as coordenadas usadas na previsão do tempo)
 │       ├── dados.js      Busca as unidades (API ou reserva)
 │       ├── movimento.js  Indicador "Movimento agora" das UPAs (validade e textos)
+│       ├── clima.js      REGRAS do alerta de saúde do clima (para revisão da secretaria)
 │       ├── unidades.js   Telas de lista e detalhe das unidades
 │       ├── triagem.js    CRITÉRIOS do "Onde devo ir?" (para revisão profissional)
 │       ├── onde-ir.js    Tela do "Onde devo ir?" (perguntas e resultados)
@@ -96,7 +97,7 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 |---|---|
 | `#/boas-vindas` | Escolha do idioma |
 | `#/cidade` | Escolha do estado e da cidade |
-| `#/inicio` | Início da cidade (atalhos) |
+| `#/inicio` | Início da cidade: alerta de saúde do clima no topo e atalhos |
 | `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=es&servico=odontologia`) |
 | `#/unidade/3` | Detalhe da unidade número 3 |
 | `#/onde-ir` | "Onde devo ir?" (perguntas e resultado na mesma tela) |
@@ -256,11 +257,12 @@ A UPA informa no painel se o movimento está 🟢 **Baixo**, 🟡 **Médio** ou 
 
 | Situação | O que aparece |
 |---|---|
-| Baixo ou Médio, registrado há **até 2 horas** | "🟢 Movimento baixo às 14h20" (ou médio) |
-| Alto, registrado há **até 1 hora** | "🔴 Movimento alto às 14h20" + aviso fixo: "Se você precisa de atendimento, venha mesmo assim. Casos graves são atendidos primeiro. Em emergência, ligue 192." |
+| Baixo ou Médio, registrado há **até 1h30** | "🟢 Movimento baixo · atualizado às 14:20" (ou médio) |
+| Alto, registrado há **até 1 hora** | "🔴 Movimento alto · atualizado às 14:20" + aviso fixo: "Se você precisa de atendimento, venha mesmo assim. Casos graves são atendidos primeiro. Em emergência, ligue 192." |
 | Vencido ou nunca informado | "⚪ Sem informação recente sobre o movimento" (sem cor) |
 
-- O texto fica sempre no passado, com o horário do registro.
+- Ao lado do status aparece sempre "atualizado às HH:MM" (horário do registro).
+- Por que 1h30? A recepção atualiza **de hora em hora**; a meia hora a mais dá folga para um atraso. Alto vale no máximo 1 hora, para não afastar ninguém com uma informação velha.
 - Sempre aparecem cor, ícone e palavra juntos, para quem não distingue cores.
 - **Onde aparece:** na lista de unidades, no detalhe da UPA e nos resultados **UPA** e **Urgente** do "Onde devo ir?". **Nunca** no resultado 192.
 - **Ordem das UPAs:**
@@ -281,6 +283,45 @@ Usado **só pelas equipes das unidades**. O cidadão continua sem cadastro e sem
 | **Dados da unidade** | Telefone, dias e horário de funcionamento (ou 24 horas) e serviços oferecidos. |
 
 Nas trocas de turno (**7h, 13h e 19h**), aparece no topo, de 30 minutos antes até 1 hora depois: "Troca de turno: Atualize a equipe e o movimento de agora."
+
+**Lembrete de movimento de hora em hora (só UPAs):** se a última atualização do movimento tiver **mais de 1 hora** (ou se nunca foi informada), aparece no topo do painel "⏱️ Atualize o movimento da unidade", com o horário da última atualização e os três botões 🟢 Baixo / 🟡 Médio / 🔴 Alto. Um toque grava e o lembrete some. A tela confere isso sozinha a cada minuto. Na aba "Movimento agora" o lembrete não aparece, porque os botões já estão lá; em vez disso ela avisa "Já passou 1 hora desde a última atualização".
+
+## Alerta de saúde do clima (`#/inicio`)
+
+No topo da tela inicial aparece um cartão com a previsão do dia e orientações de saúde.
+
+- **De onde vem:** API gratuita [Open-Meteo](https://open-meteo.com) (sem chave e sem cadastro). Quem busca é o **próprio navegador**, usando as coordenadas da cidade em `assets/js/cidades.js`. Para a Cidade Exemplo usamos coordenadas da região de Belo Horizonte (`lat: -19.92, lon: -43.94`). O PHP não participa.
+- **Guardado por 1 hora** no navegador (localStorage, chave `saudemais.clima`). Nesse tempo, voltar à tela não faz nova busca.
+- **Se a API falhar** (sem internet, erro, resposta estranha ou demora de mais de 6 segundos), o cartão simplesmente **não aparece**. O resto da tela funciona normalmente.
+- O cartão mostra ícone, temperatura de agora, máxima e mínima e **no máximo 2 orientações** (as mais importantes). O botão **"Ver todas"** mostra as outras. Cor sempre com texto: vermelho = "Alerta forte de saúde hoje"; amarelo = "Atenção à saúde hoje". No rodapé: "Previsão: Open-Meteo".
+- Textos nos 5 idiomas (`i18n/*.json`, seção `clima`).
+
+**Regras** (ficam em `assets/js/clima.js`, comentadas para revisão da secretaria de saúde; os números estão em `REGRAS` e a ordem de importância em `ORIENTACOES`):
+
+| Situação | Quando | Orientação |
+|---|---|---|
+| Calor forte (alerta forte) | máxima ≥ 35°C | Atenção redobrada a idosos, bebês e quem trabalha na rua |
+| Chuva forte (alerta forte) | chuva prevista ≥ 30 mm | Evitar áreas alagadas; em risco, Defesa Civil 199 |
+| Calor | máxima ≥ 32°C | Beber água, roupas leves, evitar sol das 10h às 16h |
+| Frio | mínima ≤ 10°C | Agasalhar-se; atenção a idosos e crianças |
+| Insolação | máxima ≥ 32°C | Tontura, dor de cabeça, pele quente e seca → procurar atendimento |
+| Água parada (dengue) | chuva ≥ 10 mm **ou** chance de chuva ≥ 70% | "Depois da chuva, confira se ficou água parada em vasos, pneus, calhas e quintal: é onde nasce o mosquito da dengue." |
+| Sol forte | índice UV ≥ 8 | Protetor solar, chapéu, roupas com proteção |
+| Ar seco | umidade mínima < 30% | Hidratação; evitar exercícios nas horas mais secas |
+| Situação de rua | mínima ≤ 10°C | "Conhece alguém em situação de rua? Informe a assistência social da cidade." |
+
+Se nenhuma regra for atingida, o cartão mostra "Nenhum alerta de saúde do clima para hoje."
+
+**Modo demonstração (para a apresentação):** acrescente `?demo-clima=` ao endereço da tela inicial. O cartão usa dados simulados (e avisa "Demonstração (dados simulados)"), sem chamar a API:
+
+| Endereço | Simula |
+|---|---|
+| `#/inicio?demo-clima=calor` | 36°C de máxima e UV 11 → alerta forte de calor |
+| `#/inicio?demo-clima=chuva` | 42 mm de chuva → chuva forte (199) + dengue |
+| `#/inicio?demo-clima=frio` | 6°C de mínima → frio + situação de rua |
+| `#/inicio?demo-clima=seco` | umidade de 18% e UV 9 → ar seco + sol forte |
+
+Também funciona antes do `#`, por exemplo `https://seu-site/?demo-clima=frio#/inicio`.
 
 ### Usuários de demonstração
 
@@ -365,12 +406,18 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 **O que testar no movimento e no painel (no computador):**
 
 1. Em **Unidades de saúde**, filtre o tipo **UPA**. Deve aparecer:
-   - na UPA Norte, "🟢 Movimento baixo às…";
-   - na UPA Sul, "🔴 Movimento alto às…", com o aviso para vir mesmo assim.
+   - na UPA Norte, "🟢 Movimento baixo · atualizado às…";
+   - na UPA Sul, "🔴 Movimento alto · atualizado às…", com o aviso para vir mesmo assim.
 
    Na reserva, os horários são calculados na hora: 25 e 40 minutos atrás.
 2. No "Onde devo ir?", responda **Sim** na 1ª pergunta. O resultado 192 **não** mostra movimento.
 3. Toque em **"Área da unidade"** no rodapé. Sem PHP, o painel explica que só funciona na hospedagem. Para testar o painel de verdade, siga "Testar o painel", mais abaixo.
+
+**O que testar no alerta do clima (no computador):**
+
+1. Abra `#/inicio`. Com internet, o cartão do clima aparece no topo com a previsão real de hoje e "Previsão: Open-Meteo" no rodapé.
+2. Abra `#/inicio?demo-clima=calor`, depois `chuva`, `frio` e `seco`. Toque em **"Ver todas"**. Troque o idioma e confira os textos.
+3. Desligue a internet (F12 → Network → Offline), apague `saudemais.clima` no Local Storage e abra `#/inicio` de novo: o cartão não aparece e o resto da tela funciona.
 
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
@@ -437,7 +484,7 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 
 1. No rodapé do site, toque em **"Área da unidade"** e entre com `upa.norte` / `Demo@2026`.
 2. **Equipe de hoje:** toque em "Não atende hoje" num profissional. Em outra aba do navegador, abra a UPA Norte no site: a situação dessa pessoa muda depois de, no máximo, 5 minutos (ou na hora, se você recarregar a página).
-3. **Movimento agora:** toque em 🔴 Alto. No site, a UPA Norte passa a mostrar "Movimento alto às …" com o aviso.
+3. **Movimento agora:** toque em 🔴 Alto. No site, a UPA Norte passa a mostrar "Movimento alto · atualizado às …" com o aviso. Uma hora depois, o lembrete "Atualize o movimento da unidade" aparece no topo do painel.
 4. **Profissionais:** cadastre alguém com o idioma Kreyòl e depois remova.
 5. **Bloqueio:** saia e erre a senha 5 vezes. Na 6ª tentativa, mesmo com a senha certa, deve aparecer "Muitas tentativas erradas…".
 6. Entre com `ubs.centro`: a aba "Movimento agora" não aparece.
@@ -446,7 +493,7 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v7'` → `'v8'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v8'` → `'v9'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -456,6 +503,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v7'` → `'v8'`, 
 - A API usa **PDO com prepared statements**, o que protege contra ataques de "SQL injection".
 - O cidadão não cria conta e nenhum dado pessoal dele é guardado no servidor. As respostas do "Onde devo ir?" não são salvas em lugar nenhum. O idioma e a cidade escolhidos ficam apenas no próprio celular (localStorage).
 - Os nomes dos profissionais (opcionais) ficam só no painel. A API pública não os envia.
+- **Previsão do tempo:** o navegador pede a previsão à Open-Meteo enviando só as **coordenadas da cidade escolhida** (as mesmas para todo mundo). A localização da pessoa **nunca** é pedida nem enviada, e nenhum cookie vai junto.
 - Nesta versão, todos os dados são fictícios.
 
 ---
@@ -467,6 +515,8 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v7'` → `'v8'`, 
 - [x] **Etapa 3 — "Onde devo ir?" + disponibilidade diária:** triagem 192/UPA/UBS com critérios em `triagem.js`, CVV 188, disponibilidade "hoje" dos profissionais.
 - [x] **Etapa 4 — Cartões de comunicação + acessibilidade:** cartões em 7 categorias (corpo e escala de dor), A+, "Ouvir esta tela", "Preciso de ajuda", resultado "Urgente", odontologia (saúde bucal, CEO, urgência odontológica) e Consultório na Rua.
 - [x] **Etapa 5 — Painel das unidades + movimento das UPAs:** login seguro por unidade, equipe de hoje, movimento agora, cadastro de profissionais e dados da unidade; indicador de movimento no site do cidadão.
+- [x] **Melhorias:** movimento com lembrete de hora em hora (validade 1h30, Alto 1 hora, "atualizado às HH:MM") e alerta de saúde do clima com Open-Meteo.
 - [ ] **Revisão dos critérios da triagem por profissional de saúde** (`assets/js/triagem.js`)
+- [ ] **Revisão das regras do clima pela secretaria de saúde** (`assets/js/clima.js`)
 - [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
 - [ ] Revisão das traduções por pessoas fluentes, principalmente o crioulo haitiano

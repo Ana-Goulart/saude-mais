@@ -324,10 +324,36 @@
     }
   },
   "movimento": {
-    "baixo": "Poca gente a las {hora}",
-    "medio": "Afluencia media a las {hora}",
-    "alto": "Mucha gente a las {hora}",
+    "baixo": "Poca gente",
+    "medio": "Afluencia media",
+    "alto": "Mucha gente",
     "sem_info": "Sin información reciente sobre la afluencia",
-    "aviso_alto": "Si necesitas atención, ven de todos modos. Los casos graves se atienden primero. En una emergencia, llama al 192."
+    "aviso_alto": "Si necesitas atención, ven de todos modos. Los casos graves se atienden primero. En una emergencia, llama al 192.",
+    "atualizado": "actualizado a las {hora}"
+  },
+  "clima": {
+    "rotulo": "Alerta de salud por el clima",
+    "titulo_forte": "Alerta fuerte de salud hoy",
+    "titulo_atencao": "Atención a la salud hoy",
+    "titulo_ok": "El tiempo hoy",
+    "agora": "ahora",
+    "maxima": "Máx. {t}°C",
+    "minima": "Mín. {t}°C",
+    "nenhum": "Hoy no hay alertas de salud por el clima.",
+    "ver_todas": "Ver todas ({n})",
+    "ver_menos": "Ver menos",
+    "fonte": "Pronóstico:",
+    "demo": "Demostración (datos simulados)",
+    "orientacoes": {
+      "calor": "Calor de hasta {max}°C: bebe agua varias veces al día, usa ropa ligera y evita el sol de 10 a 16 h.",
+      "calor_forte": "Calor muy fuerte: cuida especialmente a las personas mayores, a los bebés y a quienes trabajan en la calle.",
+      "insolacao": "Mareo, dolor de cabeza y piel caliente y seca pueden ser insolación: busca atención médica.",
+      "uv": "Sol muy fuerte (índice UV {uv}): usa protector solar, sombrero y ropa que proteja la piel.",
+      "seco": "Aire muy seco (humedad del {umidade}%): bebe mucha agua y evita hacer ejercicio en las horas más secas de la tarde.",
+      "dengue": "Después de la lluvia, revisa si quedó agua estancada en macetas, neumáticos, canaletas y el patio: ahí nace el mosquito del dengue.",
+      "chuva_forte": "Se prevé lluvia fuerte ({mm} mm): evita las zonas inundadas. Si estás en peligro, llama a Defensa Civil: 199.",
+      "frio": "Frío (mínima de {min}°C): abrígate y cuida especialmente a las personas mayores y a los niños.",
+      "rua": "¿Conoces a alguien en situación de calle? Avisa a la asistencia social de la ciudad."
+    }
   }
 }

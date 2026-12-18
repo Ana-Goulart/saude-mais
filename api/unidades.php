@@ -91,7 +91,7 @@ try {
                 ? ['lat' => (float)$l['latitude'], 'lng' => (float)$l['longitude']]
                 : null,
             // Movimento agora (só UPAs). O site decide se ainda vale:
-            // baixo/médio valem 2 horas, alto vale 1 hora (veja assets/js/movimento.js).
+            // baixo/médio valem 1h30, alto vale 1 hora (veja assets/js/movimento.js).
             'movimento'      => ($l['tipo'] === 'upa' && $l['movimento'] !== null && $l['movimento_em'] !== null)
                 ? [
                     'nivel'         => $l['movimento'],
