@@ -98,8 +98,9 @@ const TELAS_UNIDADES = (function () {
     const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(txt || '');
     return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
   }
+  // "Hoje" é o dia em Brasília (horário da cidade), mesmo com o celular em outro fuso
   function ehHoje(d) {
-    const h = new Date();
+    const h = DADOS.agoraNaCidade();
     return !!d && d.getFullYear() === h.getFullYear() && d.getMonth() === h.getMonth() && d.getDate() === h.getDate();
   }
   function dois(n) { return String(n).padStart(2, '0'); }
@@ -190,7 +191,7 @@ const TELAS_UNIDADES = (function () {
   // Unidade aberta agora? (pelo horário de funcionamento)
   const DIAS_SEMANA = { seg_sex: [1, 2, 3, 4, 5], seg_sab: [1, 2, 3, 4, 5, 6], todos: [0, 1, 2, 3, 4, 5, 6] };
   function estaAberta(u, agora) {
-    agora = agora || new Date();
+    agora = agora || DADOS.agoraNaCidade(); // horário da cidade
     const h = u.horario;
     if (h['24h']) return true;
     if (!(DIAS_SEMANA[h.dias] || []).includes(agora.getDay()) || !h.abre || !h.fecha) return false;
@@ -256,6 +257,8 @@ const TELAS_UNIDADES = (function () {
     if (!ativo()) return;
 
     const meu = I18N.atual;
+    const avisoReserva = DADOS.aviso(); // "Dados de demonstração (sem conexão com o servidor)"
+    if (avisoReserva) contagem.before(avisoReserva);
 
     // Opções dos filtros
     selIdioma.append(el('option', { value: 'todos', text: t('unidades.todos_idiomas') }));
@@ -448,6 +451,9 @@ const TELAS_UNIDADES = (function () {
       el('div', { class: 'cartao-unidade-topo' }, [chipTipo(u.tipo), situacao ? selo(situacao) : null]),
       el('h1', { text: u.nome })
     ]));
+
+    const avisoReserva = DADOS.aviso();
+    if (avisoReserva) caixa.append(avisoReserva);
 
     // Movimento agora (só UPAs)
     const mov = MOVIMENTO.indicador(u);

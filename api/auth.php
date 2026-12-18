@@ -1,6 +1,6 @@
 <?php
 /**
- * Saúde+ — funções do PAINEL DAS UNIDADES: sessão, login, CSRF e validação.
+ * Saúde+ — funções do PAINEL (unidades e comunicação): sessão, login, CSRF, perfis e validação.
  *
  * Arquivo interno: é incluído pelos endpoints (login.php, painel/*.php)
  * e bloqueado no .htaccess para quem tentar abrir pelo navegador.
@@ -10,6 +10,10 @@
  * - Toda ação que altera dados exige POST com JSON e o cabeçalho X-CSRF-Token.
  * - O usuário é relido do banco a cada pedido: se for desativado, perde o acesso na hora.
  * - A unidade que pode ser alterada vem SEMPRE da sessão, nunca do navegador.
+ * - Perfis separados, conferidos aqui em todo pedido:
+ *     'unidade'     -> só os endpoints da unidade (equipe, movimento, profissionais, dados);
+ *     'comunicacao' -> só as notícias da sua cidade.
+ *   Um perfil NUNCA acessa a área do outro (resposta 403).
  */
 declare(strict_types=1);
 
@@ -34,6 +38,8 @@ const FUNCOES = ['medico', 'enfermeiro', 'tecnico_enfermagem', 'dentista', 'auxi
                  'psicologo', 'agente_saude', 'farmaceutico', 'recepcao', 'interprete'];
 const TURNOS  = ['manha', 'tarde', 'noite', 'integral'];
 const NIVEIS_MOVIMENTO = ['baixo', 'medio', 'alto'];
+const PAPEL_UNIDADE     = 'unidade';
+const PAPEL_COMUNICACAO = 'comunicacao';
 
 // ---------------------------------------------------------------------------
 // Sessão
@@ -143,11 +149,11 @@ function ler_json(): array
     return $dados;
 }
 
-/** Atalho para os endpoints do painel que alteram dados: POST + JSON + login + CSRF. */
-function pedido_de_alteracao(): array
+/** Atalho para os endpoints do painel que alteram dados: POST + JSON + login (do perfil certo) + CSRF. */
+function pedido_de_alteracao(string $papel = PAPEL_UNIDADE): array
 {
     exigir_metodo(['POST']);
-    $usuario = exigir_login();
+    $usuario = exigir_login($papel);
     exigir_csrf();
     return [$usuario, ler_json()];
 }
@@ -156,8 +162,17 @@ function pedido_de_alteracao(): array
 // Login
 // ---------------------------------------------------------------------------
 /**
- * Usuário logado, relido do banco (com a unidade dele), ou null.
- * Só vale para usuários ativos e ligados a uma unidade.
+ * Condição SQL de "usuário que pode entrar" (usada no login e em cada pedido):
+ * ativo e com o vínculo do seu perfil (unidade ativa, ou cidade).
+ * Precisa do apelido "up" (usuarios_painel) e de "un" (LEFT JOIN unidades).
+ */
+const SQL_USUARIO_VALIDO = "up.ativo = 1 AND (
+        (up.papel = 'unidade' AND un.id IS NOT NULL AND un.ativo = 1)
+     OR (up.papel = 'comunicacao' AND up.cidade_id IS NOT NULL AND up.cidade_id <> ''))";
+
+/**
+ * Usuário logado, relido do banco, ou null.
+ * Perfil 'unidade': vem com a unidade dele. Perfil 'comunicacao': vem com a cidade dele.
  */
 function usuario_da_sessao(): ?array
 {
@@ -167,11 +182,11 @@ function usuario_da_sessao(): ?array
         return null;
     }
     $stmt = conectar()->prepare(
-        'SELECT up.id, up.usuario, up.nome, up.unidade_id,
+        'SELECT up.id, up.usuario, up.nome, up.papel, up.unidade_id, up.cidade_id,
                 un.nome AS unidade_nome, un.tipo AS unidade_tipo
            FROM usuarios_painel up
-           JOIN unidades un ON un.id = up.unidade_id
-          WHERE up.id = ? AND up.ativo = 1 AND un.ativo = 1'
+           LEFT JOIN unidades un ON un.id = up.unidade_id
+          WHERE up.id = ? AND ' . SQL_USUARIO_VALIDO
     );
     $stmt->execute([$id]);
     $linha = $stmt->fetch();
@@ -180,15 +195,29 @@ function usuario_da_sessao(): ?array
         return null;
     }
     $linha['id'] = (int)$linha['id'];
-    $linha['unidade_id'] = (int)$linha['unidade_id'];
+    if ($linha['papel'] === PAPEL_UNIDADE) {
+        $linha['unidade_id'] = (int)$linha['unidade_id'];
+        $linha['cidade_id'] = null;
+    } else {
+        $linha['unidade_id'] = null; // comunicação nunca age sobre uma unidade
+        $linha['unidade_nome'] = null;
+        $linha['unidade_tipo'] = null;
+    }
     return $linha;
 }
 
-function exigir_login(): array
+/**
+ * Exige login E o perfil certo. Os endpoints das unidades usam o padrão ('unidade');
+ * o de notícias usa 'comunicacao'. Perfil errado = 403, conferido no servidor.
+ */
+function exigir_login(string $papel = PAPEL_UNIDADE): array
 {
     $usuario = usuario_da_sessao();
     if ($usuario === null) {
         responder_json(401, ['ok' => false, 'codigo' => 'login', 'erro' => 'Faça login para continuar.']);
+    }
+    if ($usuario['papel'] !== $papel) {
+        responder_json(403, ['ok' => false, 'codigo' => 'perfil', 'erro' => 'Seu usuário não tem acesso a esta área do painel.']);
     }
     return $usuario;
 }
@@ -268,6 +297,37 @@ function validar_texto($valor, int $maximo, string $campo): ?string
         erro_validacao("Campo \"$campo\": no máximo $maximo caracteres.");
     }
     return $texto === '' ? null : $texto;
+}
+
+/**
+ * Texto longo (ex.: corpo da notícia): mantém as quebras de linha, tira os outros
+ * caracteres de controle. Obrigatório (não aceita vazio).
+ */
+function validar_texto_longo($valor, int $maximo, string $campo): string
+{
+    if (!is_string($valor) || !mb_check_encoding($valor, 'UTF-8')) {
+        erro_validacao("Campo \"$campo\" inválido.");
+    }
+    $texto = str_replace(["\r\n", "\r"], "\n", $valor);
+    $texto = (string)preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/u', ' ', $texto); // tudo, menos \n
+    $texto = (string)preg_replace("/\n{3,}/", "\n\n", trim($texto));          // no máximo 1 linha em branco
+    if ($texto === '') {
+        erro_validacao("Preencha o campo \"$campo\".");
+    }
+    if (mb_strlen($texto) > $maximo) {
+        erro_validacao("Campo \"$campo\": no máximo $maximo caracteres.");
+    }
+    return $texto;
+}
+
+/** Data "AAAA-MM-DD" que existe no calendário (entre 2020 e 2100). */
+function validar_data($valor, string $campo): string
+{
+    if (!is_string($valor) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $valor, $m)
+        || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]) || (int)$m[1] < 2020 || (int)$m[1] > 2100) {
+        erro_validacao("Campo \"$campo\": data inválida.");
+    }
+    return $valor;
 }
 
 function validar_opcao($valor, array $opcoes, string $campo): string

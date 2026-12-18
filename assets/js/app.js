@@ -36,11 +36,12 @@
     'onde-ir': TELA_ONDE_IR.mostrar,        // triagem (critérios em triagem.js)
     'unidades': TELAS_UNIDADES.lista,       // #/unidades?idioma=ht&tipo=upa
     'unidade': TELAS_UNIDADES.detalhe,      // #/unidade/3
-    'noticias': function () { telaConstrucao('inicio.noticias', false); },
+    'noticias': NOTICIAS.lista,             // notícias de saúde da cidade
+    'noticia': NOTICIAS.detalhe,            // #/noticia/12 (com "esta notícia em outros idiomas")
     'cartoes': TELA_CARTOES.mostrar,        // cartões de comunicação (funcionam sem cidade)
     'painel': TELA_PAINEL.mostrar           // painel das unidades: #/painel, #/painel/login...
   };
-  const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'unidade', 'noticias'];
+  const precisamDeCidade = ['inicio', 'onde-ir', 'unidades', 'unidade', 'noticias', 'noticia'];
 
   // "#/unidade/3?x=1" -> { nome: 'unidade', partes: ['unidade','3'], params: {x:1} }
   function lerRota() {
@@ -204,13 +205,8 @@
     main.querySelector('#nome-cidade').textContent = I18N.t('inicio.local', { cidade: c.nome + ' – ' + c.uf });
     // Alerta de saúde do clima: chega depois (sem atrasar a tela); sem previsão, não aparece
     CLIMA.mostrar(main.querySelector('#cartao-clima'), c, ativo);
-  }
-
-  // ---------- Telas ainda em construção ----------
-  function telaConstrucao(chaveTitulo, falaDeSintomas) {
-    main.appendChild(copiarModelo('tela-construcao'));
-    main.querySelector('#titulo-construcao').textContent = I18N.t(chaveTitulo);
-    main.querySelector('#aviso-saude').hidden = !falaDeSintomas;
+    // Notícia mais recente, logo abaixo do clima (se não carregar, não aparece)
+    NOTICIAS.mostrarRecente(main.querySelector('#noticia-recente'), c, ativo);
   }
 
   function tela404() {

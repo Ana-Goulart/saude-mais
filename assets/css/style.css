@@ -290,18 +290,6 @@ main:focus { outline: none; }
 .cartao-titulo { font-size: 1.3rem; font-weight: 800; color: var(--roxo-escuro); }
 .cartao-desc { color: var(--texto-suave); }
 
-/* ---------- Em construção ---------- */
-.caixa-construcao {
-  margin: 20px 0 28px;
-  padding: 28px 20px;
-  text-align: center;
-  color: var(--roxo);
-  background: var(--branco);
-  border: 2px dashed var(--lilas-medio);
-  border-radius: var(--raio);
-}
-.caixa-construcao h2 { margin-top: 12px; color: var(--roxo-escuro); }
-.caixa-construcao p { color: var(--texto-suave); margin: 0; }
 
 /* ---------- Aviso de saúde (telas com sintomas) ---------- */
 .aviso-saude {
@@ -1057,3 +1045,83 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 .lembrete-mov-ultima { font-size: .95rem; color: var(--texto-suave); }
 .botoes-movimento-compactos { grid-template-columns: repeat(3, 1fr); margin: 8px 0 0; gap: 8px; }
 .botoes-movimento-compactos .botao-movimento { min-height: 60px; font-size: 1.1rem; flex-direction: column; gap: 2px; }
+
+/* =========================================================
+   Aviso discreto: dados da reserva (sem conexão com o servidor)
+   ========================================================= */
+.aviso-reserva {
+  margin: 4px 0 12px; padding: 6px 12px;
+  font-size: .95rem; color: var(--texto-suave);
+  background: var(--branco); border: 1px dashed var(--lilas-medio); border-radius: 10px;
+}
+
+/* =========================================================
+   Notícias de saúde (#/noticias, #/noticia/ID e tela inicial)
+   ========================================================= */
+.lista-noticias { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 14px; }
+.cartao-noticia {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px; color: var(--texto); text-decoration: none;
+  background: var(--branco); border: 2px solid var(--lilas); border-radius: var(--raio); box-shadow: var(--sombra);
+  transition: border-color .15s, transform .1s;
+}
+.cartao-noticia:hover { border-color: var(--roxo); }
+.cartao-noticia:active { transform: scale(.99); }
+.noticia-icone {
+  flex: none; display: grid; place-items: center;
+  width: 56px; height: 56px; font-size: 1.8rem; line-height: 1;
+  background: var(--lilas); border-radius: 14px;
+}
+.noticia-icone.cat-vacinacao { background: #E3F1FB; }
+.noticia-icone.cat-dengue    { background: #E6F4EA; }
+.noticia-icone.cat-horarios  { background: var(--aviso-fundo); }
+.noticia-textos { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.noticia-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0; }
+.chip-categoria {
+  display: inline-flex; align-items: center; padding: 2px 10px;
+  font-size: .9rem; font-weight: 700; color: var(--roxo-escuro);
+  background: var(--lilas); border-radius: 999px;
+}
+.noticia-data { font-size: .95rem; color: var(--texto-suave); }
+.noticia-titulo { margin: 2px 0 0; font-size: 1.2rem; line-height: 1.3; color: var(--roxo-escuro); }
+.noticia-resumo { color: var(--texto-suave); }
+.aviso-idioma { display: inline-block; margin-top: 4px; font-size: .95rem; font-weight: 600; color: #6B4A00; }
+.aviso-idioma-bloco { margin: 8px 0 0; padding: 6px 12px; background: var(--aviso-fundo); border-radius: 10px; }
+
+.noticia h1 { margin: 12px 0 8px; }
+.noticia-lide { font-size: 1.15rem; font-weight: 600; color: var(--texto-suave); }
+.noticia-texto p { margin: 0 0 14px; }
+.caixa-outros-idiomas { margin: 24px 0; padding: 14px 16px; background: var(--lilas); border-radius: var(--raio); }
+.caixa-outros-idiomas h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.outros-idiomas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.botao-idioma {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 6px 16px;
+  font-weight: 700; text-decoration: none; color: var(--roxo-escuro);
+  background: var(--branco); border: 2px solid var(--lilas-medio); border-radius: 999px;
+}
+.botao-idioma.destaque { color: var(--branco); background: var(--roxo); border-color: var(--roxo); }
+
+/* Tela inicial: notícia mais recente, logo abaixo do clima */
+.caixa-noticia-recente:empty { display: none; }
+.noticia-recente { margin: 0 0 20px; }
+.noticia-recente-titulo { margin: 0 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+.noticia-recente .noticia-titulo { font-size: 1.1rem; }
+.link-ver-todas { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 700; }
+
+/* Painel: notícias (perfil comunicação) */
+.form-noticia { padding: 16px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); }
+.form-painel input[type="date"], .form-painel textarea {
+  font: inherit; font-size: 1.1rem; min-height: 52px; padding: 8px 12px;
+  border: 2px solid var(--lilas-medio); border-radius: 12px; background: var(--branco); color: var(--texto);
+}
+.form-painel textarea { resize: vertical; line-height: 1.45; }
+.lista-noticias-painel { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 16px; }
+.grupo-noticia { padding: 14px 16px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); }
+.grupo-noticia-topo { margin: 0 0 8px; font-weight: 700; color: var(--texto-suave); }
+.versoes-noticia { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.versao-noticia { padding: 10px 0; border-top: 1px solid var(--lilas); }
+.versao-noticia.rascunho { opacity: .9; }
+.versao-topo { display: flex; gap: 8px; align-items: center; }
+.situacao-noticia { font-weight: 700; font-size: .95rem; }
+.situacao-noticia.sit-ok { color: #0F4A2B; }
+.situacao-noticia.sit-pendente { color: #6B4A00; }

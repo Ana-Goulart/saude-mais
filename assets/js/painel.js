@@ -1,12 +1,16 @@
 /* =========================================================
    Saúde+ — PAINEL DAS UNIDADES (#/painel e #/painel/login)
 
-   Usado pelas equipes das unidades (o cidadão não tem login).
-   - #/painel/login          entrar
-   - #/painel  (= /equipe)   Equipe de hoje: presente / não atende
-   - #/painel/movimento      Movimento agora (só UPAs)
-   - #/painel/profissionais  cadastrar, editar, remover
-   - #/painel/unidade        horário, telefone e serviços
+   Usado pelas equipes (o cidadão não tem login). Dois perfis:
+   - Equipe da UNIDADE ("unidade"):
+     - #/painel  (= /equipe)   Equipe de hoje: presente / não atende
+     - #/painel/movimento      Movimento agora (só UPAs)
+     - #/painel/profissionais  cadastrar, editar, remover
+     - #/painel/unidade        horário, telefone e serviços
+   - Secretaria de COMUNICAÇÃO ("comunicacao"):
+     - #/painel  (= /noticias) criar, editar, publicar e excluir notícias
+   - #/painel/login            entrar (os dois perfis)
+   Cada perfil só vê as suas abas — e o SERVIDOR confere de novo a cada pedido.
 
    Segurança: quem decide tudo é o servidor (api/). Aqui só mostramos
    as telas e mandamos o token CSRF no cabeçalho X-CSRF-Token.
@@ -27,21 +31,25 @@ const TELA_PAINEL = (function () {
     profissionais: 'api/painel/profissionais.php',
     presenca: 'api/painel/presenca.php',
     movimento: 'api/painel/movimento.php',
-    unidade: 'api/painel/unidade.php'
+    unidade: 'api/painel/unidade.php',
+    noticias: 'api/painel/noticias.php'
   };
   const FUNCOES = ['medico', 'enfermeiro', 'tecnico_enfermagem', 'dentista', 'auxiliar_saude_bucal',
     'psicologo', 'agente_saude', 'farmaceutico', 'recepcao', 'interprete'];
   const TURNOS = ['manha', 'tarde', 'noite', 'integral'];
   const DIAS = ['seg_sex', 'seg_sab', 'todos'];
   const TROCAS_DE_TURNO = [7 * 60, 13 * 60, 19 * 60]; // 7h, 13h, 19h (em minutos do dia)
-  const ABAS = [
-    { id: 'equipe', chave: 'painel.aba_equipe' },
-    { id: 'movimento', chave: 'painel.aba_movimento', soUpa: true },
-    { id: 'profissionais', chave: 'painel.aba_profissionais' },
-    { id: 'unidade', chave: 'painel.aba_unidade' }
+  const ABAS = [ // a primeira de cada perfil é a tela inicial dele
+    { id: 'equipe', chave: 'painel.aba_equipe', papel: 'unidade' },
+    { id: 'movimento', chave: 'painel.aba_movimento', papel: 'unidade', soUpa: true },
+    { id: 'profissionais', chave: 'painel.aba_profissionais', papel: 'unidade' },
+    { id: 'unidade', chave: 'painel.aba_unidade', papel: 'unidade' },
+    { id: 'noticias', chave: 'painel.aba_noticias', papel: 'comunicacao' }
   ];
+  const CATEGORIAS = ['vacinacao', 'campanhas', 'dengue', 'avisos', 'horarios'];
 
-  let sessao = null; // { csrf, logado, usuario, unidade }
+  let sessao = null; // { csrf, logado, usuario: { usuario, nome, papel }, unidade | null, cidade }
+  function papelAtual() { return (sessao && sessao.usuario && sessao.usuario.papel) || 'unidade'; }
 
   // ---------- Pequenos ajudantes ----------
   function el(tag, props, filhos) {
@@ -117,6 +125,8 @@ const TELA_PAINEL = (function () {
       if (url !== API.login) location.hash = '#/painel/login';
     }
     if (!r.ok || json.ok !== true) throw new ErroApi(json.codigo || 'erro', json.erro || tp('painel.erro'));
+    // Algo mudou (movimento, equipe...): o site do cidadão busca os dados novos na próxima tela
+    if (corpo !== undefined && typeof DADOS !== 'undefined') DADOS.esquecer();
     return json;
   }
 
@@ -181,7 +191,7 @@ const TELA_PAINEL = (function () {
   // Entrada da tela
   // ==================================================================
   async function mostrar(main, rota, ativo) {
-    const secao = rota.partes[1] || 'equipe';
+    const pedida = rota.partes[1] || '';
     const raiz = el('div', { class: 'painel', lang: 'pt' });
     main.append(raiz);
     raiz.append(el('p', { class: 'carregando', text: tp('painel.carregando') }));
@@ -196,15 +206,20 @@ const TELA_PAINEL = (function () {
     if (!ativo()) return;
     raiz.innerHTML = '';
 
-    if (secao === 'login') {
+    if (pedida === 'login') {
       if (sessao.logado) { location.replace('#/painel'); return; }
       telaLogin(raiz);
       return;
     }
     if (!sessao.logado) { location.replace('#/painel/login'); return; }
 
-    const ehUpa = sessao.unidade.tipo === 'upa';
-    const aba = ABAS.find(function (a) { return a.id === secao; });
+    const papel = papelAtual();
+    const minhas = ABAS.filter(function (a) { return a.papel === papel; });
+    if (!minhas.length) { telaSemApi(raiz, { message: tp('painel.sem_area') }); return; }
+    const ehUpa = !!sessao.unidade && sessao.unidade.tipo === 'upa';
+    const secao = pedida || minhas[0].id;
+    // Aba de outro perfil (ex.: unidade tentando abrir Notícias): volta para a tela inicial do perfil
+    const aba = minhas.find(function (a) { return a.id === secao; });
     if (!aba) { location.replace('#/painel'); return; }
 
     moldura(raiz, aba, ehUpa, ativo);
@@ -216,7 +231,7 @@ const TELA_PAINEL = (function () {
         el('p', { class: 'vazio', text: tp('painel.so_upa') }));
       return;
     }
-    const telas = { equipe: telaEquipe, movimento: telaMovimento, profissionais: telaProfissionais, unidade: telaUnidade };
+    const telas = { equipe: telaEquipe, movimento: telaMovimento, profissionais: telaProfissionais, unidade: telaUnidade, noticias: telaNoticias };
     await telas[aba.id](conteudo, ativo);
   }
 
@@ -239,8 +254,8 @@ const TELA_PAINEL = (function () {
       location.hash = '#/painel/login';
     });
     raiz.append(
-      el('p', { class: 'painel-sobre', text: tp('painel.titulo') }),
-      el('h1', { text: sessao.unidade.nome }),
+      el('p', { class: 'painel-sobre', text: tp(papelAtual() === 'comunicacao' ? 'painel.titulo_comunicacao' : 'painel.titulo') }),
+      el('h1', { text: sessao.unidade ? sessao.unidade.nome : sessao.usuario.nome }),
       el('p', { class: 'painel-conta' }, [
         el('span', { text: tp('painel.entrou_como', { usuario: sessao.usuario.usuario }) + ' · ' }), sair
       ])
@@ -251,7 +266,8 @@ const TELA_PAINEL = (function () {
       el('strong', { text: tp('painel.troca_turno') + ' ' }),
       el('span', { text: tp(ehUpa ? 'painel.lembrete_upa' : 'painel.lembrete') })
     ]);
-    lembrete.hidden = !emTrocaDeTurno(new Date());
+    const comTurnos = papelAtual() === 'unidade'; // lembrete de troca de turno: só para as unidades
+    lembrete.hidden = !comTurnos || !emTrocaDeTurno(new Date());
     raiz.append(lembrete);
 
     // UPAs: lembrete DE HORA EM HORA (fora da aba Movimento, que já tem os botões)
@@ -272,7 +288,7 @@ const TELA_PAINEL = (function () {
       lembreteMov._ultima = ultima;
     }
     function atualizarLembretes() {
-      lembrete.hidden = !emTrocaDeTurno(new Date());
+      lembrete.hidden = !comTurnos || !emTrocaDeTurno(new Date());
       if (!lembreteMov) return;
       const idade = idadeMovimento();
       lembreteMov.hidden = idade <= LEMBRETE_MOVIMENTO_MIN;
@@ -288,7 +304,7 @@ const TELA_PAINEL = (function () {
 
     const nav = el('nav', { class: 'abas-painel', 'aria-label': tp('painel.secoes') });
     ABAS.forEach(function (a) {
-      if (a.soUpa && !ehUpa) return;
+      if (a.papel !== papelAtual() || (a.soUpa && !ehUpa)) return;
       nav.append(el('a', {
         href: '#/painel/' + a.id,
         class: 'aba' + (a === abaAtual ? ' aba-atual' : ''),
@@ -702,6 +718,260 @@ const TELA_PAINEL = (function () {
       }
     });
     caixa.append(form);
+  }
+
+  // ==================================================================
+  // 5. Notícias (SÓ o perfil "comunicacao")
+  // ==================================================================
+  function hojeIso() {
+    const d = typeof DADOS !== 'undefined' ? DADOS.agoraNaCidade() : new Date();
+    return d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate());
+  }
+  function dataBr(iso) { // "2026-12-17" -> "17/12/2026"
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+
+  async function telaNoticias(caixa, ativo) {
+    caixa.append(el('h2', { id: 'painel-titulo-secao', text: tp('painel.not_titulo') }),
+      el('p', { class: 'subtitulo', text: tp('painel.not_desc') }));
+    const msg = el('p', { class: 'painel-msg', role: 'status', 'aria-live': 'polite' });
+    const nova = el('button', { type: 'button', class: 'botao' }, [el('span', { 'aria-hidden': 'true', text: '+ ' }), el('span', { text: tp('painel.not_nova') })]);
+    const lista = el('ul', { class: 'lista-noticias-painel' });
+    caixa.append(nova, msg);
+
+    let noticias = [];  // todas as versões da cidade (publicadas e rascunhos)
+    let editando = null; // notícia sendo editada (ou null = nova)
+
+    // ---------- Formulário (o mesmo para nova notícia, tradução e edição) ----------
+    const titulo = el('h3', { id: 'form-not-titulo' });
+    const idioma = el('select', { id: 'not-idioma', required: true });
+    I18N.lista.forEach(function (i) { idioma.append(el('option', { value: i.codigo, text: i.nome })); });
+    const versaoDe = el('select', { id: 'not-versao' });
+    const categoria = el('select', { id: 'not-categoria', required: true });
+    CATEGORIAS.forEach(function (c) { categoria.append(el('option', { value: c, text: tp('noticias.cat_' + c) })); });
+    const data = el('input', { id: 'not-data', type: 'date', required: true, min: '2020-01-01', max: '2100-12-31' });
+    const campoTitulo = el('input', { id: 'not-titulo', type: 'text', maxlength: '200', required: true, autocomplete: 'off' });
+    const resumo = el('textarea', { id: 'not-resumo', maxlength: '400', rows: '3', required: true });
+    const texto = el('textarea', { id: 'not-texto', maxlength: '10000', rows: '10', required: true });
+    const publicada = el('input', { id: 'not-publicada', type: 'checkbox' });
+    const erroForm = el('p', { class: 'painel-msg', role: 'alert' });
+    const salvar = el('button', { type: 'submit', class: 'botao', text: tp('painel.salvar') });
+    const cancelar = el('button', { type: 'button', class: 'botao botao-secundario', text: tp('painel.cancelar') });
+    const form = el('form', { class: 'form-painel form-noticia', 'aria-labelledby': 'form-not-titulo', novalidate: true }, [
+      titulo,
+      el('label', { for: 'not-idioma', text: tp('painel.not_idioma') }), idioma,
+      el('label', { for: 'not-versao', text: tp('painel.not_versao_de') }), versaoDe,
+      el('p', { class: 'nota', text: tp('painel.not_versao_nota') }),
+      el('label', { for: 'not-categoria', text: tp('painel.not_categoria') }), categoria,
+      el('label', { for: 'not-data', text: tp('painel.not_data') }), data,
+      el('label', { for: 'not-titulo', text: tp('painel.not_campo_titulo') }), campoTitulo,
+      el('label', { for: 'not-resumo', text: tp('painel.not_resumo') }), resumo,
+      el('label', { for: 'not-texto', text: tp('painel.not_texto') }), texto,
+      el('p', { class: 'nota', text: tp('painel.not_texto_nota') }),
+      el('label', { class: 'marcar' }, [publicada, el('span', { text: tp('painel.not_publicar_campo') })]),
+      erroForm,
+      el('div', { class: 'botoes-form' }, [salvar, cancelar])
+    ]);
+    form.hidden = true;
+    caixa.append(form, lista);
+
+    function grupos() { // [{ grupo_id, versoes: [...] }] na ordem da lista (mais recente primeiro)
+      const r = [];
+      const por = {};
+      noticias.forEach(function (n) {
+        if (!por[n.grupo_id]) { por[n.grupo_id] = { grupo_id: n.grupo_id, versoes: [] }; r.push(por[n.grupo_id]); }
+        por[n.grupo_id].versoes.push(n);
+      });
+      return r;
+    }
+    function principal(g) { // versão usada como "nome" da notícia: a em português, ou a primeira
+      return g.versoes.find(function (v) { return v.idioma === 'pt'; }) || g.versoes[0];
+    }
+    function idiomasDoGrupo(g) { return g.versoes.map(function (v) { return v.idioma; }); }
+    function grupoDe(id) {
+      return grupos().find(function (g) { return g.versoes.some(function (v) { return String(v.id) === String(id); }); }) || null;
+    }
+
+    // Opções de "Versão de": cada notícia (grupo) aparece uma vez, com os idiomas que já tem
+    function montarVersoes(comNova) {
+      versaoDe.innerHTML = '';
+      if (comNova) versaoDe.append(el('option', { value: '', text: tp('painel.not_versao_nova') }));
+      grupos().forEach(function (g) {
+        const p = principal(g);
+        versaoDe.append(el('option', {
+          value: String(p.id),
+          text: p.titulo + ' (' + idiomasDoGrupo(g).map(function (c) { return c.toUpperCase(); }).join(', ') + ')'
+        }));
+      });
+    }
+    // Ao escolher a notícia original: mesma categoria e data, e o 1º idioma que ainda falta
+    function aoEscolherVersao() {
+      if (editando || !versaoDe.value) return;
+      const g = grupoDe(versaoDe.value);
+      if (!g) return;
+      const p = principal(g);
+      categoria.value = p.categoria;
+      data.value = p.data;
+      const tem = idiomasDoGrupo(g);
+      const falta = I18N.lista.find(function (i) { return !tem.includes(i.codigo); });
+      if (falta && tem.includes(idioma.value)) idioma.value = falta.codigo;
+    }
+    versaoDe.addEventListener('change', aoEscolherVersao);
+
+    function abrirForm(n, original) {
+      editando = n || null;
+      titulo.textContent = tp(n ? 'painel.not_editar_titulo' : (original ? 'painel.not_traducao_titulo' : 'painel.not_nova'));
+      montarVersoes(!n);
+      idioma.value = n ? n.idioma : 'pt';
+      versaoDe.value = n ? String(principal(grupoDe(n.id)).id) : (original ? String(original.id) : '');
+      categoria.value = n ? n.categoria : CATEGORIAS[0];
+      data.value = n ? n.data : hojeIso();
+      campoTitulo.value = n ? n.titulo : '';
+      resumo.value = n ? n.resumo : '';
+      texto.value = n ? n.texto : '';
+      publicada.checked = n ? n.publicada : false;
+      if (original) aoEscolherVersao();
+      mensagem(erroForm, '');
+      form.hidden = false;
+      nova.hidden = true;
+      campoTitulo.focus();
+    }
+    function fecharForm() {
+      form.hidden = true;
+      nova.hidden = false;
+      editando = null;
+      nova.focus();
+    }
+    nova.addEventListener('click', function () { abrirForm(null, null); });
+    cancelar.addEventListener('click', fecharForm);
+
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (!campoTitulo.value.trim() || !resumo.value.trim() || !texto.value.trim()) {
+        mensagem(erroForm, tp('painel.not_preencha'), 'erro');
+        return;
+      }
+      // Confere já aqui se a notícia escolhida já tem esse idioma (o servidor confere de novo)
+      const g = versaoDe.value ? grupoDe(versaoDe.value) : (editando ? grupoDe(editando.id) : null);
+      if (g && g.versoes.some(function (v) { return v.idioma === idioma.value && (!editando || v.id !== editando.id); })) {
+        mensagem(erroForm, tp('painel.not_idioma_repetido', { idioma: nomeIdioma(idioma.value) }), 'erro');
+        return;
+      }
+      const dados = {
+        acao: editando ? 'editar' : 'criar',
+        idioma: idioma.value,
+        versao_de: versaoDe.value ? Number(versaoDe.value) : null,
+        categoria: categoria.value,
+        data: data.value,
+        titulo: campoTitulo.value.trim(),
+        resumo: resumo.value.trim(),
+        texto: texto.value.trim(),
+        publicada: publicada.checked
+      };
+      if (editando) dados.id = editando.id;
+      salvar.disabled = true;
+      try {
+        const r = await api(API.noticias, dados);
+        const eraEdicao = !!editando;
+        desenhar(r.noticias);
+        fecharForm();
+        mensagem(msg, tp(eraEdicao ? 'painel.not_editada' : 'painel.not_criada'), 'ok');
+      } catch (e) {
+        mensagem(erroForm, e.message, 'erro');
+      } finally {
+        salvar.disabled = false;
+      }
+    });
+
+    // ---------- Lista: cada notícia com as suas versões (idiomas) ----------
+    function desenhar(novas) {
+      noticias = novas;
+      lista.innerHTML = '';
+      if (!noticias.length) { lista.append(el('li', { class: 'vazio', text: tp('painel.not_vazio') })); return; }
+      grupos().forEach(function (g) {
+        const p = principal(g);
+        const tem = idiomasDoGrupo(g);
+        const traduzir = el('button', { type: 'button', class: 'botao botao-secundario botao-pequeno',
+          'aria-label': tp('painel.not_traducao') + ': ' + p.titulo },
+        [el('span', { 'aria-hidden': 'true', text: '+ ' }), el('span', { text: tp('painel.not_traducao') })]);
+        if (tem.length >= I18N.lista.length) {
+          traduzir.disabled = true;
+          traduzir.title = tp('painel.not_todas_traduzidas');
+        }
+        traduzir.addEventListener('click', function () { abrirForm(null, p); });
+
+        const versoes = el('ul', { class: 'versoes-noticia' });
+        g.versoes.forEach(function (n) { versoes.append(linhaVersao(n)); });
+        lista.append(el('li', { class: 'grupo-noticia' }, [
+          el('p', { class: 'grupo-noticia-topo' }, [
+            el('span', { 'aria-hidden': 'true', text: (NOTICIAS.ICONE[p.categoria] || '📰') + ' ' }),
+            el('span', { text: tp('painel.not_grupo', { data: dataBr(p.data), categoria: tp('noticias.cat_' + p.categoria) }) })
+          ]),
+          versoes,
+          el('div', { class: 'botoes-form' }, [traduzir])
+        ]));
+      });
+    }
+
+    function linhaVersao(n) {
+      const nome = n.titulo + ' (' + nomeIdioma(n.idioma) + ')';
+      const editar = el('button', { type: 'button', class: 'botao botao-secundario botao-pequeno', text: tp('painel.editar'),
+        'aria-label': tp('painel.editar') + ': ' + nome });
+      const alternar = el('button', { type: 'button', class: 'botao botao-pequeno ' + (n.publicada ? 'botao-secundario' : ''),
+        text: tp(n.publicada ? 'painel.not_despublicar' : 'painel.not_publicar'),
+        'aria-label': tp(n.publicada ? 'painel.not_despublicar' : 'painel.not_publicar') + ': ' + nome });
+      const excluir = el('button', { type: 'button', class: 'botao botao-perigo botao-pequeno', text: tp('painel.not_excluir'),
+        'aria-label': tp('painel.not_excluir') + ': ' + nome });
+
+      editar.addEventListener('click', function () { abrirForm(n, null); });
+      alternar.addEventListener('click', async function () {
+        alternar.disabled = true;
+        try {
+          const r = await api(API.noticias, { acao: 'publicar', id: n.id, publicada: !n.publicada });
+          const agora = !n.publicada;
+          desenhar(r.noticias);
+          mensagem(msg, tp(agora ? 'painel.not_publicada_msg' : 'painel.not_despublicada_msg'), 'ok');
+        } catch (e) {
+          alternar.disabled = false;
+          mensagem(msg, e.message, 'erro');
+        }
+      });
+      excluir.addEventListener('click', async function () {
+        if (!window.confirm(tp('painel.not_confirmar_excluir', { titulo: n.titulo, idioma: nomeIdioma(n.idioma) }))) return;
+        excluir.disabled = true;
+        try {
+          const r = await api(API.noticias, { acao: 'excluir', id: n.id });
+          desenhar(r.noticias);
+          mensagem(msg, tp('painel.not_excluida'), 'ok');
+          nova.focus();
+        } catch (e) {
+          excluir.disabled = false;
+          mensagem(msg, e.message, 'erro');
+        }
+      });
+
+      return el('li', { class: 'versao-noticia' + (n.publicada ? '' : ' rascunho') }, [
+        el('div', { class: 'membro-info' }, [
+          el('span', { class: 'versao-topo' }, [
+            el('span', { class: 'chip-idioma', title: nomeIdioma(n.idioma), text: n.idioma.toUpperCase() }),
+            el('span', { class: 'situacao-noticia ' + (n.publicada ? 'sit-ok' : 'sit-pendente'),
+              text: tp(n.publicada ? 'painel.not_publicada' : 'painel.not_rascunho') })
+          ]),
+          el('strong', { lang: n.idioma, text: n.titulo }),
+          el('span', { lang: n.idioma, class: 'nota', text: n.resumo })
+        ]),
+        el('div', { class: 'botoes-form' }, [editar, alternar, excluir])
+      ]);
+    }
+
+    try {
+      const r = await api(API.noticias);
+      if (!ativo()) return;
+      desenhar(r.noticias);
+    } catch (e) {
+      if (ativo()) mensagem(msg, e.message, 'erro');
+    }
   }
 
   return {

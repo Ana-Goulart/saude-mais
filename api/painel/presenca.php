@@ -48,7 +48,7 @@ try {
     $agora = $pdo->query('SELECT NOW()')->fetchColumn();
     $pdo->commit();
 
-    responder_json(200, ['ok' => true, 'atualizados' => count($marcacoes), 'atualizado_em' => $agora]);
+    responder_json(200, ['ok' => true, 'atualizados' => count($marcacoes), 'atualizado_em' => data_iso((string)$agora)]);
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();

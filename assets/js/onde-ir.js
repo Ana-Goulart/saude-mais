@@ -258,6 +258,8 @@ const TELA_ONDE_IR = (function () {
         }
         lista.innerHTML = '';
         TELAS_UNIDADES.definirRetorno('#/onde-ir'); // "voltar" do detalhe traz de volta ao resultado
+        const avisoReserva = DADOS.aviso(); // dados de demonstração (sem conexão com o servidor)
+        if (avisoReserva) lista.append(avisoReserva);
         ordenadas.forEach(function (u) {
           const cartao = TELAS_UNIDADES.cartaoUnidade(u, meu, config.funcoes);
           if (config.servicoPreferido && TELAS_UNIDADES.temServico(u, [config.servicoPreferido])) {

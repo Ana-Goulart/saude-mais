@@ -133,13 +133,17 @@ CREATE TABLE profissional_idioma (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- Usuários do painel (equipes das unidades).
+-- Usuários do painel (equipes das unidades e secretaria de comunicação).
 -- O cidadão NÃO tem cadastro; esta tabela é só para as equipes.
 -- usuario:    nome de login (ex.: 'upa.norte'), só letras minúsculas, números, ponto, - e _
 -- senha_hash: gerado com password_hash() do PHP — nunca a senha pura.
--- Cada usuário só altera os dados da SUA unidade (unidade_id).
--- papel 'admin' (secretaria de saúde) fica reservado para a etapa de notícias;
--- o painel das unidades exige unidade_id preenchido.
+-- papel:
+--   'unidade'     equipe de UMA unidade (unidade_id obrigatório). Só altera a SUA unidade.
+--                 NÃO acessa notícias.
+--   'comunicacao' secretaria de comunicação de UMA cidade (cidade_id obrigatório).
+--                 Só cria/edita notícias dessa cidade. NÃO acessa as unidades.
+--   'admin'       reservado para o futuro (hoje não entra em nenhuma área).
+-- Quem confere o papel é o servidor (api/auth.php), a cada pedido.
 -- ---------------------------------------------------------
 CREATE TABLE usuarios_painel (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -147,8 +151,9 @@ CREATE TABLE usuarios_painel (
   nome          VARCHAR(120) NOT NULL,
   email         VARCHAR(190) NULL,
   senha_hash    VARCHAR(255) NOT NULL,
-  papel         ENUM('admin','unidade') NOT NULL DEFAULT 'unidade',
-  unidade_id    INT UNSIGNED NULL,
+  papel         ENUM('admin','unidade','comunicacao') NOT NULL DEFAULT 'unidade',
+  unidade_id    INT UNSIGNED NULL,             -- papel 'unidade'
+  cidade_id     VARCHAR(60)  NULL,             -- papel 'comunicacao' (igual ao id em assets/js/cidades.js)
   ativo         TINYINT(1)   NOT NULL DEFAULT 1,
   ultimo_acesso DATETIME     NULL,
   criado_em     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -175,30 +180,32 @@ CREATE TABLE tentativas_login (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- Notícias de saúde da cidade
+-- Notícias de saúde da cidade (criadas pela secretaria de comunicação no painel)
 -- Cada tradução é uma linha. As traduções da MESMA notícia
 -- compartilham o mesmo grupo_id — assim o site pode mostrar
--- "esta notícia em outros idiomas".
+-- "Esta notícia em outros idiomas".
+-- cidade_id:  igual ao id da cidade em assets/js/cidades.js (ex.: 'cidade-exemplo')
+-- categoria:  vacinacao, campanhas, dengue, avisos ou horarios (o site mostra o ícone)
+-- publicada:  0 = rascunho (só aparece no painel), 1 = aparece no site
+-- data_publicacao: data mostrada na notícia; a lista vem da mais recente para a mais antiga
 -- ---------------------------------------------------------
 CREATE TABLE noticias (
-  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  grupo_id      INT UNSIGNED NOT NULL,
-  idioma        VARCHAR(5)   NOT NULL,
-  titulo        VARCHAR(200) NOT NULL,
-  resumo        VARCHAR(400) NULL,
-  conteudo      TEXT         NOT NULL,
-  cidade        VARCHAR(100) NOT NULL DEFAULT 'Cidade Exemplo',
-  uf            CHAR(2)      NOT NULL DEFAULT 'MG',
-  unidade_id    INT UNSIGNED NULL,             -- notícia ligada a uma unidade (opcional)
-  autor_id      INT UNSIGNED NULL,             -- quem publicou no painel
-  publicada     TINYINT(1)   NOT NULL DEFAULT 1,
-  publicado_em  DATETIME     NOT NULL,
-  criado_em     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  atualizado_em TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  grupo_id        INT UNSIGNED NOT NULL,
+  cidade_id       VARCHAR(60)  NOT NULL,
+  idioma          VARCHAR(5)   NOT NULL,
+  categoria       ENUM('vacinacao','campanhas','dengue','avisos','horarios') NOT NULL,
+  titulo          VARCHAR(200) NOT NULL,
+  resumo          VARCHAR(400) NOT NULL,
+  conteudo        TEXT         NOT NULL,
+  publicada       TINYINT(1)   NOT NULL DEFAULT 0,
+  data_publicacao DATE         NOT NULL,
+  autor_id        INT UNSIGNED NULL,             -- quem salvou por último no painel
+  criado_em       DATETIME     NOT NULL,
+  atualizado_em   DATETIME     NOT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_noticia_grupo_idioma (grupo_id, idioma),  -- 1 tradução por idioma
-  KEY idx_noticias_lista (idioma, publicada, publicado_em),
-  CONSTRAINT fk_noticia_idioma  FOREIGN KEY (idioma)     REFERENCES idiomas (codigo),
-  CONSTRAINT fk_noticia_unidade FOREIGN KEY (unidade_id) REFERENCES unidades (id) ON DELETE SET NULL,
-  CONSTRAINT fk_noticia_autor   FOREIGN KEY (autor_id)   REFERENCES usuarios_painel (id) ON DELETE SET NULL
+  KEY idx_noticias_site (cidade_id, publicada, data_publicacao),
+  CONSTRAINT fk_noticia_idioma FOREIGN KEY (idioma)   REFERENCES idiomas (codigo),
+  CONSTRAINT fk_noticia_autor  FOREIGN KEY (autor_id) REFERENCES usuarios_painel (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -56,10 +56,6 @@
     "noticias": "Actualités",
     "noticias_desc": "Avis et campagnes de santé de la ville"
   },
-  "construcao": {
-    "titulo": "En construction",
-    "texto": "Cette partie de Saúde+ est en préparation. Revenez bientôt !"
-  },
   "rodape": {
     "emergencia": "En cas d'urgence, appelez le 192 (SAMU).",
     "dados": "Projet du Hackathon Tech Girls. Toutes les données sont fictives.",
@@ -355,5 +351,39 @@
       "frio": "Froid (minimum de {min}°C) : couvrez-vous bien et faites particulièrement attention aux personnes âgées et aux enfants.",
       "rua": "Vous connaissez une personne sans abri ? Prévenez l'assistance sociale de la ville."
     }
+  },
+  "dados": {
+    "reserva": "Données de démonstration (pas de connexion au serveur)"
+  },
+  "noticias": {
+    "titulo": "Actualités santé",
+    "subtitulo": "Avis et campagnes de santé à {cidade}.",
+    "carregando": "Chargement des actualités…",
+    "vazio": "Aucune actualité publiée pour le moment.",
+    "erro": "Impossible de charger les actualités. Réessayez plus tard.",
+    "so_pt": "Disponible uniquement en portugais",
+    "outros_idiomas": "Cette actualité dans d'autres langues",
+    "voltar": "Toutes les actualités",
+    "nao_encontrada": "Actualité introuvable.",
+    "recente": "Dernière actualité",
+    "ver_todas": "Voir toutes les actualités",
+    "data": "{dia} {mes} {ano}",
+    "cat_vacinacao": "Vaccination",
+    "cat_campanhas": "Campagnes",
+    "cat_dengue": "Dengue",
+    "cat_avisos": "Avis",
+    "cat_horarios": "Horaires",
+    "mes_1": "janvier",
+    "mes_2": "février",
+    "mes_3": "mars",
+    "mes_4": "avril",
+    "mes_5": "mai",
+    "mes_6": "juin",
+    "mes_7": "juillet",
+    "mes_8": "août",
+    "mes_9": "septembre",
+    "mes_10": "octobre",
+    "mes_11": "novembre",
+    "mes_12": "décembre"
   }
 }

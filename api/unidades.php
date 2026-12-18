@@ -95,7 +95,7 @@ try {
             'movimento'      => ($l['tipo'] === 'upa' && $l['movimento'] !== null && $l['movimento_em'] !== null)
                 ? [
                     'nivel'         => $l['movimento'],
-                    'em'            => $l['movimento_em'],              // "AAAA-MM-DD HH:MM:SS", horário de Brasília
+                    'em'            => data_iso($l['movimento_em']),    // ISO 8601 com fuso: "2026-12-18T14:20:00-03:00"
                     'minutos_atras' => (int)$l['movimento_minutos'],    // calculado pelo banco (não depende do relógio do celular)
                   ]
                 : null,
@@ -159,7 +159,7 @@ try {
             'idiomas'       => $idiomas,
             // disponibilidade: o site só considera presente_hoje se atualizado_em for de hoje
             'presente_hoje' => (bool)$p['presente_hoje'],
-            'atualizado_em' => $p['atualizado_em'],   // "AAAA-MM-DD HH:MM:SS", horário de Brasília
+            'atualizado_em' => data_iso($p['atualizado_em']),   // ISO 8601 com fuso (horário de Brasília)
         ];
         // idiomas falados na unidade = soma dos idiomas da equipe
         $unidades[$uid]['idiomas'] = array_values(array_unique(array_merge($unidades[$uid]['idiomas'], $idiomas)));
@@ -171,6 +171,7 @@ try {
 
     responder_json(200, [
         'ok'       => true,
+        'gerado_em' => date(DATE_ATOM),   // horário do servidor (Brasília), útil para conferir o fuso
         'total'    => count($unidades),
         'filtros'  => $filtros,
         'unidades' => array_values($unidades),

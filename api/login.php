@@ -56,8 +56,8 @@ try {
         $stmt = $pdo->prepare(
             'SELECT up.id, up.senha_hash
                FROM usuarios_painel up
-               JOIN unidades un ON un.id = up.unidade_id
-              WHERE up.usuario = ? AND up.ativo = 1 AND un.ativo = 1'
+               LEFT JOIN unidades un ON un.id = up.unidade_id
+              WHERE up.usuario = ? AND ' . SQL_USUARIO_VALIDO
         );
         $stmt->execute([$usuario]);
         $linha = $stmt->fetch();
@@ -90,7 +90,7 @@ try {
     }
 
     $u = usuario_da_sessao();
-    responder_json(200, ['ok' => true, 'csrf' => $csrf, 'usuario' => $u['usuario'], 'unidade' => $u['unidade_nome']]);
+    responder_json(200, ['ok' => true, 'csrf' => $csrf, 'usuario' => $u['usuario'], 'papel' => $u['papel'], 'unidade' => $u['unidade_nome']]);
 } catch (Throwable $e) {
     erro_interno($e);
 }

@@ -36,7 +36,7 @@ function listar_equipe(PDO $pdo, int $unidadeId): array
             'turno'           => $p['turno'],
             'idiomas'         => [],
             'presente_hoje'   => (bool)$p['presente_hoje'],
-            'atualizado_em'   => $p['atualizado_em'],
+            'atualizado_em'   => data_iso($p['atualizado_em']),
             'confirmado_hoje' => (bool)$p['confirmado_hoje'],
         ];
     }

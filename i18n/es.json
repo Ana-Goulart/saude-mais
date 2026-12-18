@@ -56,10 +56,6 @@
     "noticias": "Noticias",
     "noticias_desc": "Avisos y campañas de salud de la ciudad"
   },
-  "construcao": {
-    "titulo": "En construcción",
-    "texto": "Esta parte de Saúde+ se está preparando. ¡Vuelve pronto!"
-  },
   "rodape": {
     "emergencia": "En caso de emergencia, llama al 192 (SAMU).",
     "dados": "Proyecto del Hackathon Tech Girls. Todos los datos son ficticios.",
@@ -355,5 +351,39 @@
       "frio": "Frío (mínima de {min}°C): abrígate y cuida especialmente a las personas mayores y a los niños.",
       "rua": "¿Conoces a alguien en situación de calle? Avisa a la asistencia social de la ciudad."
     }
+  },
+  "dados": {
+    "reserva": "Datos de demostración (sin conexión con el servidor)"
+  },
+  "noticias": {
+    "titulo": "Noticias de salud",
+    "subtitulo": "Avisos y campañas de salud de {cidade}.",
+    "carregando": "Cargando noticias…",
+    "vazio": "Todavía no hay noticias publicadas.",
+    "erro": "No fue posible cargar las noticias. Inténtalo de nuevo más tarde.",
+    "so_pt": "Disponible solo en portugués",
+    "outros_idiomas": "Esta noticia en otros idiomas",
+    "voltar": "Todas las noticias",
+    "nao_encontrada": "Noticia no encontrada.",
+    "recente": "Noticia más reciente",
+    "ver_todas": "Ver todas las noticias",
+    "data": "{dia} de {mes} de {ano}",
+    "cat_vacinacao": "Vacunación",
+    "cat_campanhas": "Campañas",
+    "cat_dengue": "Dengue",
+    "cat_avisos": "Avisos",
+    "cat_horarios": "Horarios",
+    "mes_1": "enero",
+    "mes_2": "febrero",
+    "mes_3": "marzo",
+    "mes_4": "abril",
+    "mes_5": "mayo",
+    "mes_6": "junio",
+    "mes_7": "julio",
+    "mes_8": "agosto",
+    "mes_9": "septiembre",
+    "mes_10": "octubre",
+    "mes_11": "noviembre",
+    "mes_12": "diciembre"
   }
 }

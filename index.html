@@ -106,6 +106,8 @@
       </p>
       <!-- Alerta de saúde do clima (aparece só se a previsão carregar) -->
       <div id="cartao-clima" class="caixa-clima"></div>
+      <!-- Notícia mais recente da cidade (aparece só se carregar) -->
+      <div id="noticia-recente" class="caixa-noticia-recente"></div>
       <h1 data-i18n="inicio.pergunta"></h1>
       <nav class="atalhos" data-i18n-aria="inicio.atalhos">
         <a class="cartao" href="#/onde-ir">
@@ -148,21 +150,6 @@
     </section>
   </template>
 
-  <template id="tela-construcao">
-    <section class="tela tela-construcao">
-      <h1 id="titulo-construcao"></h1>
-      <p class="aviso-saude" id="aviso-saude" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
-        <span data-i18n="aviso.sintomas"></span>
-      </p>
-      <div class="caixa-construcao">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="56" height="56"><path fill="currentColor" d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4Z"/></svg>
-        <h2 data-i18n="construcao.titulo"></h2>
-        <p data-i18n="construcao.texto"></p>
-      </div>
-      <a class="botao botao-secundario" href="#/inicio" data-i18n="comum.voltar"></a>
-    </section>
-  </template>
 
   <!-- Tela 5: lista de unidades -->
   <template id="tela-unidades">
@@ -225,6 +212,7 @@
   <script src="assets/js/acessibilidade.js"></script>
   <script src="assets/js/cartoes.js"></script>
   <script src="assets/js/clima.js"></script>
+  <script src="assets/js/noticias.js"></script>
   <script src="assets/js/painel.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

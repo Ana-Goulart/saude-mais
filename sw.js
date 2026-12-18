@@ -8,10 +8,12 @@
    - HTML, JS, JSON e CSS: "network first" (busca na internet primeiro,
      assim você sempre vê a versão mais nova; sem internet, usa a cópia salva).
    - Imagens/ícones: "cache first" (mais rápido; quase nunca mudam).
-   - API (pasta /api/): nunca vai para o cache, sempre dados atuais.
-     Sem internet, o site usa a cópia salva de data/unidades.json.
+   - API (pasta /api/): "network only" — o service worker NÃO mexe nesses
+     pedidos e nunca os guarda (o PHP também manda Cache-Control: no-store).
+     Sem internet, o site usa as cópias salvas de data/unidades.json e
+     data/noticias.json e avisa "Dados de demonstração".
    ========================================================= */
-const CACHE_VERSION = 'v8'; // v8: alerta de saúde do clima e movimento de hora em hora
+const CACHE_VERSION = 'v9'; // v9: notícias de saúde, dados sempre frescos e aviso de reserva
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -30,9 +32,11 @@ const ARQUIVOS_BASE = [
   'assets/js/acessibilidade.js',
   'assets/js/cartoes.js',
   'assets/js/clima.js',
+  'assets/js/noticias.js',
   'assets/js/painel.js',
   'assets/js/app.js',
   'data/unidades.json',
+  'data/noticias.json',
   'i18n/idiomas.json',
   'i18n/pt.json',
   'i18n/en.json',

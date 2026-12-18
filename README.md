@@ -11,7 +11,7 @@ O Saúde+ é um site para celular (que também pode ser instalado como aplicativ
 - encontrar **unidades com profissionais que falam a sua língua**. O foco são imigrantes que não falam português;
 - acompanhar **notícias de saúde** da cidade.
 
-As unidades também terão um painel para cadastrar seus dados. O cidadão **não** precisa criar conta nem fazer login.
+As unidades têm um painel para atualizar equipe e movimento, e a secretaria de comunicação publica as notícias pelo mesmo painel. O cidadão **não** precisa criar conta nem fazer login.
 
 > ⚠️ **Todos os dados são fictícios.** A cidade "Cidade Exemplo" (MG), os endereços, telefones e nomes de profissionais foram inventados.
 >
@@ -56,26 +56,29 @@ saude-mais/
 │   └── js/
 │       ├── i18n.js       Sistema de tradução
 │       ├── cidades.js    Lista de estados e cidades (com as coordenadas usadas na previsão do tempo)
-│       ├── dados.js      Busca as unidades (API ou reserva)
+│       ├── dados.js      Busca as unidades (API ou reserva) e o aviso "Dados de demonstração"
 │       ├── movimento.js  Indicador "Movimento agora" das UPAs (validade e textos)
 │       ├── clima.js      REGRAS do alerta de saúde do clima (para revisão da secretaria)
+│       ├── noticias.js   Notícias de saúde: lista, notícia e destaque na tela inicial
 │       ├── unidades.js   Telas de lista e detalhe das unidades
 │       ├── triagem.js    CRITÉRIOS do "Onde devo ir?" (para revisão profissional)
 │       ├── onde-ir.js    Tela do "Onde devo ir?" (perguntas e resultados)
 │       ├── voz.js        Leitura em voz alta (speechSynthesis)
 │       ├── acessibilidade.js  A+, "Ouvir esta tela" e "Preciso de ajuda"
 │       ├── cartoes.js    Cartões de comunicação
-│       ├── painel.js     Painel das unidades (login, equipe, movimento, cadastros)
+│       ├── painel.js     Painel (login; unidades: equipe, movimento, cadastros; comunicação: notícias)
 │       └── app.js        Navegação entre telas
 ├── i18n/                 Textos em cada idioma (pt, en, es, fr, ht) + idiomas.json
 ├── data/
-│   └── unidades.json     Reserva com os mesmos dados do seed.sql (usada sem PHP)
+│   ├── unidades.json     Reserva com os mesmos dados do seed.sql (usada sem PHP)
+│   └── noticias.json     Reserva das notícias, com os mesmos dados do seed.sql
 ├── icons/                Ícones do app
 ├── api/
 │   ├── config.example.php  Modelo das credenciais do banco
 │   ├── db.php              Conexão com o banco (PDO) — interno
 │   ├── auth.php            Sessão, login, CSRF e validação do painel — interno
 │   ├── unidades.php        Lista de unidades em JSON (pública)
+│   ├── noticias.php        Notícias PUBLICADAS da cidade em JSON (pública)
 │   ├── sessao.php          Situação da sessão do painel + token CSRF
 │   ├── login.php           Entrar no painel
 │   ├── logout.php          Sair do painel
@@ -83,7 +86,8 @@ saude-mais/
 │       ├── profissionais.php  Listar, cadastrar, editar e remover profissionais
 │       ├── presenca.php       "Presente hoje" / "Não atende hoje"
 │       ├── movimento.php      Movimento agora (só UPAs)
-│       └── unidade.php        Horário, telefone e serviços da unidade
+│       ├── unidade.php        Horário, telefone e serviços da unidade
+│       └── noticias.php       Notícias: criar, editar, publicar, excluir (só perfil comunicação)
 └── sql/
     ├── schema.sql        Cria as tabelas
     └── seed.sql          Dados de exemplo (fictícios)
@@ -97,14 +101,15 @@ As telas usam endereços com `#`, por exemplo `#/boas-vindas`, `#/cidade` e `#/i
 |---|---|
 | `#/boas-vindas` | Escolha do idioma |
 | `#/cidade` | Escolha do estado e da cidade |
-| `#/inicio` | Início da cidade: alerta de saúde do clima no topo e atalhos |
+| `#/inicio` | Início da cidade: alerta de saúde do clima, notícia mais recente e atalhos |
 | `#/unidades` | Lista de unidades com filtros (ex.: `#/unidades?idioma=es&servico=odontologia`) |
 | `#/unidade/3` | Detalhe da unidade número 3 |
 | `#/onde-ir` | "Onde devo ir?" (perguntas e resultado na mesma tela) |
 | `#/cartoes` | Cartões de comunicação |
-| `#/noticias` | Em construção |
-| `#/painel/login` | Login do painel das unidades (link "Área da unidade" no rodapé) |
-| `#/painel` | Painel: equipe de hoje. Abas: `#/painel/movimento`, `#/painel/profissionais`, `#/painel/unidade` |
+| `#/noticias` | Notícias de saúde da cidade |
+| `#/noticia/16` | Notícia número 16, com "Esta notícia em outros idiomas" |
+| `#/painel/login` | Login do painel (link "Área da unidade" no rodapé) |
+| `#/painel` | Painel. Unidades: equipe de hoje, `#/painel/movimento`, `#/painel/profissionais`, `#/painel/unidade`. Comunicação: notícias (`#/painel/noticias`) |
 
 ### "Onde devo ir?"
 
@@ -169,12 +174,19 @@ As unidades confirmadas hoje aparecem primeiro.
 ### De onde vêm os dados
 
 1. O site tenta primeiro **`api/unidades.php`**, que lê o MySQL.
-2. Se a API não responder, por exemplo no Live Server (que não roda PHP) ou sem internet, o site usa **`data/unidades.json`** como reserva.
-3. O console do navegador (F12 → Console) mostra qual fonte foi usada:
+2. Se a API não responder, por exemplo no Live Server (que não roda PHP) ou sem internet, o site usa **`data/unidades.json`** como reserva. Nesse caso aparece um aviso discreto: **"Dados de demonstração (sem conexão com o servidor)"**, na lista, no detalhe, nos resultados do "Onde devo ir?" e nas notícias.
+3. O console do navegador (F12 → Console) mostra qual fonte foi usada **e por quê**:
    - `[Saúde+] Unidades carregadas da API…`, ou
-   - `[Saúde+] API indisponível… Usando a reserva data/unidades.json`.
+   - `[Saúde+] API indisponível (motivo). Usando a reserva data/unidades.json — os dados NÃO são os do banco.` O motivo pode ser, por exemplo, `HTTP 500: Erro ao consultar o banco de dados`, `a resposta não é JSON` (o PHP não rodou, ou um aviso do PHP saiu no meio) ou `demorou mais de 10 s`.
 
-> ⚠️ O `data/unidades.json` tem **os mesmos dados do `sql/seed.sql`**. Se você mudar um, mude o outro também.
+**Dados sempre frescos (movimento e equipe):**
+
+- Cada vez que a pessoa abre ou volta para a lista ou o detalhe das unidades, o site busca os dados de novo. A memória do navegador só vale 15 segundos (para não repetir a busca ao trocar um filtro).
+- Depois de gravar algo no painel (movimento, equipe…), a próxima tela do site já busca os dados novos.
+- A API **nunca** vem de cache: o pedido usa `cache: 'no-store'`, o PHP e o `.htaccess` mandam `Cache-Control: no-store`, e o service worker não mexe na pasta `api/`.
+- **Fuso horário:** o PHP usa `America/Sao_Paulo` e o MySQL usa `-03:00` (horário de Brasília) em toda conexão. As datas saem em ISO 8601 com fuso, por exemplo `2026-12-18T14:20:00-03:00`. "Hoje" e "aberta agora" usam o horário de Brasília, mesmo num celular configurado em outro fuso. O movimento usa os minutos calculados pelo banco, sem depender do relógio do celular.
+
+> ⚠️ O `data/unidades.json` e o `data/noticias.json` têm **os mesmos dados do `sql/seed.sql`**. Se você mudar um, mude o outro também.
 
 ### Códigos e traduções
 
@@ -273,7 +285,12 @@ A UPA informa no painel se o movimento está 🟢 **Baixo**, 🟡 **Médio** ou 
 
 ## Painel das unidades (`#/painel`)
 
-Usado **só pelas equipes das unidades**. O cidadão continua sem cadastro e sem login. O painel fica em português; os textos estão em `i18n/pt.json`, na seção `painel`, prontos para tradução.
+Usado **só pelas equipes** (das unidades e da secretaria de comunicação). O cidadão continua sem cadastro e sem login. Cada usuário tem um **perfil**:
+
+- **unidade:** vê só as abas da sua unidade (abaixo). Não acessa notícias.
+- **comunicacao:** vê só a aba **Notícias** (veja "Notícias de saúde"). Não acessa nenhuma unidade.
+
+Quem confere o perfil é o **servidor**, a cada pedido: se alguém tentar usar a área do outro perfil, a API responde 403 e nada é gravado. O painel fica em português; os textos estão em `i18n/pt.json`, na seção `painel`, prontos para tradução.
 
 | Aba | O que faz |
 |---|---|
@@ -285,6 +302,24 @@ Usado **só pelas equipes das unidades**. O cidadão continua sem cadastro e sem
 Nas trocas de turno (**7h, 13h e 19h**), aparece no topo, de 30 minutos antes até 1 hora depois: "Troca de turno: Atualize a equipe e o movimento de agora."
 
 **Lembrete de movimento de hora em hora (só UPAs):** se a última atualização do movimento tiver **mais de 1 hora** (ou se nunca foi informada), aparece no topo do painel "⏱️ Atualize o movimento da unidade", com o horário da última atualização e os três botões 🟢 Baixo / 🟡 Médio / 🔴 Alto. Um toque grava e o lembrete some. A tela confere isso sozinha a cada minuto. Na aba "Movimento agora" o lembrete não aparece, porque os botões já estão lá; em vez disso ela avisa "Já passou 1 hora desde a última atualização".
+
+## Notícias de saúde (`#/noticias`)
+
+**Para o cidadão:**
+
+- **Lista (`#/noticias`):** notícias da cidade, da mais recente para a mais antiga. Cada uma mostra ícone e categoria (💉 Vacinação, 📣 Campanhas, 🦟 Dengue, ℹ️ Avisos, 🕒 Horários), data, título e resumo.
+- **Notícia (`#/noticia/ID`):** texto completo e a seção **"Esta notícia em outros idiomas"**, com links para as versões que existem (todas as traduções da mesma notícia têm o mesmo `grupo_id`).
+- **Idioma:** a notícia aparece no idioma escolhido no site. Se não houver tradução, aparece em português com o aviso **"Disponível apenas em português"**.
+- **Tela inicial:** a notícia mais recente aparece logo abaixo do cartão do clima.
+- **Dados:** `api/noticias.php?cidade=cidade-exemplo` traz **só as publicadas** daquela cidade. Sem conexão, o site usa `data/noticias.json` (mesmos dados do seed) e mostra "Dados de demonstração".
+- O seed traz 4 notícias fictícias, cada uma nos 5 idiomas: campanha de vacinação contra a gripe, mutirão contra a dengue, horário das UBS nas festas de fim de ano e a nova sala de atendimento infantil da UPA Norte.
+
+**Para a secretaria de comunicação (no painel):** entre com o usuário `comunicacao` (perfil comunicação). Aparece só a aba **Notícias**:
+
+- **Nova notícia:** idioma, "Versão de", categoria, data, título, resumo e texto. Marque **"Publicar no site"** para ela aparecer; sem marcar, fica como **rascunho** (só no painel).
+- **Traduções:** em "Versão de", escolha a notícia original. Assim as duas ficam ligadas (mesmo `grupo_id`) e o site mostra "Esta notícia em outros idiomas". O botão **"Tradução"** de cada notícia já faz isso e sugere o idioma que falta. Cada notícia tem no máximo uma versão por idioma.
+- **Editar**, **Publicar / Despublicar** e **Excluir** (pede confirmação) em cada versão.
+- **Segurança:** a mesma do painel (sessão, CSRF, validação de todos os campos, PDO). A cidade vem da sessão do usuário: ele só vê e altera as notícias da sua cidade. Título até 200 caracteres, resumo até 400, texto até 10.000.
 
 ## Alerta de saúde do clima (`#/inicio`)
 
@@ -341,6 +376,7 @@ Todos usam a senha **`Demo@2026`**:
 | `hospital` | Hospital Municipal |
 | `consultorio.rua` | Consultório na Rua — Equipe Centro |
 | `ceo` | CEO |
+| `comunicacao` | **Secretaria de Comunicação** (perfil comunicação: só notícias de Cidade Exemplo) |
 
 **Como trocar uma senha:**
 
@@ -360,6 +396,7 @@ Todos usam a senha **`Demo@2026`**:
 | **Sessão** | Sessão PHP. O cookie é **HttpOnly** (o JavaScript não lê), **Secure** (só em https) e **SameSite=Strict** (não é enviado a partir de outros sites). O id da sessão é trocado no login (`session_regenerate_id`). A sessão termina sozinha depois de 2 horas sem uso. |
 | **CSRF** | Toda ação que altera dados exige POST com JSON e o cabeçalho `X-CSRF-Token`, cujo valor vem de `api/sessao.php`. O login também exige o token. |
 | **Tentativas de login** | **5 erros** do mesmo usuário e IP em 15 minutos bloqueiam esse usuário e IP por **15 minutos**. **20 erros** do mesmo IP, somando todos os usuários, bloqueiam o IP. A mensagem de erro é sempre a mesma, para ninguém descobrir quais usuários existem. |
+| **Perfis separados** | Unidade não acessa notícias; comunicação não acessa as unidades. O servidor confere o perfil em todo pedido (resposta 403). |
 | **Só a própria unidade** | A unidade vem da **sessão**, nunca do navegador. Toda alteração confere no servidor se o profissional é daquela unidade. Um id de outra unidade dá "não encontrado" e nada é gravado. |
 | **Banco** | PDO com prepared statements em tudo. Todos os campos são validados e têm limite: listas fixas para função, turno, dias e nível; tamanho máximo para os textos; formato para telefone e horário. |
 | **Arquivos internos** | O `.htaccess` bloqueia `sql/`, arquivos ocultos, `api/config.php`, `api/db.php`, `api/auth.php` e arquivos `.md` e `.sql`. |
@@ -419,6 +456,12 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 2. Abra `#/inicio?demo-clima=calor`, depois `chuva`, `frio` e `seco`. Toque em **"Ver todas"**. Troque o idioma e confira os textos.
 3. Desligue a internet (F12 → Network → Offline), apague `saudemais.clima` no Local Storage e abra `#/inicio` de novo: o cartão não aparece e o resto da tela funciona.
 
+**O que testar nas notícias (no computador):**
+
+1. Na tela inicial, abaixo do clima, aparece "Notícia mais recente" (a da UPA Norte). Como não há PHP, aparece também "Dados de demonstração (sem conexão com o servidor)".
+2. Toque em **Notícias**: 4 notícias, da mais recente para a mais antiga.
+3. Abra uma notícia e use **"Esta notícia em outros idiomas"**. Troque o idioma do site e veja a lista mudar.
+
 **Para voltar à primeira tela** durante os testes, abra as ferramentas do navegador (F12) → **Application** (ou **Armazenamento**) → **Local Storage** → apague `saudemais.idioma` e `saudemais.cidade`.
 
 ---
@@ -436,7 +479,7 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 6. Repita o passo 5 com o arquivo **`sql/seed.sql`**.
 7. Pronto: na aba **Estrutura** devem aparecer as tabelas `idiomas`, `unidades`, `servicos`, `unidade_servico`, `profissionais`, `profissional_idioma`, `usuarios_painel`, `tentativas_login` e `noticias`.
 
-> 🔁 **Já tinha instalado uma etapa anterior?** Importe de novo o `schema.sql` e depois o `seed.sql`. A Etapa 5 criou colunas e tabelas novas (movimento, login por usuário, tentativas de login).
+> 🔁 **Já tinha instalado uma versão anterior?** Importe de novo o `schema.sql` e depois o `seed.sql`. Esta versão mudou a tabela `noticias` (categoria, cidade, rascunho) e a `usuarios_painel` (perfil `comunicacao`, coluna `cidade_id`), e trouxe as 4 notícias e o usuário `comunicacao`.
 
 > ⚠️ Importar o `schema.sql` de novo **apaga todos os dados** do Saúde+ e recria as tabelas vazias.
 
@@ -450,8 +493,8 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 | `unidade_servico` | Qual unidade oferece qual serviço |
 | `profissionais` | Equipe de cada unidade: função e turno |
 | `profissional_idioma` | Idiomas que cada profissional fala |
-| `noticias` | Notícias; as traduções da mesma notícia têm o mesmo `grupo_id` |
-| `usuarios_painel` | Login das equipes no painel: 1 usuário por unidade; senha guardada só como hash |
+| `noticias` | Notícias: categoria, data, rascunho/publicada, cidade; as traduções da mesma notícia têm o mesmo `grupo_id` |
+| `usuarios_painel` | Login no painel: 1 usuário por unidade (perfil `unidade`) e o da comunicação (perfil `comunicacao`); senha guardada só como hash |
 | `tentativas_login` | Erros de login recentes (para o bloqueio de 15 minutos) |
 
 ---
@@ -478,22 +521,26 @@ A API (PHP) só funciona onde houver PHP e MySQL, ou seja, na HostGator.
 - Filtro por tipo: `.../api/unidades.php?tipo=upa` (tipos: `ubs`, `upa`, `hospital`, `ceo`, `consultorio_rua`)
 - https: abra `http://seudominio.com/#/unidades` (com **http**). O navegador deve ir sozinho para `https://seudominio.com/#/unidades`, já na lista de unidades.
 - Segurança: `https://seudominio.com/sql/schema.sql` e `https://seudominio.com/api/auth.php` devem dar **erro 404** (bloqueados pelo `.htaccess`).
-- Movimento: em `.../api/unidades.php?tipo=upa`, cada UPA traz `"movimento"` com `nivel`, `em` e `minutos_atras`.
+- Movimento: em `.../api/unidades.php?tipo=upa`, cada UPA traz `"movimento"` com `nivel`, `em` (ex.: `"2026-12-18T14:20:00-03:00"`) e `minutos_atras`. No começo da resposta, `"gerado_em"` mostra o horário do servidor: confira se é o horário de Brasília.
+- Notícias: `.../api/noticias.php?cidade=cidade-exemplo` → 20 itens (4 notícias × 5 idiomas).
 
 **Testar o painel (na HostGator, com https):**
 
 1. No rodapé do site, toque em **"Área da unidade"** e entre com `upa.norte` / `Demo@2026`.
-2. **Equipe de hoje:** toque em "Não atende hoje" num profissional. Em outra aba do navegador, abra a UPA Norte no site: a situação dessa pessoa muda depois de, no máximo, 5 minutos (ou na hora, se você recarregar a página).
-3. **Movimento agora:** toque em 🔴 Alto. No site, a UPA Norte passa a mostrar "Movimento alto · atualizado às …" com o aviso. Uma hora depois, o lembrete "Atualize o movimento da unidade" aparece no topo do painel.
+2. **Equipe de hoje:** toque em "Não atende hoje" num profissional. Em outra aba do navegador, abra a UPA Norte no site: a situação dessa pessoa já aparece atualizada.
+3. **Movimento agora:** toque em 🟡 Médio. Toque no logo **Saúde+** (no topo) e abra **Unidades de saúde**: a UPA Norte mostra na hora "Movimento médio · atualizado às …" (sem aviso de "Dados de demonstração"). Uma hora depois, o lembrete "Atualize o movimento da unidade" aparece no topo do painel.
 4. **Profissionais:** cadastre alguém com o idioma Kreyòl e depois remova.
 5. **Bloqueio:** saia e erre a senha 5 vezes. Na 6ª tentativa, mesmo com a senha certa, deve aparecer "Muitas tentativas erradas…".
-6. Entre com `ubs.centro`: a aba "Movimento agora" não aparece.
+6. Entre com `ubs.centro`: a aba "Movimento agora" não aparece. Abra `#/painel/noticias`: o painel volta para "Equipe de hoje" (unidade não acessa notícias).
+7. **Notícias:** saia e entre com `comunicacao` / `Demo@2026`. Só aparece a aba **Notícias**. Crie uma notícia em português **sem** marcar "Publicar": ela não aparece no site. Depois toque em **Publicar** e confira em `#/noticias`. Use **Tradução** para criar a versão em espanhol, troque o idioma do site para Español e veja a notícia traduzida. Por fim, **Exclua** a notícia de teste.
+
+**Se o site mostrar "Dados de demonstração (sem conexão com o servidor)" na HostGator:** a API falhou. Abra `https://seudominio.com/api/unidades.php` no navegador e veja o que aparece. Também dá para abrir F12 → Console: a mensagem `[Saúde+] API indisponível (…)` diz o motivo.
 
 Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => true` no `config.php` para ver o detalhe. **Depois volte para `false`.**
 
 ### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v8'` → `'v9'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
+Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v9'` → `'v10'`, e assim por diante). Isso faz os celulares que já instalaram o app buscarem os arquivos novos.
 
 ---
 
@@ -518,5 +565,5 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v8'` → `'v9'`, 
 - [x] **Melhorias:** movimento com lembrete de hora em hora (validade 1h30, Alto 1 hora, "atualizado às HH:MM") e alerta de saúde do clima com Open-Meteo.
 - [ ] **Revisão dos critérios da triagem por profissional de saúde** (`assets/js/triagem.js`)
 - [ ] **Revisão das regras do clima pela secretaria de saúde** (`assets/js/clima.js`)
-- [ ] Notícias (API + tela, com "esta notícia em outros idiomas")
+- [x] **Notícias de saúde + correção do movimento:** portal de notícias em 5 idiomas (com "Esta notícia em outros idiomas"), perfil "comunicacao" no painel, movimento sempre atualizado na tela do cidadão, aviso "Dados de demonstração" e fuso de Brasília.
 - [ ] Revisão das traduções por pessoas fluentes, principalmente o crioulo haitiano

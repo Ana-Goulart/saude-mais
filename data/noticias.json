@@ -1,0 +1,227 @@
+{
+  "_aviso": "Reserva para demonstração (sem PHP ou sem conexão com o servidor). Mesmos dados de sql/seed.sql. Todos os dados são fictícios.",
+  "ok": true,
+  "cidade": "cidade-exemplo",
+  "noticias": [
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 16,
+      "grupo_id": 4,
+      "idioma": "pt",
+      "categoria": "avisos",
+      "titulo": "UPA Norte tem nova sala de atendimento infantil",
+      "resumo": "Crianças agora são atendidas em um espaço próprio, separado dos adultos.",
+      "texto": "A UPA Norte inaugurou uma sala de atendimento só para crianças, com espera separada dos adultos, brinquedos e trocador.\n\nA sala funciona 24 horas. Ao chegar, avise na recepção que o atendimento é para uma criança. Como em toda UPA, os casos mais graves são atendidos primeiro.\n\nEndereço: Avenida das Nações, 1500 — Parque Norte.",
+      "data": "2026-12-17"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 17,
+      "grupo_id": 4,
+      "idioma": "en",
+      "categoria": "avisos",
+      "titulo": "UPA Norte opens a new children's care room",
+      "resumo": "Children are now seen in their own space, separate from adults.",
+      "texto": "UPA Norte has opened a care room just for children, with a waiting area separate from adults, toys and a changing table.\n\nThe room is open 24 hours a day. When you arrive, tell the reception desk that the visit is for a child. As in every UPA, the most serious cases are seen first.\n\nAddress: Avenida das Nações, 1500 — Parque Norte.",
+      "data": "2026-12-17"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 18,
+      "grupo_id": 4,
+      "idioma": "es",
+      "categoria": "avisos",
+      "titulo": "La UPA Norte tiene una nueva sala de atención infantil",
+      "resumo": "Ahora los niños son atendidos en un espacio propio, separado de los adultos.",
+      "texto": "La UPA Norte inauguró una sala de atención solo para niños, con una espera separada de los adultos, juguetes y cambiador.\n\nLa sala funciona las 24 horas. Al llegar, avisa en la recepción que la atención es para un niño o una niña. Como en toda UPA, los casos más graves se atienden primero.\n\nDirección: Avenida das Nações, 1500 — Parque Norte.",
+      "data": "2026-12-17"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 19,
+      "grupo_id": 4,
+      "idioma": "fr",
+      "categoria": "avisos",
+      "titulo": "L'UPA Norte ouvre une nouvelle salle de soins pour enfants",
+      "resumo": "Les enfants sont désormais accueillis dans un espace à part, séparé des adultes.",
+      "texto": "L'UPA Norte a ouvert une salle de soins réservée aux enfants, avec une salle d'attente séparée des adultes, des jouets et une table à langer.\n\nLa salle est ouverte 24 h sur 24. À votre arrivée, dites à l'accueil que la consultation est pour un enfant. Comme dans toute UPA, les cas les plus graves passent en premier.\n\nAdresse : Avenida das Nações, 1500 — Parque Norte.",
+      "data": "2026-12-17"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 20,
+      "grupo_id": 4,
+      "idioma": "ht",
+      "categoria": "avisos",
+      "titulo": "UPA Norte gen yon nouvo sal pou swen timoun",
+      "resumo": "Kounye a, timoun yo resevwa swen nan yon espas pa yo, apa de granmoun yo.",
+      "texto": "UPA Norte louvri yon sal swen sèlman pou timoun, ak yon kote pou tann ki apa de granmoun yo, jwèt ak yon tab pou chanje kouchèt.\n\nSal la louvri 24 sou 24. Lè ou rive, di resepsyon an se pou yon timoun. Tankou nan tout UPA, ka ki pi grav yo pase an premye.\n\nAdrès: Avenida das Nações, 1500 — Parque Norte.",
+      "data": "2026-12-17"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 11,
+      "grupo_id": 3,
+      "idioma": "pt",
+      "categoria": "horarios",
+      "titulo": "Horário das UBS nas festas de fim de ano",
+      "resumo": "Em 24 e 31 de dezembro, as UBS fecham ao meio-dia. Em 25 de dezembro e 1º de janeiro, ficam fechadas.",
+      "texto": "Nas vésperas de Natal e de Ano-Novo (24 e 31 de dezembro), as UBS atendem das 7h às 12h. No Natal (25 de dezembro) e no Ano-Novo (1º de janeiro), as UBS ficam fechadas.\n\nAs UPAs Norte e Sul e o Hospital Municipal funcionam 24 horas, todos os dias, inclusive nos feriados.\n\nEm emergência, ligue 192 (SAMU).",
+      "data": "2026-12-15"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 12,
+      "grupo_id": 3,
+      "idioma": "en",
+      "categoria": "horarios",
+      "titulo": "UBS opening hours during the holidays",
+      "resumo": "On December 24 and 31, UBS health centers close at noon. On December 25 and January 1, they are closed.",
+      "texto": "On Christmas Eve and New Year's Eve (December 24 and 31), UBS health centers are open from 7 a.m. to 12 p.m. On Christmas Day (December 25) and New Year's Day (January 1), UBS health centers are closed.\n\nUPA Norte, UPA Sul and the Municipal Hospital are open 24 hours a day, every day, including holidays.\n\nIn an emergency, call 192 (SAMU).",
+      "data": "2026-12-15"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 13,
+      "grupo_id": 3,
+      "idioma": "es",
+      "categoria": "horarios",
+      "titulo": "Horario de las UBS en las fiestas de fin de año",
+      "resumo": "El 24 y el 31 de diciembre, las UBS cierran al mediodía. El 25 de diciembre y el 1 de enero, permanecen cerradas.",
+      "texto": "En las vísperas de Navidad y Año Nuevo (24 y 31 de diciembre), las UBS atienden de 7 a 12 h. En Navidad (25 de diciembre) y Año Nuevo (1 de enero), las UBS permanecen cerradas.\n\nLas UPA Norte y Sur y el Hospital Municipal funcionan las 24 horas, todos los días, incluidos los feriados.\n\nEn una emergencia, llama al 192 (SAMU).",
+      "data": "2026-12-15"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 14,
+      "grupo_id": 3,
+      "idioma": "fr",
+      "categoria": "horarios",
+      "titulo": "Horaires des UBS pendant les fêtes de fin d'année",
+      "resumo": "Les 24 et 31 décembre, les UBS ferment à midi. Le 25 décembre et le 1er janvier, elles sont fermées.",
+      "texto": "La veille de Noël et la veille du Nouvel An (24 et 31 décembre), les UBS sont ouvertes de 7 h à 12 h. À Noël (25 décembre) et au Nouvel An (1er janvier), les UBS sont fermées.\n\nLes UPA Norte et Sul et l'Hôpital municipal fonctionnent 24 h sur 24, tous les jours, y compris les jours fériés.\n\nEn cas d'urgence, appelez le 192 (SAMU).",
+      "data": "2026-12-15"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 15,
+      "grupo_id": 3,
+      "idioma": "ht",
+      "categoria": "horarios",
+      "titulo": "Lè UBS yo ap louvri pandan fèt fen ane yo",
+      "resumo": "24 ak 31 desanm, UBS yo fèmen a midi. 25 desanm ak 1ye janvye, yo fèmen.",
+      "texto": "Lavèy Nwèl ak lavèy Nouvèl Ane (24 ak 31 desanm), UBS yo louvri de 7è dimaten a midi. Jou Nwèl (25 desanm) ak jou Nouvèl Ane (1ye janvye), UBS yo fèmen.\n\nUPA Norte, UPA Sul ak Lopital Minisipal la louvri 24 sou 24, chak jou, menm jou ferye yo.\n\nNan ka ijans, rele 192 (SAMU).",
+      "data": "2026-12-15"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 6,
+      "grupo_id": 2,
+      "idioma": "pt",
+      "categoria": "dengue",
+      "titulo": "Mutirão contra a dengue no sábado, 19 de dezembro",
+      "resumo": "Agentes de saúde e voluntários visitam os bairros para eliminar a água parada.",
+      "texto": "No sábado, 19 de dezembro, das 8h às 13h, agentes de saúde e voluntários vão passar pelos bairros de Cidade Exemplo para eliminar locais com água parada, onde nasce o mosquito da dengue.\n\nVocê pode ajudar: tire a água de vasos, pneus e garrafas, mantenha a caixa d'água tampada e limpe as calhas. Os agentes usam crachá de identificação; você pode pedir para ver.\n\nSe tiver febre alta, dor no corpo, dor atrás dos olhos ou manchas na pele, procure uma UBS.",
+      "data": "2026-12-11"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 7,
+      "grupo_id": 2,
+      "idioma": "en",
+      "categoria": "dengue",
+      "titulo": "Dengue clean-up day on Saturday, December 19",
+      "resumo": "Health agents and volunteers visit the neighborhoods to get rid of standing water.",
+      "texto": "On Saturday, December 19, from 8 a.m. to 1 p.m., health agents and volunteers will go through the neighborhoods of Cidade Exemplo to get rid of standing water, where the dengue mosquito breeds.\n\nYou can help: empty water from plant pots, tires and bottles, keep your water tank covered and clean your gutters. The agents wear an ID badge; you can ask to see it.\n\nIf you have a high fever, body aches, pain behind the eyes or spots on the skin, go to a UBS health center.",
+      "data": "2026-12-11"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 8,
+      "grupo_id": 2,
+      "idioma": "es",
+      "categoria": "dengue",
+      "titulo": "Jornada contra el dengue el sábado 19 de diciembre",
+      "resumo": "Agentes de salud y voluntarios visitan los barrios para eliminar el agua estancada.",
+      "texto": "El sábado 19 de diciembre, de 8 a 13 h, agentes de salud y voluntarios recorrerán los barrios de Cidade Exemplo para eliminar los lugares con agua estancada, donde nace el mosquito del dengue.\n\nPuedes ayudar: vacía el agua de macetas, neumáticos y botellas, mantén el tanque de agua tapado y limpia las canaletas. Los agentes llevan una credencial de identificación; puedes pedir verla.\n\nSi tienes fiebre alta, dolor en el cuerpo, dolor detrás de los ojos o manchas en la piel, acude a una UBS.",
+      "data": "2026-12-11"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 9,
+      "grupo_id": 2,
+      "idioma": "fr",
+      "categoria": "dengue",
+      "titulo": "Grande action contre la dengue le samedi 19 décembre",
+      "resumo": "Des agents de santé et des bénévoles passent dans les quartiers pour éliminer l'eau stagnante.",
+      "texto": "Le samedi 19 décembre, de 8 h à 13 h, des agents de santé et des bénévoles passeront dans les quartiers de Cidade Exemplo pour éliminer l'eau stagnante, où naît le moustique de la dengue.\n\nVous pouvez aider : videz l'eau des pots de fleurs, des pneus et des bouteilles, gardez le réservoir d'eau fermé et nettoyez les gouttières. Les agents portent un badge d'identification ; vous pouvez demander à le voir.\n\nEn cas de forte fièvre, de douleurs dans le corps, de douleur derrière les yeux ou de taches sur la peau, allez dans une UBS.",
+      "data": "2026-12-11"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 10,
+      "grupo_id": 2,
+      "idioma": "ht",
+      "categoria": "dengue",
+      "titulo": "Gwo jounen kont deng samdi 19 desanm",
+      "resumo": "Ajan sante ak volontè ap pase nan katye yo pou retire dlo ki kanpe.",
+      "texto": "Samdi 19 desanm, de 8è dimaten a 1è apremidi, ajan sante ak volontè ap pase nan katye Cidade Exemplo yo pou retire dlo ki kanpe, kote moustik deng lan fèt.\n\nOu ka ede: vide dlo ki nan po flè, kawotchou ak boutèy, kenbe rezèvwa dlo a kouvri epi netwaye goutyè yo. Ajan yo mete yon badj idantifikasyon; ou ka mande pou wè li.\n\nSi ou gen gwo lafyèv, kò fè mal, doulè dèyè je oswa tach sou po, ale nan yon UBS.",
+      "data": "2026-12-11"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 1,
+      "grupo_id": 1,
+      "idioma": "pt",
+      "categoria": "vacinacao",
+      "titulo": "Campanha de vacinação contra a gripe",
+      "resumo": "Todas as UBS vacinam contra a gripe até 31 de janeiro, sem agendamento.",
+      "texto": "De 7 de dezembro a 31 de janeiro, todas as UBS de Cidade Exemplo aplicam a vacina contra a gripe, de segunda a sexta, das 8h às 16h. Não é preciso agendar.\n\nLeve um documento com foto e, se tiver, o cartão de vacinação e o Cartão SUS. Imigrantes também podem se vacinar, mesmo sem documentos brasileiros.\n\nA vacina é gratuita. Se tiver dúvidas, converse com a equipe da UBS.",
+      "data": "2026-12-07"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 2,
+      "grupo_id": 1,
+      "idioma": "en",
+      "categoria": "vacinacao",
+      "titulo": "Flu vaccination campaign",
+      "resumo": "All UBS health centers offer the flu vaccine until January 31, no appointment needed.",
+      "texto": "From December 7 to January 31, all UBS health centers in Cidade Exemplo offer the flu vaccine, Monday to Friday, from 8 a.m. to 4 p.m. No appointment is needed.\n\nBring an ID with a photo and, if you have them, your vaccination card and SUS card. Immigrants can also get vaccinated, even without Brazilian documents.\n\nThe vaccine is free. If you have questions, talk to the UBS team.",
+      "data": "2026-12-07"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 3,
+      "grupo_id": 1,
+      "idioma": "es",
+      "categoria": "vacinacao",
+      "titulo": "Campaña de vacunación contra la gripe",
+      "resumo": "Todas las UBS vacunan contra la gripe hasta el 31 de enero, sin cita previa.",
+      "texto": "Del 7 de diciembre al 31 de enero, todas las UBS de Cidade Exemplo aplican la vacuna contra la gripe, de lunes a viernes, de 8 a 16 h. No es necesario pedir cita.\n\nLleva un documento con foto y, si los tienes, el carné de vacunación y la tarjeta del SUS. Los inmigrantes también pueden vacunarse, aunque no tengan documentos brasileños.\n\nLa vacuna es gratuita. Si tienes dudas, habla con el equipo de la UBS.",
+      "data": "2026-12-07"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 4,
+      "grupo_id": 1,
+      "idioma": "fr",
+      "categoria": "vacinacao",
+      "titulo": "Campagne de vaccination contre la grippe",
+      "resumo": "Toutes les UBS vaccinent contre la grippe jusqu'au 31 janvier, sans rendez-vous.",
+      "texto": "Du 7 décembre au 31 janvier, toutes les UBS de Cidade Exemplo administrent le vaccin contre la grippe, du lundi au vendredi, de 8 h à 16 h. Pas besoin de rendez-vous.\n\nApportez une pièce d'identité avec photo et, si vous les avez, votre carnet de vaccination et votre carte SUS. Les personnes immigrées peuvent aussi se faire vacciner, même sans documents brésiliens.\n\nLe vaccin est gratuit. Si vous avez des questions, parlez avec l'équipe de l'UBS.",
+      "data": "2026-12-07"
+    },
+    {
+      "cidade_id": "cidade-exemplo",
+      "id": 5,
+      "grupo_id": 1,
+      "idioma": "ht",
+      "categoria": "vacinacao",
+      "titulo": "Kanpay vaksinasyon kont grip",
+      "resumo": "Tout UBS ap bay vaksen kont grip jiska 31 janvye, san randevou.",
+      "texto": "Soti 7 desanm rive 31 janvye, tout UBS nan Cidade Exemplo ap bay vaksen kont grip, lendi rive vandredi, de 8è dimaten a 4è aprèmidi. Ou pa bezwen pran randevou.\n\nPote yon dokiman ki gen foto ou epi, si ou genyen yo, kat vaksinasyon ou ak kat SUS ou. Imigran yo ka pran vaksen tou, menm si yo pa gen dokiman brezilyen.\n\nVaksen an gratis. Si ou gen kesyon, pale ak ekip UBS la.",
+      "data": "2026-12-07"
+    }
+  ]
+}

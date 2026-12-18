@@ -56,10 +56,6 @@
     "noticias": "Nouvèl",
     "noticias_desc": "Avi ak kanpay sante nan vil la"
   },
-  "construcao": {
-    "titulo": "Nou ap travay sou li",
-    "texto": "Pati sa a nan Saúde+ ap prepare. Tounen talè!"
-  },
   "rodape": {
     "emergencia": "An ka ijans, rele 192 (SAMU).",
     "dados": "Pwojè Hackathon Tech Girls. Tout done yo fiktif.",
@@ -355,5 +351,39 @@
       "frio": "Fredi (minimòm {min}°C): abiye cho epi fè atansyon espesyal ak granmoun ak timoun.",
       "rua": "Ou konnen yon moun k ap viv nan lari? Avèti sèvis asistans sosyal vil la."
     }
+  },
+  "dados": {
+    "reserva": "Done demonstrasyon (pa gen koneksyon ak sèvè a)"
+  },
+  "noticias": {
+    "titulo": "Nouvèl sou sante",
+    "subtitulo": "Avi ak kanpay sante nan {cidade}.",
+    "carregando": "N ap chaje nouvèl yo…",
+    "vazio": "Poko gen nouvèl ki pibliye.",
+    "erro": "Nou pa t kapab chaje nouvèl yo. Eseye ankò pita.",
+    "so_pt": "Disponib sèlman an pòtigè",
+    "outros_idiomas": "Nouvèl sa a nan lòt lang",
+    "voltar": "Tout nouvèl yo",
+    "nao_encontrada": "Nou pa jwenn nouvèl la.",
+    "recente": "Dènye nouvèl",
+    "ver_todas": "Wè tout nouvèl yo",
+    "data": "{dia} {mes} {ano}",
+    "cat_vacinacao": "Vaksinasyon",
+    "cat_campanhas": "Kanpay",
+    "cat_dengue": "Deng",
+    "cat_avisos": "Avi",
+    "cat_horarios": "Lè yo louvri",
+    "mes_1": "janvye",
+    "mes_2": "fevriye",
+    "mes_3": "mas",
+    "mes_4": "avril",
+    "mes_5": "me",
+    "mes_6": "jen",
+    "mes_7": "jiyè",
+    "mes_8": "out",
+    "mes_9": "septanm",
+    "mes_10": "oktòb",
+    "mes_11": "novanm",
+    "mes_12": "desanm"
   }
 }

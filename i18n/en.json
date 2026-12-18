@@ -56,10 +56,6 @@
     "noticias": "News",
     "noticias_desc": "Health notices and campaigns in the city"
   },
-  "construcao": {
-    "titulo": "Under construction",
-    "texto": "This part of Saúde+ is being prepared. Please come back soon!"
-  },
   "rodape": {
     "emergencia": "In an emergency, call 192 (SAMU).",
     "dados": "Tech Girls Hackathon project. All data is fictional.",
@@ -355,5 +351,39 @@
       "frio": "Cold (low of {min}°C): dress warmly and take special care of older people and children.",
       "rua": "Do you know someone who lives on the street? Tell the city's social assistance service."
     }
+  },
+  "dados": {
+    "reserva": "Demo data (no connection to the server)"
+  },
+  "noticias": {
+    "titulo": "Health news",
+    "subtitulo": "Health notices and campaigns in {cidade}.",
+    "carregando": "Loading news…",
+    "vazio": "No news has been published yet.",
+    "erro": "Could not load the news. Please try again later.",
+    "so_pt": "Available in Portuguese only",
+    "outros_idiomas": "This news in other languages",
+    "voltar": "All news",
+    "nao_encontrada": "News not found.",
+    "recente": "Latest news",
+    "ver_todas": "See all news",
+    "data": "{mes} {dia}, {ano}",
+    "cat_vacinacao": "Vaccination",
+    "cat_campanhas": "Campaigns",
+    "cat_dengue": "Dengue",
+    "cat_avisos": "Notices",
+    "cat_horarios": "Opening hours",
+    "mes_1": "January",
+    "mes_2": "February",
+    "mes_3": "March",
+    "mes_4": "April",
+    "mes_5": "May",
+    "mes_6": "June",
+    "mes_7": "July",
+    "mes_8": "August",
+    "mes_9": "September",
+    "mes_10": "October",
+    "mes_11": "November",
+    "mes_12": "December"
   }
 }
