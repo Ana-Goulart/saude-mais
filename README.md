@@ -14,12 +14,32 @@ O Saúde+ é um site para celular, que também pode ser instalado como aplicativ
 
 ## O problema
 
-- **O Brasil tem pouco mais de 2 milhões de imigrantes, de 200 nacionalidades**, presentes em todos os estados. Os grupos maiores são de venezuelanos, haitianos, cubanos e angolanos. Fontes: [OBMigra, 12º Relatório Anual, via Agência Gov (abr/2026)](https://agenciagov.ebc.com.br/noticias/202604/brasil-abriga-2-milhoes-de-migrantes-de-200-nacionalidades-aponta-estudo) e [ACNUR](https://www.acnur.org/br/noticias/notas-informativas/relatorio-aponta-2-milhoes-de-pessoas-refugiadas-e-migrantes-no-brasil).
-- **O idioma é uma barreira no SUS.** O atendimento é um direito, mas o idioma, a cultura e as falhas de informação dificultam a consulta e a continuidade do cuidado. Fontes: [Band (abr/2026)](https://www.band.com.br/saude/barreiras-e-falta-de-dados-travam-acesso-de-imigrantes-a-saude) e [Tribuna de Minas (abr/2026)](https://tribunademinas.com.br/especiais/saude/29-04-2026/barreiras-no-sus-dificultam-acesso-de-migrantes-a-saude-no-brasil.html).
-- **A informação está espalhada.** Horários, serviços e telefones de cada unidade ficam em lugares diferentes. Saber quem fala outra língua em cada unidade depende de perguntar no balcão.
-- **Há demora e incerteza sobre onde ir.** Muita gente não sabe se o caso é para o 192, a UPA ou o posto de saúde (UBS), e não sabe como está o movimento antes de sair de casa.
+O SUS é universal, mas, na prática, o acesso esbarra na falta de informação e, para quem não fala português, também no idioma.
 
-## A solução e para quem
+1. **Barreira de idioma para estrangeiros.** O Brasil tem pouco mais de 2 milhões de imigrantes, de 200 nacionalidades, presentes em todos os estados. Venezuelanos, haitianos, cubanos e angolanos são os maiores grupos ([Agência Gov / OBMigra, abr/2026](https://agenciagov.ebc.com.br/noticias/202604/brasil-abriga-2-milhoes-de-migrantes-de-200-nacionalidades-aponta-estudo); [ACNUR](https://www.acnur.org/br/noticias/notas-informativas/relatorio-aponta-2-milhoes-de-pessoas-refugiadas-e-migrantes-no-brasil)). O atendimento é um direito, mas o idioma, a cultura e as falhas de informação dificultam a consulta e a continuidade do cuidado ([Band, abr/2026](https://www.band.com.br/saude/barreiras-e-falta-de-dados-travam-acesso-de-imigrantes-a-saude); [Tribuna de Minas, abr/2026](https://tribunademinas.com.br/especiais/saude/29-04-2026/barreiras-no-sus-dificultam-acesso-de-migrantes-a-saude-no-brasil.html)). Hoje, nenhum serviço informa em quais unidades há profissionais que falam a língua do paciente.
+
+2. **Dúvida sobre onde ir.** Muita gente não sabe se o seu caso é para a UBS, a UPA ou o SAMU. Casos simples acabam nas UPAs, que ficam mais cheias, e a espera gera desgaste entre pacientes e equipes.
+
+3. **Informações das unidades espalhadas.** Endereço, horário, especialidades e exames de cada unidade estão em sites e aplicativos diferentes, ou não estão em lugar nenhum. Uma busca na internet nem sempre mostra as unidades do SUS do bairro.
+
+4. **Notícias de saúde difíceis de acompanhar.** Campanhas de vacinação, mutirões e mudanças de horário ficam no portal da prefeitura ou nas redes sociais, e quem não acompanha esses canais não fica sabendo.
+
+5. **Sem saber o movimento antes de sair de casa.** A pessoa vai à unidade mais próxima, encontra lotação e enfrenta uma longa espera, quando outra unidade, um pouco mais distante, poderia estar mais vazia.
+
+6. **Clima e saúde andam juntos, mas faltam orientações para o dia a dia.** A Defesa Civil avisa sobre chuvas fortes e riscos imediatos, mas faltam orientações de saúde para cada situação de tempo: hidratação no calor e no ar seco, proteção no frio e, depois da chuva, a verificação de água parada, onde nasce o mosquito da dengue.
+
+## Como o Saúde+ responde
+
+| Problema | O que o Saúde+ faz |
+| --- | --- |
+| Barreira de idioma | App em 5 idiomas, unidades filtradas pelo idioma da equipe com presença confirmada no dia e cartões de comunicação |
+| Dúvida sobre onde ir | "Onde devo ir?": perguntas simples que orientam para o SAMU 192, a UPA ou a UBS, sem diagnóstico |
+| Informações espalhadas | Todas as unidades num só lugar, com endereço, horário, especialidades, exames, odontologia e Consultório na Rua |
+| Notícias difíceis de acompanhar | Notícias de saúde da cidade, publicadas pela secretaria de comunicação, em vários idiomas |
+| Sem saber o movimento | Indicador de movimento das UPAs, informado pela recepção, sempre com o horário da atualização |
+| Clima e saúde | Alerta de saúde do clima, com o que fazer agora e mais tarde: calor, sol, ar seco, frio, chuva e pós-chuva |
+
+## Para quem
 
 | Para quem | O que o Saúde+ oferece |
 |---|---|
