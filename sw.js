@@ -19,7 +19,7 @@
      Sem internet, o site usa as cópias salvas de data/unidades.json e
      data/noticias.json e avisa "Dados de demonstração".
    ========================================================= */
-const CACHE_VERSION = 'v12'; // v12: cartão do clima "Agora" / "Mais tarde hoje" e atualização automática
+const CACHE_VERSION = 'v13'; // v13: clima com "Ver orientações", níveis de ar seco e de frio, títulos coerentes
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 // O index.html pede CSS e JS com "?v=NÚMERO" (ex.: assets/js/app.js?v=12).
 // MOTIVO: a HostGator tem um Cloudflare na frente, que guarda .js e .css por horas;

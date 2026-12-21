@@ -2,17 +2,29 @@
    Saúde+ — ALERTA DE SAÚDE DO CLIMA (cartão no topo de #/inicio)
 
    >>> Arquivo de configuração para REVISÃO DA SECRETARIA DE SAÚDE <<<
-   Os limites ficam em REGRAS e a ordem de importância em PRIORIDADE,
-   separados do resto do código. As regras estão em avaliar(), abaixo.
-   Os textos ficam em i18n/*.json, seção "clima" ("alertas_agora" e
-   "alertas_depois").
+   - REGRAS: os limites (°C, índice UV, %, mm).
+   - NIVEIS: a ordem de importância e a cor de cada alerta.
+   - ORIENTACOES: quais orientações cada alerta mostra em "Ver orientações".
+   - A lógica fica em avaliar(), abaixo.
+   Os textos ficam em i18n/*.json, seção "clima":
+   "alertas_agora" e "alertas_depois" (a frase curta de cada alerta) e
+   "orientacoes" (os itens das listas).
 
    O cartão tem duas partes:
    - AGORA: o que vale neste momento (temperatura, sensação, chuva, UV
-     da hora atual, umidade). Sem alertas: "Sem alertas de saúde do clima agora."
+     da hora atual, umidade).
    - MAIS TARDE HOJE: no máximo 2 alertas das próximas horas (até 12 h,
-     só até o fim do dia), sempre com o horário aproximado:
-     "Por volta das 13h: 32°C…". Se o alerta já vale agora, não se repete.
+     só até o fim do dia), sempre com o horário aproximado. Um alerta que
+     já vale agora só se repete aqui se o NÍVEL piorar (ex.: fresco agora,
+     frio às 23h).
+   Cada alerta mostra UMA frase curta e o botão "Ver orientações", que abre
+   a lista completa daquele alerta.
+
+   Título e cor do cartão:
+   - Algum alerta agora: "Atenção à saúde agora" (amarelo; vermelho se houver
+     alerta forte ou emergência agora).
+   - Só alertas mais tarde: "Fique atento mais tarde" (azul claro).
+   - Nenhum alerta: "Clima de hoje" (neutro).
 
    De onde vem a previsão:
    - API gratuita Open-Meteo (https://open-meteo.com), sem chave, chamada
@@ -41,23 +53,55 @@ const CLIMA = (function () {
     chuvaForteMm: 30,  // chuva de agora + próximas horas somando ≥ 30 mm: alerta forte
     dengueMm:     2,   // choveu ≥ 2 mm nas últimas 6 h (e parou): água parada
     dengueHoras:  6,
-    frio:         10,  // temperatura ou sensação ≤ 10 °C
-    secoAbaixoDe: 30,  // umidade < 30 %
+    fresco:       15,  // temperatura ou sensação ≤ 15 °C: tempo fresco
+    frio:         10,  // ≤ 10 °C: frio
+    // Umidade relativa do ar (%): ≤ 30 atenção (21 a 30), ≤ 20 alerta (12 a 20),
+    // abaixo de 12 emergência
+    secoAtencao:  30,
+    secoAlerta:   20,
+    secoEmergenciaAbaixoDe: 12,
     horasAFrente: 12   // "Mais tarde hoje": até 12 h à frente, sem passar da meia-noite
   };
 
-  // ---------- Ordem de importância (1 = mais importante) e ícones ----------
-  const PRIORIDADE = {
-    calor_forte: 1, chuva_forte: 1,
-    calor: 2, chuva: 2, frio: 2,
-    insolacao: 3, uv: 3, dengue: 3, seco: 3,
-    rua: 4
+  // ---------- Alertas: importância (1 = mais importante), ícone e cor ----------
+  // forte: true = vermelho (alerta forte ou emergência)
+  const NIVEIS = {
+    calor_forte:     { prioridade: 1, icone: '🥵', forte: true },
+    chuva_forte:     { prioridade: 1, icone: '⛈️', forte: true },
+    seco_emergencia: { prioridade: 1, icone: '🌵', forte: true },
+    calor:           { prioridade: 2, icone: '🌡️' },
+    chuva:           { prioridade: 2, icone: '🌧️' },
+    frio:            { prioridade: 2, icone: '🧥' },
+    seco_alerta:     { prioridade: 2, icone: '🌵' },
+    uv:              { prioridade: 3, icone: '🧴' },
+    dengue:          { prioridade: 3, icone: '🦟' },
+    seco_atencao:    { prioridade: 3, icone: '🌵' },
+    fresco:          { prioridade: 4, icone: '🧣' }
   };
-  const ICONES = {
-    calor_forte: '🥵', calor: '💧', insolacao: '🩺', uv: '🧴', chuva: '🌧️',
-    chuva_forte: '⛈️', dengue: '🦟', frio: '🧥', rua: '🤝', seco: '🌵'
+
+  // ---------- "Ver orientações": os itens de cada alerta ----------
+  // Os textos estão em i18n/*.json, seção "clima.orientacoes".
+  // Itens com "!" na frente aparecem em destaque (primeiro e em negrito).
+  const CALOR = ['agua', 'roupas', 'sol_10_16', 'calor_vulneraveis', 'insolacao'];
+  const CHUVA = ['alagadas', 'enxurrada', 'fios', 'escorregar', 'defesa_civil'];
+  const SECO = ['agua_sem_sede', 'soro', 'hidratante', 'banho', 'exercicio_10_16', 'umidificar', 'seco_vulneraveis'];
+  const ORIENTACOES = {
+    calor: CALOR,
+    calor_forte: CALOR,
+    uv: ['protetor', 'chapeu', 'oculos', 'sombra'],
+    chuva: CHUVA,
+    chuva_forte: CHUVA,
+    dengue: ['agua_parada', 'caixa_dagua', 'pratinhos', 'sintomas_dengue'],
+    fresco: ['agasalho', 'ventilar', 'agasalho_noite'],
+    frio: ['agasalhar_vulneraveis', 'gripe', 'fogareiro', 'rua'],
+    seco_atencao: SECO,
+    seco_alerta: SECO,
+    seco_emergencia: ['!evitar_ar_livre', '!falta_de_ar'].concat(SECO)
   };
-  const FORTES = { calor_forte: true, chuva_forte: true };
+  // Link no fim da lista de orientações (vai para a lista de UBS)
+  const LINKS = {
+    frio: { texto: 'clima.vacina_gripe', href: '#/unidades?tipo=ubs' }
+  };
   const MAX_MAIS_TARDE = 2;
 
   // ---------- Modo demonstração: cenários coerentes ----------
@@ -69,11 +113,11 @@ const CLIMA = (function () {
     // 13h, 34°C com sensação de 37°C e UV 11: calor forte e sol forte AGORA
     calor: {
       agora: { hora: '13:00', temp: 34, sensacao: 37, umidade: 38, chuva: 0, codigo: 0, dia: true, uv: 11 },
-      proximas: [hora(14, 35, 11, 0, 5, 34), hora(15, 36, 9, 0, 5, 31), hora(16, 35, 6, 0, 10, 32),
+      proximas: [hora(14, 35, 11, 0, 5, 34), hora(15, 36, 9, 0, 5, 33), hora(16, 35, 6, 0, 10, 33),
         hora(17, 33, 3, 0, 10, 36), hora(18, 31, 1, 0, 10, 42), hora(19, 29, 0, 0, 5, 48)],
       chuvaPassadaMm: 0
     },
-    // 16h, chovendo forte agora: alerta de chuva (Defesa Civil). Sem dengue: ainda está chovendo.
+    // 16h, chovendo forte agora: alerta de chuva forte (Defesa Civil). Sem dengue: ainda está chovendo.
     chuva: {
       agora: { hora: '16:00', temp: 21, sensacao: 21, umidade: 95, chuva: 12, codigo: 65, dia: true, uv: 1 },
       proximas: [hora(17, 21, 0, 10, 95, 96), hora(18, 20, 0, 6, 90, 96), hora(19, 20, 0, 3, 80, 95),
@@ -87,18 +131,18 @@ const CLIMA = (function () {
         hora(19, 22, 0, 0, 10, 85), hora(20, 21, 0, 0, 5, 87)],
       chuvaPassadaMm: 12
     },
-    // 19h, 14°C: ainda não está frio, mas por volta das 23h faz 8°C (MAIS TARDE: frio + situação de rua)
+    // 21h (noite), 9°C com sensação de 7°C: FRIO agora; 6°C por volta das 23h (mesmo nível, não repete)
     frio: {
-      agora: { hora: '19:00', temp: 14, sensacao: 13, umidade: 60, chuva: 0, codigo: 0, dia: false, uv: 0 },
-      proximas: [hora(20, 13, 0, 0, 5, 63), hora(21, 11, 0, 0, 5, 66), hora(22, 9, 0, 0, 5, 70), hora(23, 8, 0, 0, 5, 72)],
+      agora: { hora: '21:00', temp: 9, sensacao: 7, umidade: 70, chuva: 0, codigo: 0, dia: false, uv: 0 },
+      proximas: [hora(22, 7, 0, 0, 5, 74), hora(23, 6, 0, 0, 5, 78)],
       chuvaPassadaMm: 0
     },
-    // 9h, 22°C: nada agora. MAIS TARDE: sol muito forte por volta das 12h e ar seco por volta das 15h
+    // 10h, 30°C, umidade de 15%: AR SECO (nível alerta) agora; sol muito forte por volta das 12h
     seco: {
-      agora: { hora: '09:00', temp: 22, sensacao: 22, umidade: 45, chuva: 0, codigo: 0, dia: true, uv: 5 },
-      proximas: [hora(10, 24, 6, 0, 0, 38), hora(11, 26, 7, 0, 0, 33), hora(12, 27, 9, 0, 0, 27),
-        hora(13, 28, 9, 0, 0, 22), hora(14, 29, 8, 0, 0, 19), hora(15, 29, 6, 0, 0, 18),
-        hora(16, 28, 4, 0, 0, 20), hora(17, 26, 2, 0, 0, 24), hora(18, 24, 0, 0, 0, 30)],
+      agora: { hora: '10:00', temp: 30, sensacao: 30, umidade: 15, chuva: 0, codigo: 0, dia: true, uv: 6 },
+      proximas: [hora(11, 31, 7, 0, 0, 14), hora(12, 31, 10, 0, 0, 13), hora(13, 31, 10, 0, 0, 13),
+        hora(14, 31, 9, 0, 0, 14), hora(15, 30, 7, 0, 0, 15), hora(16, 29, 4, 0, 0, 17),
+        hora(17, 27, 2, 0, 0, 20), hora(18, 25, 0, 0, 0, 24)],
       chuvaPassadaMm: 0
     }
   };
@@ -115,25 +159,43 @@ const CLIMA = (function () {
   // Regras (sem tela; usadas também nos testes)
   // d = { agora: {...}, proximas: [{h, temp, uv, chuva, prob, umidade}], chuvaPassadaMm }
   // Devolve { agora: [alertas], depois: [no máximo 2 alertas], nivel }
+  //   nivel: 'forte' | 'atencao' (alerta agora), 'mais-tarde' (só depois) ou 'ok'
   // ==================================================================
+  function nivelCalor(v) { return v >= REGRAS.calorForte ? 'calor_forte' : v >= REGRAS.calor ? 'calor' : null; }
+  function nivelFrio(v) { return v <= REGRAS.frio ? 'frio' : v <= REGRAS.fresco ? 'fresco' : null; }
+  function nivelSeco(u) {
+    if (u < REGRAS.secoEmergenciaAbaixoDe) return 'seco_emergencia';
+    if (u <= REGRAS.secoAlerta) return 'seco_alerta';
+    if (u <= REGRAS.secoAtencao) return 'seco_atencao';
+    return null;
+  }
+  // Para "piorou mais tarde?": posição do nível na escala
+  const ESCALA = {
+    calor: [null, 'calor', 'calor_forte'],
+    frio: [null, 'fresco', 'frio'],
+    seco: [null, 'seco_atencao', 'seco_alerta', 'seco_emergencia']
+  };
+  function grau(tipo, id) { return ESCALA[tipo].indexOf(id); }
+
   function avaliar(d) {
     const a = d.agora, P = d.proximas || [];
     const agora = [], depois = [];
     const r = Math.round;
     const num = function (v) { return typeof v === 'number' && isFinite(v); };
     const soma = function (lista, campo) { return lista.reduce(function (s, p) { return s + (num(p[campo]) ? p[campo] : 0); }, 0); };
-    const maior = function (lista, campo) { return lista.reduce(function (m, p) { return !m || p[campo] > m[campo] ? p : m; }, null); };
-    const menor = function (lista, campo) { return lista.reduce(function (m, p) { return !m || p[campo] < m[campo] ? p : m; }, null); };
+    const extremo = function (campo, pior) {
+      return P.filter(function (p) { return num(p[campo]); })
+        .reduce(function (m, p) { return !m || pior(p[campo], m[campo]) ? p : m; }, null);
+    };
     const sensacao = num(a.sensacao) ? a.sensacao : a.temp;
 
-    // Calor: agora pela temperatura OU sensação; senão, o pico das próximas horas
-    const calorAgora = Math.max(a.temp, sensacao);
-    if (calorAgora >= REGRAS.calor) {
-      agora.push({ id: calorAgora >= REGRAS.calorForte ? 'calor_forte' : 'calor', vars: { t: r(calorAgora) } });
-      agora.push({ id: 'insolacao', vars: {} });
-    } else {
-      const pico = maior(P.filter(function (p) { return num(p.temp) && p.temp >= REGRAS.calor; }), 'temp');
-      if (pico) depois.push({ id: pico.temp >= REGRAS.calorForte ? 'calor_forte' : 'calor', vars: { h: pico.h, t: r(pico.temp) } });
+    // Calor: agora pela temperatura OU sensação; mais tarde, o pico (se o nível piorar)
+    const calorAgora = nivelCalor(Math.max(a.temp, sensacao));
+    if (calorAgora) agora.push({ id: calorAgora, vars: {} });
+    const pico = extremo('temp', function (x, y) { return x > y; });
+    const calorDepois = pico && nivelCalor(pico.temp);
+    if (calorDepois && grau('calor', calorDepois) > grau('calor', calorAgora)) {
+      depois.push({ id: calorDepois, vars: { h: pico.h, t: r(pico.temp) } });
     }
 
     // Sol (UV): só de dia. À noite, nenhum alerta de sol.
@@ -162,38 +224,46 @@ const CLIMA = (function () {
       agora.push({ id: 'dengue', vars: {} });
     }
 
-    // Frio: agora pela temperatura OU sensação; senão, a hora mais fria das próximas
-    const frioAgora = Math.min(a.temp, sensacao);
-    if (frioAgora <= REGRAS.frio) {
-      agora.push({ id: 'frio', vars: { t: r(frioAgora) } });
-      agora.push({ id: 'rua', vars: {} });
-    } else {
-      const vale = menor(P.filter(function (p) { return num(p.temp) && p.temp <= REGRAS.frio; }), 'temp');
-      if (vale) {
-        depois.push({ id: 'frio', vars: { h: vale.h, t: r(vale.temp) } });
-        depois.push({ id: 'rua', vars: {} });
-      }
+    // Frio: agora pela temperatura OU sensação; mais tarde, a hora mais fria (se o nível piorar)
+    const frioAgora = nivelFrio(Math.min(a.temp, sensacao));
+    if (frioAgora) agora.push({ id: frioAgora, vars: {} });
+    const vale = extremo('temp', function (x, y) { return x < y; });
+    const frioDepois = vale && nivelFrio(vale.temp);
+    if (frioDepois && grau('frio', frioDepois) > grau('frio', frioAgora)) {
+      depois.push({ id: frioDepois, vars: { h: vale.h, t: r(vale.temp) } });
     }
 
-    // Ar seco: agora; senão, a hora mais seca das próximas
-    if (num(a.umidade) && a.umidade < REGRAS.secoAbaixoDe) {
-      agora.push({ id: 'seco', vars: { u: r(a.umidade) } });
-    } else {
-      const seca = menor(P.filter(function (p) { return num(p.umidade) && p.umidade < REGRAS.secoAbaixoDe; }), 'umidade');
-      if (seca) depois.push({ id: 'seco', vars: { h: seca.h, u: r(seca.umidade) } });
+    // Ar seco: agora; mais tarde, a hora mais seca (se o nível piorar)
+    const secoAgora = num(a.umidade) ? nivelSeco(a.umidade) : null;
+    if (secoAgora) agora.push({ id: secoAgora, vars: { u: r(a.umidade) } });
+    const seca = extremo('umidade', function (x, y) { return x < y; });
+    const secoDepois = seca && nivelSeco(seca.umidade);
+    if (secoDepois && grau('seco', secoDepois) > grau('seco', secoAgora)) {
+      depois.push({ id: secoDepois, vars: { h: seca.h, u: r(seca.umidade) } });
     }
 
     const ordenar = function (lista) {
       return lista.map(function (x, i) { return { x: x, i: i }; })
-        .sort(function (p, q) { return PRIORIDADE[p.x.id] - PRIORIDADE[q.x.id] || p.i - q.i; })
+        .sort(function (p, q) { return NIVEIS[p.x.id].prioridade - NIVEIS[q.x.id].prioridade || p.i - q.i; })
         .map(function (p) {
-          return { id: p.x.id, vars: p.x.vars, icone: ICONES[p.x.id], nivel: FORTES[p.x.id] ? 'forte' : 'atencao' };
+          const n = NIVEIS[p.x.id];
+          return { id: p.x.id, vars: p.x.vars, icone: n.icone, nivel: n.forte ? 'forte' : 'atencao' };
         });
     };
     const resultado = { agora: ordenar(agora), depois: ordenar(depois).slice(0, MAX_MAIS_TARDE) };
-    const todos = resultado.agora.concat(resultado.depois);
-    resultado.nivel = todos.some(function (o) { return o.nivel === 'forte'; }) ? 'forte' : (todos.length ? 'atencao' : 'ok');
+    if (resultado.agora.length) {
+      resultado.nivel = resultado.agora.some(function (o) { return o.nivel === 'forte'; }) ? 'forte' : 'atencao';
+    } else {
+      resultado.nivel = resultado.depois.length ? 'mais-tarde' : 'ok';
+    }
     return resultado;
+  }
+
+  // Itens de "Ver orientações" de um alerta: [{ chave, destaque }]
+  function orientacoes(id) {
+    return (ORIENTACOES[id] || []).map(function (k) {
+      return k.charAt(0) === '!' ? { chave: k.slice(1), destaque: true } : { chave: k, destaque: false };
+    });
   }
 
   // ==================================================================
@@ -333,14 +403,41 @@ const CLIMA = (function () {
 
   function el(tag, props, filhos) { return ACESSIBILIDADE.el(tag, props, filhos); }
 
-  function lista(alertas, secao, id) {
-    return el('ul', { class: 'clima-orientacoes', id: id }, alertas.map(function (o) {
-      return el('li', { class: 'clima-item clima-item-' + o.nivel }, [
-        el('span', { class: 'clima-item-icone', 'aria-hidden': 'true', text: o.icone }),
-        el('span', { text: t('clima.' + secao + '.' + o.id, o.vars) })
-      ]);
-    }));
+  // Um alerta: frase curta + "Ver orientações" (abre a lista completa daquele alerta)
+  function itemAlerta(o, secao) {
+    const idLista = 'clima-dicas-' + secao + '-' + o.id;
+    const dicas = orientacoes(o.id).map(function (x) {
+      return el('li', { class: x.destaque ? 'clima-dica clima-dica-destaque' : 'clima-dica', text: t('clima.orientacoes.' + x.chave) });
+    });
+    const link = LINKS[o.id];
+    if (link) dicas.push(el('li', { class: 'clima-dica clima-dica-link' }, [el('a', { href: link.href, text: t(link.texto) })]));
+    const ul = el('ul', { class: 'clima-dicas', id: idLista }, dicas);
+    ul.hidden = true;
+
+    const botao = el('button', { type: 'button', class: 'botao-link clima-ver', 'aria-expanded': 'false', 'aria-controls': idLista,
+      text: t('clima.ver_orientacoes') });
+    botao.addEventListener('click', function () {
+      const abrir = ul.hidden;
+      ul.hidden = !abrir;
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.textContent = t(abrir ? 'clima.ocultar_orientacoes' : 'clima.ver_orientacoes');
+    });
+
+    return el('li', { class: 'clima-item clima-item-' + o.nivel + ' clima-' + o.id }, [
+      el('span', { class: 'clima-item-icone', 'aria-hidden': 'true', text: o.icone }),
+      el('div', { class: 'clima-item-corpo' }, [
+        el('span', { class: 'clima-frase', text: t('clima.' + secao + '.' + o.id, o.vars) }),
+        botao,
+        ul
+      ])
+    ]);
   }
+
+  function lista(alertas, secao, id) {
+    return el('ul', { class: 'clima-orientacoes', id: id }, alertas.map(function (o) { return itemAlerta(o, secao); }));
+  }
+
+  const TITULOS = { forte: 'clima.titulo_agora', atencao: 'clima.titulo_agora', 'mais-tarde': 'clima.titulo_depois', ok: 'clima.titulo_ok' };
 
   function montarCartao(d, demo) {
     const res = avaliar(d);
@@ -373,7 +470,7 @@ const CLIMA = (function () {
     ]) : null;
 
     return el('section', { class: 'cartao-clima clima-' + res.nivel, 'aria-label': t('clima.rotulo') }, [
-      el('p', { class: 'clima-titulo', text: t('clima.titulo_' + res.nivel) }),
+      el('p', { class: 'clima-titulo', text: t(TITULOS[res.nivel]) }),
       blocoAgora,
       blocoDepois,
       el('p', { class: 'clima-fonte' }, [
@@ -396,7 +493,10 @@ const CLIMA = (function () {
 
   return {
     REGRAS: REGRAS,
+    NIVEIS: NIVEIS,
+    ORIENTACOES: ORIENTACOES,
     DEMOS: DEMOS,
+    orientacoes: orientacoes,
     avaliar: avaliar,
     normalizar: normalizar,
     mostrar: mostrar

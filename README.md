@@ -39,9 +39,15 @@ O Saúde+ é um site para celular, que também pode ser instalado como aplicativ
 - **Acessibilidade:** **A+** aumenta letras e botões em 2 níveis. **Ouvir** lê a tela no idioma escolhido. **Preciso de ajuda** oferece 3 opções: ligar 192, falar com a unidade de saúde ou pedir ajuda a um familiar pelo WhatsApp, com uma mensagem pronta na língua da pessoa.
 - **Alerta de saúde do clima:** o cartão da tela inicial (dados da Open-Meteo) tem duas partes:
   - **Agora:** temperatura, sensação térmica, como está o tempo e "atualizado às HH:MM", com os alertas que valem neste momento.
-  - **Mais tarde hoje:** até 2 alertas das próximas horas, sempre com horário (ex.: "Por volta das 13h: 32°C…").
+  - **Mais tarde hoje:** até 2 alertas das próximas horas, sempre com horário (ex.: "Por volta das 13h: calor de 32°C").
 
-  Os alertas cobrem calor, sol forte (só de dia), chuva, água parada (dengue, só depois que a chuva para), frio, ar seco e um lembrete para a população em situação de rua.
+  Cada alerta mostra **uma frase curta** e o link **"Ver orientações"**, que abre a lista completa no idioma da pessoa. Os alertas são:
+  - calor e sol forte (sol só de dia);
+  - chuva e água parada (dengue, só depois que a chuva para);
+  - frio em 2 níveis (fresco e frio), com dicas contra gripe, alerta sobre fogareiro, lembrete da população em situação de rua e o link "Vacina da gripe: veja onde se vacinar";
+  - ar seco em 3 níveis (atenção, alerta e emergência).
+
+  Título e cor mudam conforme o caso: "Atenção à saúde agora" (amarelo ou vermelho), "Fique atento mais tarde" (azul claro) ou "Clima de hoje" (neutro).
 - **Notícias multilíngues:** vacinação, campanhas, dengue, avisos e horários. Cada notícia tem um link "Esta notícia em outros idiomas". Quando não há tradução, a notícia aparece em português com um aviso.
 - **Painel da unidade:** equipe de hoje ("Presente hoje" / "Não atende hoje"), movimento agora (com lembrete de hora em hora e na troca de turno), cadastro de profissionais e dados da unidade.
 - **Painel da comunicação:** criar, traduzir, publicar, despublicar e excluir notícias da cidade.
@@ -58,15 +64,15 @@ Abra o [site no ar](https://anaclaragoulart1797259476625.1430110.meusitehostgato
 
 > ⚠️ Credenciais **só de demonstração**, com dados fictícios. Antes de qualquer uso real, troque todas as senhas (veja "Usuários de demonstração", mais abaixo).
 
-**Alerta do clima em modo demonstração** (dados simulados, sem chamar a API). Cada cenário mostra as duas partes do cartão, "Agora" e "Mais tarde hoje":
+**Alerta do clima em modo demonstração** (dados simulados, sem chamar a API). Em todos os cenários, o alerta principal aparece em **"Agora"**. Toque em **"Ver orientações"** para abrir a lista completa:
 
 | Link | Cenário | O que aparece |
 |---|---|---|
-| [`#/inicio?demo-clima=calor`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=calor) | 13h, 34°C com sensação de 37°C, UV 11 | **Agora:** calor muito forte, sinais de insolação e sol muito forte |
-| [`#/inicio?demo-clima=chuva`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=chuva) | 16h, chovendo forte | **Agora:** "Está chovendo forte", com Defesa Civil 199. Ainda sem alerta de dengue, porque está chovendo |
+| [`#/inicio?demo-clima=calor`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=calor) | 13h, 34°C com sensação de 37°C, UV 11 | **Agora** (vermelho): calor muito forte e sol muito forte |
+| [`#/inicio?demo-clima=chuva`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=chuva) | 16h, chovendo forte | **Agora** (vermelho): chuva forte. Nas orientações: enxurrada e Defesa Civil 199. Sem alerta de dengue enquanto chove |
 | [`#/inicio?demo-clima=pos-chuva`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=pos-chuva) | 15h, choveu 12 mm e parou | **Agora:** água parada (dengue) |
-| [`#/inicio?demo-clima=frio`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=frio) | 19h, 14°C, à noite | **Agora:** sem alertas (e nenhum alerta de sol à noite). **Mais tarde:** "Por volta das 23h: 8°C" e situação de rua |
-| [`#/inicio?demo-clima=seco`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=seco) | 9h, 22°C | **Agora:** sem alertas. **Mais tarde:** sol muito forte por volta das 12h e ar seco por volta das 15h |
+| [`#/inicio?demo-clima=frio`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=frio) | 21h, 9°C com sensação de 7°C; 6°C mais tarde | **Agora:** frio. Nas orientações: gripe, fogareiro, situação de rua e o link da vacina da gripe (lista de UBS). Nenhum alerta de sol à noite |
+| [`#/inicio?demo-clima=seco`](https://anaclaragoulart1797259476625.1430110.meusitehostgator.com.br/#/inicio?demo-clima=seco) | 10h, 30°C, umidade de 15% | **Agora:** ar muito seco, nível **alerta** (7 orientações). **Mais tarde:** sol muito forte por volta das 12h |
 
 Troque o idioma no topo para ver os textos e os horários em cada língua.
 
@@ -187,10 +193,10 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 Faça **as duas trocas**, sempre com o mesmo número:
 
-1. No `sw.js`, aumente `CACHE_VERSION` (hoje: `'v12'` → `'v13'`, e assim por diante).
-2. No `index.html`, troque todos os `?v=12` por `?v=13` (use "buscar e substituir"). São 16: o CSS e os 15 arquivos JS.
+1. No `sw.js`, aumente `CACHE_VERSION` (hoje: `'v13'` → `'v14'`, e assim por diante).
+2. No `index.html`, troque todos os `?v=13` por `?v=14` (use "buscar e substituir"). São 16: o CSS e os 15 arquivos JS.
 
-**Por que o `?v=`:** a HostGator tem um **Cloudflare** na frente do site, que guarda os `.js` e o `.css` por horas e ignora o `no-cache` do `.htaccess`. Limpar o cache do celular não resolve, porque a cópia velha está no Cloudflare. Com um endereço novo a cada versão (`app.js?v=13`), o Cloudflare é obrigado a buscar o arquivo novo. O `index.html` e os `.json` não passam pelo cache do Cloudflare.
+**Por que o `?v=`:** a HostGator tem um **Cloudflare** na frente do site, que guarda os `.js` e o `.css` por horas e ignora o `no-cache` do `.htaccess`. Limpar o cache do celular não resolve, porque a cópia velha está no Cloudflare. Com um endereço novo a cada versão (`app.js?v=14`), o Cloudflare é obrigado a buscar o arquivo novo. O `index.html` e os `.json` não passam pelo cache do Cloudflare.
 
 Com isso, os celulares buscam os arquivos novos **sozinhos**:
 
@@ -567,29 +573,59 @@ No topo da tela inicial aparece um cartão com o tempo de agora e os alertas de 
 - **O cartão tem duas partes:**
   - **Agora:** ícone e descrição do tempo (pelo `weather_code`), temperatura, sensação térmica, "atualizado às HH:MM" e os alertas que valem agora. Sem alertas: "Sem alertas de saúde do clima agora."
   - **Mais tarde hoje:** no máximo 2 alertas, os mais importantes, sempre com o horário aproximado (ex.: "Por volta das 13h: 32°C…"). Entram só as próximas 12 horas, sem passar da meia-noite. Um alerta que já vale agora não se repete aqui.
-- **Cor sempre com texto:** vermelho = "Alerta forte de saúde hoje"; amarelo = "Atenção à saúde hoje". No rodapé: "Previsão: Open-Meteo".
-- **Textos nos 5 idiomas:** `i18n/*.json`, seção `clima` (`alertas_agora`, `alertas_depois` e `tempo`).
+- **Cada alerta:** uma frase curta e o botão **"Ver orientações"**, que abre e fecha a lista completa daquele alerta (3 a 5 itens; o ar seco tem 7).
+- **Título e cor (sempre com texto, nunca só a cor):**
 
-**Regras** (ficam em `assets/js/clima.js`, comentadas para revisão da secretaria de saúde; os números estão em `REGRAS`, a ordem de importância em `PRIORIDADE` e a lógica em `avaliar()`):
+  | Situação | Título | Cor |
+  |---|---|---|
+  | Algum alerta **agora** | "Atenção à saúde agora" | amarelo; **vermelho** se for calor muito forte, chuva forte ou ar seco de emergência |
+  | Alertas **só mais tarde** | "Fique atento mais tarde" | azul claro |
+  | Nenhum alerta | "Clima de hoje" | neutro (branco) |
 
-| Situação | "Agora" quando | "Mais tarde hoje" quando |
-|---|---|---|
-| Calor (forte se ≥ 35°C) | temperatura **ou** sensação atual ≥ 32°C (junto vem o aviso de insolação) | alguma hora chega a 32°C. Mostra o horário do **pico** |
-| Sol forte (UV) | **só de dia**: UV da hora atual ≥ 8 | só de dia: a primeira hora em que o UV passa de 8. **À noite, nenhum alerta de sol** |
-| Chuva (forte se agora + próximas horas somam ≥ 30 mm, com Defesa Civil 199) | está chovendo agora (`precipitation` > 0) | chance de chuva ≥ 70% numa das próximas horas: "Chuva prevista por volta das HHh" |
-| Água parada (dengue) | **somente** se choveu ≥ 2 mm nas últimas 6 horas **e** não está chovendo agora | não se aplica (chuva só prevista não gera alerta de dengue) |
-| Frio (+ situação de rua) | temperatura **ou** sensação atual ≤ 10°C | alguma hora chega a 10°C. Mostra a hora mais fria |
-| Ar seco | umidade atual < 30% | alguma hora fica abaixo de 30%. Mostra a hora mais seca |
+  No rodapé: "Previsão: Open-Meteo".
+- **Textos nos 5 idiomas:** `i18n/*.json`, seção `clima`:
+  - `alertas_agora` e `alertas_depois`: as frases curtas;
+  - `orientacoes`: os itens das listas;
+  - `tempo`: a descrição do tempo.
+
+**Regras** (ficam em `assets/js/clima.js`, comentadas para revisão da secretaria de saúde):
+- `REGRAS`: os números;
+- `NIVEIS`: a ordem de importância e a cor;
+- `ORIENTACOES`: quais orientações cada alerta mostra;
+- `avaliar()`: a lógica.
+
+Um alerta que já vale agora só se repete em "Mais tarde hoje" se o **nível piorar**. Por exemplo: fresco agora e frio às 23h.
+
+| Situação | Níveis | "Agora" quando | "Mais tarde hoje" quando |
+|---|---|---|---|
+| Calor | calor (≥ 32°C); calor muito forte (≥ 35°C, vermelho) | temperatura **ou** sensação atual no limite | alguma hora chega ao limite. Mostra o horário do **pico** |
+| Sol forte (UV) | UV ≥ 8 | **só de dia**: UV da hora atual | só de dia: a primeira hora em que o UV passa de 8. **À noite, nenhum alerta de sol** |
+| Chuva | chuva; chuva forte (agora + próximas horas ≥ 30 mm, vermelho) | está chovendo agora (`precipitation` > 0) | chance de chuva ≥ 70% numa das próximas horas |
+| Água parada (dengue) | — | **somente** se choveu ≥ 2 mm nas últimas 6 horas **e** não está chovendo agora | não se aplica (chuva só prevista não gera alerta de dengue) |
+| Frio | fresco (≤ 15°C); frio (≤ 10°C) | temperatura **ou** sensação atual no limite | a hora mais fria chega ao limite |
+| Ar seco | atenção (21% a 30%); alerta (12% a 20%); emergência (abaixo de 12%, vermelho) | umidade atual no limite | a hora mais seca chega ao limite |
+
+**Orientações de cada alerta** ("Ver orientações"):
+
+| Alerta | Orientações |
+|---|---|
+| Calor | beber água mesmo sem sede; roupas leves e claras; evitar o sol das 10h às 16h; atenção a idosos, bebês e quem trabalha na rua; sinais de insolação → procurar atendimento |
+| Sol forte | protetor solar, reaplicar a cada 2 horas; chapéu ou boné; óculos escuros; sombra |
+| Chuva | evitar áreas alagadas; não atravessar enxurrada; longe de fios caídos; chão escorregadio; Defesa Civil 199 |
+| Água parada | conferir vasos, pneus, calhas e quintal; caixa d'água tampada; areia nos pratinhos; sintomas de dengue → UBS |
+| Fresco | agasalho; ambientes ventilados; levar agasalho se for sair mais tarde |
+| Frio | agasalhar idosos, bebês e crianças; gripe e resfriado (lavar as mãos, cobrir a boca, máscara com sintomas); não usar fogareiro ou braseiro em ambiente fechado; situação de rua → assistência social; link **"Vacina da gripe: veja onde se vacinar"** (lista de UBS) |
+| Ar seco | água mesmo sem sede; soro fisiológico nos olhos e no nariz; hidratante e protetor labial; evitar banhos muito quentes e demorados; evitar exercícios ao ar livre das 10h às 16h; bacia com água ou toalha molhada no quarto; atenção a crianças, idosos e quem tem asma ou bronquite. **Emergência:** primeiro e em destaque, "evite atividades ao ar livre" e "se houver falta de ar, procure atendimento" |
 
 **Modo demonstração (para a apresentação):** acrescente `?demo-clima=` ao endereço da tela inicial. O cartão usa dados simulados (e avisa "Demonstração (dados simulados)"), sem chamar a API:
 
 | Endereço | Simula | Resultado |
 |---|---|---|
-| `#/inicio?demo-clima=calor` | 13h, 34°C, sensação de 37°C, UV 11 | Agora: calor forte, insolação e sol forte |
-| `#/inicio?demo-clima=chuva` | 16h, chovendo forte | Agora: chuva forte (199). Sem dengue enquanto chove |
+| `#/inicio?demo-clima=calor` | 13h, 34°C, sensação de 37°C, UV 11 | Agora (vermelho): calor muito forte e sol forte |
+| `#/inicio?demo-clima=chuva` | 16h, chovendo forte | Agora (vermelho): chuva forte. Sem dengue enquanto chove |
 | `#/inicio?demo-clima=pos-chuva` | 15h, choveu 12 mm e parou | Agora: água parada (dengue) |
-| `#/inicio?demo-clima=frio` | 19h (noite), 14°C; 8°C às 23h | Mais tarde: frio às 23h e situação de rua. Nenhum alerta de sol |
-| `#/inicio?demo-clima=seco` | 9h, 22°C | Mais tarde: sol forte às 12h e ar seco às 15h |
+| `#/inicio?demo-clima=frio` | 21h (noite), 9°C, sensação de 7°C; 6°C mais tarde | Agora: frio (mesmo nível mais tarde, não repete). Nenhum alerta de sol |
+| `#/inicio?demo-clima=seco` | 10h, 30°C, umidade de 15% | Agora: ar seco nível alerta. Mais tarde: sol forte às 12h |
 
 Também funciona antes do `#`, por exemplo `https://seu-site/?demo-clima=frio#/inicio`.
 

@@ -1014,6 +1014,9 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 .cartao-clima [hidden] { display: none !important; }
 .clima-forte   { background: #FDE7E7; border-color: var(--vermelho); }
 .clima-atencao { background: var(--aviso-fundo); border-color: var(--aviso-borda); }
+/* Só alertas "mais tarde": azul claro (sem cor de alerta). Nenhum alerta: neutro (branco). */
+.clima-mais-tarde { background: #EAF3FB; border-color: #8DB8DE; }
+.clima-mais-tarde .clima-titulo { color: #1D4E7A; }
 .clima-topo { display: flex; align-items: center; gap: 12px; }
 .clima-icone { font-size: 2.6rem; line-height: 1; }
 .clima-resumo p { margin: 0; }
@@ -1029,6 +1032,12 @@ html.com-sobreposicao, body.com-sobreposicao { overflow: hidden; }
 .clima-secao { margin: 0 0 4px; font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-suave); }
 .clima-bloco-depois { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(0, 0, 0, .2); }
 .clima-nenhum { margin: 8px 0 2px; }
+/* Cada alerta: frase curta + "Ver orientações" (lista que abre e fecha) */
+.clima-item-corpo { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.clima-ver { padding: 4px 0; font-size: .95rem; }
+.clima-dicas { margin: 2px 0 4px; padding-left: 18px; display: grid; gap: 4px; font-weight: 400; }
+.clima-dica-destaque { font-weight: 800; color: var(--vermelho-escuro); }
+.clima-dica-link a { font-weight: 700; }
 .clima-orientacoes { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 8px; }
 .clima-item { display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
 .clima-item-icone { font-size: 1.3rem; line-height: 1.1; }
