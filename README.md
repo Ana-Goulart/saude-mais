@@ -185,7 +185,14 @@ Se a API mostrar `"Erro ao consultar o banco de dados"`, coloque `'debug' => tru
 
 #### Ao publicar uma versão nova
 
-Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v12'` → `'v13'`, e assim por diante). Isso faz os celulares buscarem os arquivos novos **sozinhos**:
+Faça **as duas trocas**, sempre com o mesmo número:
+
+1. No `sw.js`, aumente `CACHE_VERSION` (hoje: `'v12'` → `'v13'`, e assim por diante).
+2. No `index.html`, troque todos os `?v=12` por `?v=13` (use "buscar e substituir"). São 16: o CSS e os 15 arquivos JS.
+
+**Por que o `?v=`:** a HostGator tem um **Cloudflare** na frente do site, que guarda os `.js` e o `.css` por horas e ignora o `no-cache` do `.htaccess`. Limpar o cache do celular não resolve, porque a cópia velha está no Cloudflare. Com um endereço novo a cada versão (`app.js?v=13`), o Cloudflare é obrigado a buscar o arquivo novo. O `index.html` e os `.json` não passam pelo cache do Cloudflare.
+
+Com isso, os celulares buscam os arquivos novos **sozinhos**:
 
 1. A cada abertura do site, e quando o app volta para a frente, o site confere se há um `sw.js` novo.
 2. A versão nova se instala sem esperar (`skipWaiting`), assume as abas abertas (`clients.claim`) e apaga o cache antigo.
@@ -193,7 +200,7 @@ Abra o `sw.js` e aumente o número em `CACHE_VERSION` (hoje: `'v12'` → `'v13'`
 
 O `.htaccess` manda `no-cache` para `index.html`, `sw.js`, JS, CSS e JSON, então o navegador sempre confere se há versão nova.
 
-Se mesmo assim um celular não atualizar, confira os cabeçalhos: F12 → Network → `sw.js` deve mostrar `Cache-Control: no-cache, no-store, must-revalidate`.
+Para conferir depois de publicar: abra `https://seudominio.com/sw.js` e veja se o `CACHE_VERSION` é o novo. Depois, no código-fonte da página (Ctrl+U), veja se os scripts terminam com o `?v=` novo.
 
 ### Testar no computador (só as telas)
 

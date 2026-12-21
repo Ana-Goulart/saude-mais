@@ -21,27 +21,32 @@
    ========================================================= */
 const CACHE_VERSION = 'v12'; // v12: cartão do clima "Agora" / "Mais tarde hoje" e atualização automática
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
+// O index.html pede CSS e JS com "?v=NÚMERO" (ex.: assets/js/app.js?v=12).
+// MOTIVO: a HostGator tem um Cloudflare na frente, que guarda .js e .css por horas;
+// um endereço novo a cada versão obriga o Cloudflare a buscar o arquivo novo.
+// AO TROCAR CACHE_VERSION, troque também todos os "?v=" do index.html (buscar e substituir).
+const V = '?v=' + CACHE_VERSION.replace(/^v/, '');
 
 const ARQUIVOS_BASE = [
   './',
   'index.html',
   'manifest.json',
-  'assets/css/style.css',
-  'assets/js/i18n.js',
-  'assets/js/comum.js',
-  'assets/js/cidades.js',
-  'assets/js/dados.js',
-  'assets/js/movimento.js',
-  'assets/js/unidades.js',
-  'assets/js/triagem.js',
-  'assets/js/onde-ir.js',
-  'assets/js/voz.js',
-  'assets/js/acessibilidade.js',
-  'assets/js/cartoes.js',
-  'assets/js/clima.js',
-  'assets/js/noticias.js',
-  'assets/js/painel.js',
-  'assets/js/app.js',
+  'assets/css/style.css' + V,
+  'assets/js/i18n.js' + V,
+  'assets/js/comum.js' + V,
+  'assets/js/cidades.js' + V,
+  'assets/js/dados.js' + V,
+  'assets/js/movimento.js' + V,
+  'assets/js/unidades.js' + V,
+  'assets/js/triagem.js' + V,
+  'assets/js/onde-ir.js' + V,
+  'assets/js/voz.js' + V,
+  'assets/js/acessibilidade.js' + V,
+  'assets/js/cartoes.js' + V,
+  'assets/js/clima.js' + V,
+  'assets/js/noticias.js' + V,
+  'assets/js/painel.js' + V,
+  'assets/js/app.js' + V,
   'data/unidades.json',
   'data/noticias.json',
   'i18n/idiomas.json',
