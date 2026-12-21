@@ -57,17 +57,7 @@ O SUS é universal, mas, na prática, o acesso esbarra na falta de informação 
 - **Movimento das UPAs:** 🟢 Baixo, 🟡 Médio ou 🔴 Alto, com "atualizado às HH:MM". A informação vence sozinha (1h30, ou 1 hora quando o movimento é Alto). Com movimento alto, aparece o aviso "venha mesmo assim, casos graves são atendidos primeiro". Nenhuma UPA é escondida.
 - **Cartões de comunicação:** frases prontas em português, em letras grandes, com a tradução embaixo; desenho do corpo para apontar onde dói; escala de dor de 0 a 10; seção "Meus direitos". Um toque abre o cartão em tela cheia, e outro lê a frase em voz alta em português.
 - **Acessibilidade:** **A+** aumenta letras e botões em 2 níveis. **Ouvir** lê a tela no idioma escolhido. **Preciso de ajuda** oferece 3 opções: ligar 192, falar com a unidade de saúde ou pedir ajuda a um familiar pelo WhatsApp, com uma mensagem pronta na língua da pessoa.
-- **Alerta de saúde do clima:** o cartão da tela inicial (dados da Open-Meteo) tem duas partes:
-  - **Agora:** temperatura, sensação térmica, como está o tempo e "atualizado às HH:MM", com os alertas que valem neste momento.
-  - **Mais tarde hoje:** até 2 alertas das próximas horas, sempre com horário (ex.: "Por volta das 13h: calor de 32°C").
-
-  Cada alerta mostra **uma frase curta** e o link **"Ver orientações"**, que abre a lista completa no idioma da pessoa. Os alertas são:
-  - calor e sol forte (sol só de dia);
-  - chuva e água parada (dengue, só depois que a chuva para);
-  - frio em 2 níveis (fresco e frio), com dicas contra gripe, alerta sobre fogareiro, lembrete da população em situação de rua e o link "Vacina da gripe: veja onde se vacinar";
-  - ar seco em 3 níveis (atenção, alerta e emergência).
-
-  Título e cor mudam conforme o caso: "Atenção à saúde agora" (amarelo ou vermelho), "Fique atento mais tarde" (azul claro) ou "Clima de hoje" (neutro).
+- **Alerta de saúde do clima:** o objetivo é avisar o cidadão, no momento certo, sobre o que fazer para cuidar da saúde de acordo com o tempo na sua cidade: beber água no calor e no ar seco, usar protetor solar quando o sol estiver forte, se agasalhar no frio e, depois da chuva, conferir se ficou água parada, onde nasce o mosquito da dengue. Nesta versão, o alerta aparece no cartão da tela inicial, com o que fazer agora e mais tarde, atualizado a cada 15 minutos com dados da Open-Meteo. A próxima etapa é enviar essas recomendações como notificação no celular, mesmo com o app fechado.
 - **Notícias multilíngues:** vacinação, campanhas, dengue, avisos e horários. Cada notícia tem um link "Esta notícia em outros idiomas". Quando não há tradução, a notícia aparece em português com um aviso.
 - **Painel da unidade:** equipe de hoje ("Presente hoje" / "Não atende hoje"), movimento agora (com lembrete de hora em hora e na troca de turno), cadastro de profissionais e dados da unidade.
 - **Painel da comunicação:** criar, traduzir, publicar, despublicar e excluir notícias da cidade.
@@ -127,7 +117,7 @@ Troque o idioma no topo para ver os textos e os horários em cada língua.
 - **Traduções:** precisam ser revisadas por falantes nativos, principalmente as do crioulo haitiano.
 - **Critérios de saúde:** os critérios do "Onde devo ir?" ([`assets/js/triagem.js`](assets/js/triagem.js)) e as regras do clima ([`assets/js/clima.js`](assets/js/clima.js)) precisam ser validados por profissionais de saúde. Os dois arquivos estão comentados para essa revisão.
 - **Movimento das UPAs:** hoje a recepção informa o movimento manualmente. O próximo passo é calcular o movimento automaticamente a partir das senhas digitais.
-- **Notificações no celular** sobre campanhas, alertas e notícias.
+- **Notificações no celular:** enviar os alertas de saúde do clima (e avisos da secretaria de saúde) como notificação push, mesmo com o app fechado, com a opção de o cidadão escolher quais alertas quer receber.
 - **Lista de unidades a partir do CNES** (Cadastro Nacional de Estabelecimentos de Saúde), em vez do cadastro manual.
 - **Cuidados por fase da vida:** gestantes, bebês, crianças e idosos.
 - **Troca de senha pelo próprio painel.** Hoje a troca é feita pelo phpMyAdmin.
