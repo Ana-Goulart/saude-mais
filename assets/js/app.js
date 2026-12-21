@@ -265,10 +265,38 @@
 
   iniciar();
 
-  // ---------- PWA: registra o service worker ----------
+  // ---------- PWA: registra o service worker e se atualiza sozinho ----------
   if ('serviceWorker' in navigator) {
+    // Quando uma versão nova do service worker assume, a página recarrega UMA vez
+    // para usar os arquivos novos. Na primeira instalação (sem versão anterior) não recarrega.
+    const tinhaVersao = !!navigator.serviceWorker.controller;
+    let recarregou = false;
+    const recarregar = function () {
+      if (recarregou) return;
+      recarregou = true;
+      location.reload();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!tinhaVersao || recarregou) return;
+      // No painel, não perde o que está sendo digitado: recarrega ao sair da tela atual
+      if (location.hash.indexOf('#/painel') === 0) {
+        console.info('[Saúde+] Versão nova pronta: a página recarrega na próxima troca de tela.');
+        window.addEventListener('hashchange', recarregar, { once: true });
+      } else {
+        recarregar();
+      }
+    });
+
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (e) {
+      // updateViaCache 'none': o sw.js nunca vem do cache do navegador
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        const conferir = function () { reg.update().catch(function () { /* sem internet: tenta depois */ }); };
+        conferir(); // a cada abertura do site
+        // e quando o app volta para a frente (celular: o app fica aberto em segundo plano)
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') conferir();
+        });
+      }).catch(function (e) {
         console.warn('Service worker não registrado:', e);
       });
     });

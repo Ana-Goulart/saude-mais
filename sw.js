@@ -2,7 +2,13 @@
    Saúde+ — service worker (permite instalar o app e abrir sem internet)
 
    COMO ATUALIZAR: ao publicar uma versão nova, troque CACHE_VERSION
-   (ex.: 'v1' -> 'v2'). O navegador apaga o cache antigo sozinho.
+   (ex.: 'v12' -> 'v13'). Isso muda o sw.js, e o navegador:
+   1. baixa a versão nova a cada abertura do site (app.js chama update());
+   2. instala sem esperar (skipWaiting) e assume as abas abertas (clients.claim);
+   3. apaga o cache antigo;
+   4. a página recarrega UMA vez sozinha (app.js, evento "controllerchange").
+   O .htaccess manda "no-cache" para sw.js, index.html, JS, CSS e JSON,
+   para nenhum desses arquivos ficar preso no cache do navegador.
 
    Estratégia:
    - HTML, JS, JSON e CSS: "network first" (busca na internet primeiro,
@@ -13,7 +19,7 @@
      Sem internet, o site usa as cópias salvas de data/unidades.json e
      data/noticias.json e avisa "Dados de demonstração".
    ========================================================= */
-const CACHE_VERSION = 'v11'; // v11: nova logo (ícone em quadrado branco) e visual mais compacto
+const CACHE_VERSION = 'v12'; // v12: cartão do clima "Agora" / "Mais tarde hoje" e atualização automática
 const CACHE_NAME = 'saudemais-' + CACHE_VERSION;
 
 const ARQUIVOS_BASE = [
@@ -52,7 +58,10 @@ const ARQUIVOS_BASE = [
 self.addEventListener('install', function (evento) {
   evento.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(ARQUIVOS_BASE); })
+      // cache: 'reload' = baixa da internet, sem usar cópias velhas do navegador
+      .then(function (cache) {
+        return cache.addAll(ARQUIVOS_BASE.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -87,7 +96,9 @@ self.addEventListener('fetch', function (evento) {
 async function buscarRedePrimeiro(pedido) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const resposta = await fetch(pedido, { cache: 'no-cache' });
+    // Navegação (a página em si): o pedido vai como veio (index.html já é no-cache no .htaccess).
+    // Outros arquivos: 'no-cache' = sempre confere no servidor se há versão nova.
+    const resposta = pedido.mode === 'navigate' ? await fetch(pedido) : await fetch(pedido, { cache: 'no-cache' });
     if (resposta.ok) cache.put(pedido, resposta.clone());
     return resposta;
   } catch (erro) {
